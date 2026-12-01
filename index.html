@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v200)</title>
+<title>Play Draw Lab (Pro Edition v202)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -367,7 +367,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v200</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v202</span></span>
     </div>
 
     <div class="tool-group" style="background:#1e1e22; border-radius:5px;">
@@ -1157,14 +1157,14 @@
           <option value="script">Install & Script Sheet (スクリプト用)</option>
           <option value="compact">Compact Multi-Grid Summary (高密度俯瞰型)</option>
           <option value="team">Team Install Page (タイトル帯 + 大1 + 小4)</option>
-          <option value="ohio">Ohio State風 (赤タイトル + 2x2図 + メモ表)</option>
-          <option value="rams">LA Rams風 (青枠 + 2列x3段・ラベル付き6図)</option>
-          <option value="rams10">LA Rams風 FRONTS (青枠 + 2列x5段・ラベル付き10図)</option>
-          <option value="sec_rams">Section Book — Rams風 (HUDDLE〜ADDITIONAL PROTECTION / 12セクション)</option>
-          <option value="sec_miami">Section Book — Miami風 (Pass Route Tree より前 / 約86p)</option>
-          <option value="rt_miami">Route Tree Book — Miami風 (目次 + WR-TE + RB / 29p)</option>
-          <option value="rt_rams">Route Tree Book — Rams風 (表紙 + 目次 + WR-TE + HB / 31p)</option>
-          <option value="miami">Miami Dolphins風 (説明ヘッダ + 2列x3段6図)</option>
+          <option value="ohio">赤タイトル 2x2図＋メモ表</option>
+          <option value="rams">青枠 2列x3段・ラベル付き6図</option>
+          <option value="rams10">青枠 FRONTS 2列x5段・ラベル付き10図</option>
+          <option value="sec_rams">Section Book 青 (HUDDLE〜ADDITIONAL PROTECTION / 12セクション)</option>
+          <option value="sec_miami">Section Book 緑 (Pass Route Tree より前 / 約86p)</option>
+          <option value="rt_miami">Route Tree Book 緑 (目次 + WR-TE + RB / 29p)</option>
+          <option value="rt_rams">Route Tree Book 青 (表紙 + 目次 + WR-TE + HB / 31p)</option>
+          <option value="miami">説明ヘッダ 2列x3段6図</option>
         </select>
       </div>
 
@@ -1564,7 +1564,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v200', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v202', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -1914,9 +1914,86 @@ const GridironApp = (() => {
     });
     initTouchUI();
     initPanels();
+    try { initShapePickers(); } catch (e) { console.warn('shapePickers', e); }
     setTimeout(() => { try { hdrBasicSync(); } catch (e) {} }, 300);
     syncPenUI();
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  }
+
+
+  // ===== ページの種類・雛形・分割・用紙向きを、「形」で選ぶ =====
+  function initShapePickers() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const INK = '#334155', PAPER = '#ffffff', CELL = '#cbd5e1', ACC = '#2563eb';
+    const R = (x, y, w, h, f, st, sw) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f || 'none'}"${st ? ` stroke="${st}" stroke-width="${sw || 1}"` : ''}/>`;
+    const grid = (c, r, x, y, w, h, g, f) => { let o = ''; const cw = (w - g * (c - 1)) / c, ch = (h - g * (r - 1)) / r; for (let j = 0; j < r; j++) for (let i = 0; i < c; i++) o += R(x + i * (cw + g), y + j * (ch + g), cw, ch, f || CELL, INK, .6); return o; };
+    const lines = (n, x, y, w, h) => { let o = ''; for (let i = 0; i < n; i++) o += `<line x1="${x}" y1="${y + i * h / n}" x2="${x + w}" y2="${y + i * h / n}" stroke="${INK}" stroke-width=".8"/>`; return o; };
+    const circ = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r || 2.6}" fill="${PAPER}" stroke="${INK}" stroke-width="1"/>`;
+    const arrow = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ACC}" stroke-width="1.4"/><circle cx="${x2}" cy="${y2}" r="1.5" fill="${ACC}"/>`;
+    // 用紙(横 / 縦)の外形
+    const sheet = (land, inner, extra) => { const w = land ? 64 : 44, h = land ? 46 : 62, x = (80 - w) / 2, y = (68 - h) / 2; return R(x, y, w, h, PAPER, INK, 1) + inner(x + 3, y + 3, w - 6, h - 6) + (extra || ''); };
+    const band = (x, y, w, c) => R(x, y, w, 6, c);
+    const stack = (c, inner) => R(24, 10, 40, 48, '#e2e8f0', INK, .8) + R(18, 7, 40, 48, '#f1f5f9', INK, .8) + R(12, 4, 40, 48, PAPER, INK, 1) + R(12, 4, 40, 8, c) + (inner || '');
+    const T = {
+      // 雛形
+      standard: () => sheet(true, (x, y, w, h) => band(x, y, w, '#64748b') + grid(2, 2, x, y + 9, w, h - 9, 2)),
+      redzone: () => sheet(true, (x, y, w, h) => band(x, y, w, '#dc2626') + grid(3, 2, x, y + 9, w, h - 9, 2) ),
+      script: () => sheet(false, (x, y, w, h) => band(x, y, w, '#64748b') + lines(7, x, y + 10, w, h - 10)),
+      compact: () => sheet(true, (x, y, w, h) => grid(4, 3, x, y, w, h, 1.5)),
+      team: () => sheet(true, (x, y, w, h) => band(x, y, w, '#0f766e') + R(x, y + 9, w * .55, h - 9, CELL, INK, .6) + grid(2, 2, x + w * .58, y + 9, w * .42, h - 9, 1.5)),
+      ohio: () => sheet(true, (x, y, w, h) => band(x, y, w, '#dc2626') + grid(2, 2, x, y + 9, w * .62, h - 9, 1.5) + lines(5, x + w * .66, y + 11, w * .34, h - 11)),
+      rams: () => sheet(false, (x, y, w, h) => R(x, y, w, h, 'none', '#1d4ed8', 1.4) + grid(2, 3, x + 2, y + 2, w - 4, h - 4, 1.5)),
+      rams10: () => sheet(false, (x, y, w, h) => R(x, y, w, h, 'none', '#1d4ed8', 1.4) + grid(2, 5, x + 2, y + 2, w - 4, h - 4, 1)),
+      miami: () => sheet(false, (x, y, w, h) => band(x, y, w, '#0d9488') + lines(2, x, y + 8, w, 5) + grid(2, 3, x, y + 14, w, h - 14, 1.5)),
+      sec_rams: () => stack('#1d4ed8', grid(2, 2, 15, 16, 34, 30, 2)),
+      sec_miami: () => stack('#0d9488', grid(2, 2, 15, 16, 34, 30, 2)),
+      rt_miami: () => stack('#0d9488', lines(5, 16, 18, 32, 26)),
+      rt_rams: () => stack('#1d4ed8', lines(5, 16, 18, 32, 26)),
+      // ページの種類
+      route: () => R(6, 6, 68, 56, PAPER, INK, 1) + `<path d="M40 54 V30 L58 18" fill="none" stroke="${ACC}" stroke-width="1.6"/><path d="M40 54 V36 L22 24" fill="none" stroke="${ACC}" stroke-width="1.6"/><path d="M40 54 V16" fill="none" stroke="${ACC}" stroke-width="1.6"/>` + circ(40, 56, 3),
+      front: () => R(6, 6, 68, 56, PAPER, INK, 1) + [18, 30, 40, 50, 62].map(x => circ(x, 38)).join('') + [24, 56].map(x => circ(x, 22)).join('') + `<line x1="8" y1="46" x2="72" y2="46" stroke="${INK}" stroke-width="1"/>`,
+      cover: () => R(6, 6, 68, 56, PAPER, INK, 1) + `<ellipse cx="22" cy="20" rx="12" ry="7" fill="#bfdbfe" stroke="${ACC}" stroke-dasharray="2 2"/><ellipse cx="58" cy="20" rx="12" ry="7" fill="#bfdbfe" stroke="${ACC}" stroke-dasharray="2 2"/><ellipse cx="40" cy="38" rx="22" ry="7" fill="#bfdbfe" stroke="${ACC}" stroke-dasharray="2 2"/>` + [22, 58].map(x => circ(x, 20)).join('') + [24, 40, 56].map(x => circ(x, 38)).join(''),
+      blitz: () => R(6, 6, 68, 56, PAPER, INK, 1) + [26, 40, 54].map(x => circ(x, 50)).join('') + arrow(26, 47, 34, 22) + arrow(54, 47, 46, 22) + arrow(40, 47, 40, 16),
+      oline: () => R(6, 6, 68, 56, PAPER, INK, 1) + [18, 29, 40, 51, 62].map(x => R(x - 3.5, 42, 7, 7, PAPER, INK, 1)).join('') + `<path d="M18 38 Q40 14 62 38" fill="none" stroke="${ACC}" stroke-width="1.4"/>`,
+      formation: () => R(6, 6, 68, 56, PAPER, INK, 1) + [26, 33, 40, 47, 54].map(x => circ(x, 34)).join('') + circ(40, 44) + circ(32, 52) + circ(48, 52) + circ(12, 34) + circ(68, 34),
+      motion: () => R(6, 6, 68, 56, PAPER, INK, 1) + circ(14, 44) + `<path d="M14 44 C30 20 50 20 66 40" fill="none" stroke="${ACC}" stroke-width="1.6" stroke-dasharray="3 2"/>` + arrow(60, 36, 66, 40),
+      all: () => stack('#64748b', lines(4, 16, 18, 32, 20)),
+      // 分割(用紙の向きに合わせる)
+      layout: (v, land) => { const [c, r] = v.split('x').map(Number); return sheet(land, (x, y, w, h) => grid(c, r, x, y, w, h, c * r > 9 ? 1 : 2)); },
+      orient: (v) => sheet(v === 'landscape', () => '', `<text x="40" y="38" text-anchor="middle" font-size="9" fill="${INK}" font-family="Arial">A4</text>`)
+    };
+    const SHORT = s => s.replace(/\s*[（(].*$/, '');
+    const picks = [];
+    const build = (id, label, cols, thumbOf, filterEmpty) => {
+      const sel = document.getElementById(id); if (!sel || sel.dataset.shaped) return; sel.dataset.shaped = '1'; sel.style.display = 'none';
+      const lab = sel.previousElementSibling; if (lab && lab.tagName === 'LABEL') lab.style.display = 'none';
+      const wrap = document.createElement('div'); wrap.className = 'shape-picker'; wrap.style.cssText = 'margin-bottom:3px;';
+      const hd = document.createElement('div'); hd.textContent = label; hd.style.cssText = 'font-size:10px;color:#fbbf24;margin:2px 0;'; wrap.appendChild(hd);
+      const g = document.createElement('div'); g.style.cssText = `display:grid;grid-template-columns:repeat(${cols},1fr);gap:4px;`; wrap.appendChild(g);
+      sel.after(wrap);
+      const draw = () => {
+        g.innerHTML = '';
+        [...sel.options].forEach(o => {
+          if (filterEmpty && !o.value) return;
+          const t = document.createElement('button'); t.type = 'button'; t.dataset.v = o.value; t.title = o.textContent;
+          t.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 2px;background:#18181b;border:2px solid #3f3f46;border-radius:6px;cursor:pointer;min-width:0;';
+          const sv = document.createElementNS(NS, 'svg'); sv.setAttribute('viewBox', '0 0 80 68'); sv.style.cssText = 'width:100%;height:auto;max-height:64px;';
+          sv.innerHTML = thumbOf(o.value); t.appendChild(sv);
+          const sp = document.createElement('span'); sp.textContent = SHORT(o.textContent); sp.style.cssText = 'font-size:9.5px;line-height:1.2;color:#e4e4e7;text-align:center;overflow-wrap:anywhere;'; t.appendChild(sp);
+          t.onclick = () => { sel.value = o.value; sel.dispatchEvent(new Event('change', { bubbles: true })); mark(); setTimeout(mark, 60); };
+          g.appendChild(t);
+        }); mark();
+      };
+      const mark = () => { [...g.children].forEach(t => { const on = t.dataset.v === sel.value; t.style.borderColor = on ? '#f59e0b' : '#3f3f46'; t.style.background = on ? '#3b2f0b' : '#18181b'; }); };
+      picks.push({ draw, mark }); draw();
+    };
+    build('pb-orientation', '用紙の向き', 2, v => T.orient(v));
+    const land = () => (document.getElementById('pb-orientation') || {}).value !== 'portrait';
+    build('pb-layout', '分割 (1ページに入る図の数)', 3, v => T.layout(v, land()));
+    build('pb-preset', '作るページの種類', 4, v => (T[v] ? T[v]() : ''), true);
+    build('pb-template-type', '雛形の種類', 3, v => (T[v] ? T[v]() : ''));
+    const o = document.getElementById('pb-orientation'); if (o) o.addEventListener('change', () => { const p = picks[1]; if (p) p.draw(); });
+    setInterval(() => picks.forEach(p => p.mark()), 700);   // 他の操作で値が変わったときも、枠を合わせる
   }
 
   function initPanels() {
@@ -6601,9 +6678,9 @@ window.addEventListener('DOMContentLoaded', GridironApp.init);
   if (!/[?&]addin=1/.test(location.search)) return;
   const TPL = [
     { k: 'grid4', label: '1枚に図4つ (2x2)', file: 'templates/PDL_2x2.pptx' },
-    { k: 'ohio', label: 'Ohio State風 (赤・図4つ+メモ表)', file: 'templates/PDL_Ohio.pptx' },
-    { k: 'rams', label: 'LA Rams風 (青枠・図6つ)', file: 'templates/PDL_Rams.pptx' },
-    { k: 'miami', label: 'Miami風 (説明ヘッダ+図6つ)', file: 'templates/PDL_Miami.pptx' },
+    { k: 'ohio', label: '赤タイトル (図4つ+メモ表)', file: 'templates/PDL_Ohio.pptx' },
+    { k: 'rams', label: '青枠 (図6つ)', file: 'templates/PDL_Rams.pptx' },
+    { k: 'miami', label: '説明ヘッダ (図6つ)', file: 'templates/PDL_Miami.pptx' },
     { k: 'play', label: '解説+図4つ (文章欄+2x2)', file: 'templates/PDL_Play.pptx' },
     { k: 'terms', label: '用語説明+図5つ縦並び', file: 'templates/PDL_Terms.pptx' },
     { k: 'protect', label: 'プロテクション解説 (文章+図4+注釈)', file: 'templates/PDL_Protect.pptx' },
