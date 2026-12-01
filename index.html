@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v190)</title>
+<title>Play Draw Lab (Pro Edition v195)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -283,6 +283,19 @@
     .has-submenu.open .submenu { display: block; }
     .sidebar, .inspector { touch-action: pan-y; -webkit-overflow-scrolling: touch; }
   }
+
+  /* v191: 見た目の改善 */
+  .sidebar, .inspector, #right-panel { overflow-x: hidden; }
+  .sidebar *, .inspector * { overflow-wrap: anywhere; }
+  .sidebar button, .inspector button, .sidebar option { overflow-wrap: normal; word-break: keep-all; }
+  input::placeholder, textarea::placeholder { color: #a1a1aa !important; opacity: 1; font-size: 11.5px; }
+  .sidebar select, .sidebar input[type=text] { min-width: 0; }
+  /* v195: すっきり表示 */
+  #nudge-group { display: none !important; }
+  #grp-more summary { list-style: none; }
+  #grp-more summary::before { content: '▸ '; }
+  #grp-more[open] summary::before { content: '▾ '; }
+  #misc-group .tool-group { padding-left: 0; padding-right: 0; }
 </style>
 </head>
 <body>
@@ -354,11 +367,17 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v190</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v195</span></span>
     </div>
 
     <div class="tool-group" style="background:#1e1e22; border-radius:5px;">
       <h4 style="color:#10b981;">グループ一括選択・スムーズ移動 (✏️で名称変更)</h4>
+      <div style="display:flex; gap:3px; margin-bottom:3px;">
+        <button id="grp-all" onclick="GridironApp.selectGroup('all')" style="flex:1;" title="OFFとDEFの選手を、すべて選びます (Ctrl+A)。ドラッグで、まとめて動かせます">👥 全選手</button>
+        <button id="grp-all-lines" onclick="GridironApp.selectGroup('all_lines')" style="flex:1;" title="全選手と、すべての線を選びます。ドラッグで、線も一緒に動きます">👥＋線</button>
+        <button id="grp-clear" onclick="GridironApp.selectGroup('clear')" style="flex:.8; background:#7f1d1d;">選択解除</button>
+      </div>
+      <details id="grp-more" style="margin-bottom:3px;"><summary style="font-size:10.5px; color:#a1a1aa; cursor:pointer; padding:2px 0;">グループ別に選ぶ (OFF・DEF・OL・WR・TE・RB・QB)</summary>
       <div class="btn-grid-3" style="margin-bottom:3px;">
         <div class="group-btn-wrap">
           <button id="grp-all-off" onclick="GridironApp.selectGroup('all_off')">OFF全体</button>
@@ -368,7 +387,6 @@
           <button id="grp-all-def" onclick="GridironApp.selectGroup('all_def')" style="color:#ffffff;">DEF全体</button>
           <span class="group-rename-badge" onclick="GridironApp.renameGroup('all_def')">✏️</span>
         </div>
-        <button id="grp-clear" onclick="GridironApp.selectGroup('clear')" style="background:#7f1d1d;">Clear</button>
       </div>
       <div class="btn-grid-3" style="margin-bottom:3px;">
         <div class="group-btn-wrap">
@@ -395,6 +413,7 @@
         </div>
         <button onclick="GridironApp.resetGroupNames()" title="グループ名を初期値に戻す" style="background:#334155; font-size:9.5px;">↺ 名称リセット</button>
       </div>
+      </details>
       <button onclick="GridironApp.flipOffDefPositions()" style="width:100%; background:#7c3aed; border-color:#8b5cf6; font-weight:bold; font-size:11px; margin-top:2px;">🔄 Off / Def 位置を反転 (上下入替)</button>
       <button onclick="GridironApp.flipLR()" style="width:100%; background:#7c3aed; border-color:#8b5cf6; font-weight:bold; font-size:11px; margin-top:2px;">↔ 左右反転 (LT/LG=左・RT/RG=右 固定)</button>
     </div>
@@ -438,6 +457,8 @@
       </div>
       <div style="display:flex; gap:4px;">
         <button onclick="GridironApp.undo()" style="flex:1;">↩ 戻る (Ctrl+Z)</button>
+        <button onclick="GridironApp.redo()" style="flex:1;" title="やり直し (Ctrl+Shift+Z / Ctrl+Y)">↪ やり直し</button>
+        <button onclick="GridironApp.duplicateSelected()" style="flex:1;" title="選んだ線・文字・ゾーンを複製 (Ctrl+D)">⧉ 複製</button>
         <button onclick="GridironApp.deleteSelected()" class="danger" style="flex:1;">🗑 選択削除</button>
       </div>
     </div>
@@ -589,6 +610,7 @@
         <button onclick="GridironApp.createNewFormation('off')" style="background:#059669; border-color:#10b981; white-space:nowrap;">+ 新規登録</button>
       </div>
       <button onclick="GridironApp.placeOff11()" style="width:100%; margin-bottom:4px; background:#064e3b; border-color:#10b981; font-weight:bold;" title="OFFを11人(OL5・QB・RB・TE・WR3)で、標準の位置に一度に出します。Formationを選ばなくても使えます(今いるOFFは入れ替わります。Ctrl+Zで戻せます)">＋ OFF 11人を出す</button>
+      <button onclick="GridironApp.addBall()" style="width:100%; margin-bottom:4px; font-size:11px; background:#78350f; border-color:#b45309;" title="ボール(フットボール)を置きます。ドラッグで動かせます">🏈 ボールを置く</button>
       <button onclick="GridironApp.clearOffOnly()" style="width:100%; font-size:10.5px; color:#fca5a5;">OFF選手のみクリア</button>
     </div>
 
@@ -612,7 +634,7 @@
     </div>
 
     <div class="tool-group">
-      <h4>3-4. ROUTE TREE</h4>
+      <h4>3-3. ROUTE TREE</h4>
       <label class="chk-label" style="display:flex; gap:6px; align-items:center; margin-bottom:4px; font-weight:bold; color:#fcd34d;"><input type="checkbox" id="rt-on" style="width:auto; display:inline-block;" onchange="GridironApp.rtOp('mode')"> Route Tree モード(ON → 選手をクリックで Route が付く)</label>
       <div style="display:flex; gap:4px; margin-bottom:4px; align-items:center;">
         <span style="font-size:10px; color:#fff; font-weight:bold; width:58px; flex:none;">Route:</span>
@@ -689,7 +711,7 @@
       </div>
       <button onclick="GridironApp.covOp('overwrite')" style="width:100%; font-size:11px; margin-bottom:4px;" title="上で選んだ Cover を、今の図(ゾーン・線・文字)で置き換えます">⟳ 今の図で、選んだ Cover を上書き(変更)</button>
       <label class="chk-label" style="display:flex; gap:6px; align-items:center; font-size:11px;"><input type="checkbox" id="cov-replace" checked style="width:auto; display:inline-block;"> 出すとき、今ある ゾーン・線・文字 を消す</label>
-      <div style="font-size:10px; color:#a1a1aa; margin-top:3px;">FRONT(DEFの陣形)は、上の 4. DEF FRONT で登録・呼び出し</div>
+      <div style="font-size:11px; color:#d4d4d8; margin-top:3px;">FRONT(DEFの陣形)は、上の 4. DEF FRONT で登録・呼び出し</div>
     </div>
 
     <div class="tool-group">
@@ -703,7 +725,7 @@
         <span style="font-size:10px; color:#fff; font-weight:bold; width:58px; flex:none;">記号:</span>
         <select id="cd-sel" style="flex:1; min-width:0;" onchange="GridironApp.cdOp('select')"></select>
       </div>
-      <label class="chk-label" style="display:flex; gap:6px; align-items:center; font-size:11px; margin-bottom:4px;"><input type="checkbox" id="cd-flip" style="width:auto; display:inline-block;"> 左右反転 <span style="color:#a1a1aa; font-size:10px;">(基本は自動)</span></label>
+      <label class="chk-label" style="display:flex; gap:6px; align-items:center; font-size:11px; margin-bottom:4px;"><input type="checkbox" id="cd-flip" style="width:auto; display:inline-block;"> この記号だけ左右反転 <span style="color:#d4d4d8; font-size:10.5px;">(基本は自動)</span></label>
       <div style="display:flex; gap:4px; margin-bottom:3px; align-items:center;">
         <span style="font-size:10px; color:#fff; font-weight:bold; width:58px; flex:none;">下の枠(左):</span>
         <input type="text" id="cd-tagl" placeholder="例: 2 DEEP 5 UNDER" style="flex:1;">
@@ -717,17 +739,31 @@
         <button onclick="GridironApp.cdOp('tagsClear')" style="font-size:10px; color:#fca5a5;">枠を消す</button>
       </div>
       <button onclick="GridironApp.cdOp('clear')" style="width:100%; font-size:10px; color:#fca5a5;" title="上で選んでいる『種類』の記号を、すべて消します">この種類の記号を全部消す</button>
-      <div style="font-size:10px; color:#a1a1aa; margin-top:3px;">ゾーンの丸は使いません。Twist は DL を2人順にクリック、Shift / Motion は 選手 → 行き先 の順にクリックします</div>
+      <div style="font-size:11px; color:#d4d4d8; margin-top:3px;">ゾーンの丸は使いません。Twist は DL を2人順にクリック、Shift / Motion は 選手 → 行き先 の順にクリックします</div>
     </div>
 
     <div class="tool-group">
       <h4>4-4. 表示する線 (Check)</h4>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px 8px; margin-bottom:5px; color:#e4e4e7;"><label class="chk-label" style="display:flex; gap:5px; align-items:center; font-size:11px;"><input type="checkbox" id="vis-cover" checked style="width:auto; display:inline-block;" onchange="GridironApp.visOp()"> Pass Cover</label><label class="chk-label" style="display:flex; gap:5px; align-items:center; font-size:11px;"><input type="checkbox" id="vis-blitz" checked style="width:auto; display:inline-block;" onchange="GridironApp.visOp()"> Blitz</label><label class="chk-label" style="display:flex; gap:5px; align-items:center; font-size:11px;"><input type="checkbox" id="vis-twist" checked style="width:auto; display:inline-block;" onchange="GridironApp.visOp()"> Twist</label><label class="chk-label" style="display:flex; gap:5px; align-items:center; font-size:11px;"><input type="checkbox" id="vis-shift" checked style="width:auto; display:inline-block;" onchange="GridironApp.visOp()"> Shift</label><label class="chk-label" style="display:flex; gap:5px; align-items:center; font-size:11px;"><input type="checkbox" id="vis-motion" checked style="width:auto; display:inline-block;" onchange="GridironApp.visOp()"> Motion</label><label class="chk-label" style="display:flex; gap:5px; align-items:center; font-size:11px;"><input type="checkbox" id="vis-route" checked style="width:auto; display:inline-block;" onchange="GridironApp.visOp()"> Route(OFF)</label></div>
-      <div style="font-size:10px; color:#a1a1aa; margin-bottom:4px;">チェックを外すと、その種類の線・文字が図から消えます(消えたデータは残るので、もう一度チェックすれば出ます)。PNG・Play Book・保存画像にも反映されます。</div>
+      <div style="font-size:11px; color:#d4d4d8; margin-bottom:4px;">チェックを外すと、その種類の線・文字が図から消えます(消えたデータは残るので、もう一度チェックすれば出ます)。PNG・Play Book・保存画像にも反映されます。</div>
       <div style="display:flex; gap:4px; align-items:center;">
         <span style="font-size:10px; color:#fff; font-weight:bold; width:58px; flex:none;">分類を付ける:</span>
         <select id="vis-assign" style="flex:1; min-width:0;"><option value="cover">Pass Cover</option><option value="blitz">Blitz</option><option value="twist">Twist</option><option value="shift">Shift</option><option value="motion">Motion</option><option value="route">Route(OFF)</option><option value="">(分類なし=常に表示)</option></select>
         <button class="mini-btn" onclick="GridironApp.visOp('assign')" title="図で選んでいる線・文字に、この分類を付けます(手で描いた線も、チェックで出し入れできるようになります)">付ける</button>
+      </div>
+    </div>
+
+    <div class="tool-group">
+      <h4>4-5. OFF × DEF セット</h4>
+      <div style="font-size:11px; color:#d4d4d8; margin-bottom:4px;">いま選んでいる OFF 隊形 と DEF フロント を、組にして登録します。呼び出すと、両方が一度に並びます。</div>
+      <div style="display:flex; gap:4px; margin-bottom:4px;">
+        <select id="combo-sel" style="flex:1; min-width:0;"><option value="">(セットを選ぶ)</option></select>
+        <button class="mini-btn" onclick="GridironApp.comboCall()" style="background:#059669;">呼び出し</button>
+        <button class="mini-btn danger" onclick="GridironApp.comboDel()">×</button>
+      </div>
+      <div style="display:flex; gap:4px;">
+        <input type="text" id="combo-name" placeholder="セット名(空欄なら 隊形 vs フロント)" style="flex:1; min-width:0;">
+        <button class="mini-btn" onclick="GridironApp.comboSave()" style="white-space:nowrap;">＋ 登録</button>
       </div>
     </div>
 
@@ -737,7 +773,7 @@
         <button class="mini-btn" onclick="GridironApp.histNow()" style="flex:1; font-size:10.5px;" title="いまの状態(保存済みプレー・Formation・編集中の図)を、履歴に控えます">＋ 今すぐ保存</button>
         <label class="chk-label" style="display:flex; gap:4px; align-items:center; font-size:10px; color:#e4e4e7; white-space:nowrap;"><input type="checkbox" id="hist-auto" checked style="width:auto; display:inline-block;" onchange="GridironApp.histAutoChanged()"> 5分ごとに自動</label>
       </div>
-      <div style="font-size:10px; color:#a1a1aa; margin-bottom:4px;">変更があったときだけ、控えが増えます(最大30件)。「復元」で、その時点に戻せます(戻す前の状態も、控えに残ります)。</div>
+      <div style="font-size:11px; color:#d4d4d8; margin-bottom:4px;">変更があったときだけ、控えが増えます(最大30件)。「復元」で、その時点に戻せます(戻す前の状態も、控えに残ります)。</div>
       <div id="hist-list" style="max-height:150px; overflow:auto; border:1px solid #3f3f46; border-radius:4px;"></div>
     </div>
 
@@ -754,7 +790,7 @@
       <div class="prop-row"><label style="width:46px;">横</label><input type="range" id="ul-x" min="-600" max="600" value="0" oninput="GridironApp.ulOp()" style="flex:1;"></div>
       <div class="prop-row"><label style="width:46px;">縦</label><input type="range" id="ul-y" min="-600" max="600" value="0" oninput="GridironApp.ulOp()" style="flex:1;"></div>
       <div style="display:flex; gap:4px; margin-top:3px;"><button class="mini-btn" onclick="GridironApp.ulReset()" style="flex:1; font-size:10px;">位置・大きさをリセット</button></div>
-      <div style="font-size:10px; color:#a1a1aa; margin-top:4px;">下絵は図の上に重ねて見えるだけで、描いた図には含まれません。PDFの読み込みは、ネット接続が必要です(使えないときは PNG/JPG にしてください)。</div>
+      <div style="font-size:11px; color:#d4d4d8; margin-top:4px;">下絵は図の上に重ねて見えるだけで、描いた図には含まれません。PDFの読み込みは、ネット接続が必要です(使えないときは PNG/JPG にしてください)。</div>
     </div>
 
     <div class="tool-group" style="background:#1e1e22; border-radius:5px;">
@@ -787,7 +823,7 @@
     </div>
 
     <div class="tool-group">
-      <h4>6. FIELD SITUATION</h4>
+      <h4>5. FIELD SITUATION</h4>
       <div class="prop-row">
         <label style="letter-spacing:1px; font-weight:bold;">FIELD LINES</label>
         <select id="field-lines-mode" style="display:none;" onchange="GridironApp.changeFieldSettings()">
@@ -940,6 +976,7 @@
   <div class="workspace">
     <div class="call-header">
       <div class="call-row">
+        <button id="btn-hdrmore" type="button" onclick="GridironApp.toggleHdrMore()" title="詳細の入力欄(SHIFT・MOTION・DEF PERSONNEL・STUNTS・BLITZ・BALL ON など)を出す / しまう" style="padding:2px 7px; white-space:nowrap;">詳細 ▾</button>
         <button id="btn-hdr" type="button" onclick="GridironApp.toggleHeader()" title="入力欄を小さくたたむ / 開く(図を大きく使いたいとき)" style="padding:2px 7px;">▲</button>
         <span style="font-size: 10.5px; color: #fff; white-space:nowrap;">Category:</span>
         <span style="display:contents"><button type="button" id="play-cat-btn" onclick="GridironApp.openCatPicker()" style="font-weight:bold; text-align:left; position:relative; padding:2px 20px 2px 8px; white-space:nowrap; background:#18181b;" title="Click: choose Category / drag to reorder categories"><span id="play-cat-btn-t">Play</span><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); color:#a1a1aa;">▾</span></button>
@@ -972,7 +1009,7 @@
         <span id="f-blitz" style="display:contents"><span class="field-tag" id="lb-blitz">BLITZ:</span><input type="text" id="meta-blitz" placeholder="例: Saw / 6-Man" oninput="GridironApp.syncPlayTitle()" style="flex:0.9; min-width:70px;"></span>
         <span id="f-cov" style="display:contents"><span class="field-tag" id="lb-cov">COVERAGE:</span><input type="text" id="meta-coverage" placeholder="例: Cover 3" oninput="GridironApp.syncPlayTitle()" style="flex:0.9; min-width:70px;"></span>
       </div>
-      <div class="call-row">
+      <div class="call-row" id="row-scout">
         <span class="field-tag" title="スカウティング用: ボールの位置(例: OWN 35 / OPP 40)">BALL ON:</span>
         <input type="text" id="sc-ballon" placeholder="例: OWN 35 / OPP 40" oninput="GridironApp.scoutChanged()" style="flex:1;">
         <span class="field-tag" title="ダウン&ディスタンス(例: 1st & 10 / 3rd & 4)">D&amp;D:</span>
@@ -982,7 +1019,7 @@
       </div>
       <input type="text" id="call-vs" style="display:none">
       <div id="save-state" style="font-size:10px; color:#a7f3d0; padding:0 4px; min-height:12px; line-height:1.2;"></div>
-      <div id="btn-help" style="display:none; font-size:10px; color:#a1a1aa; line-height:1.55; padding:0 4px 2px;">
+      <div id="btn-help" style="display:none; font-size:11px; color:#d4d4d8; line-height:1.55; padding:0 4px 2px;">
         <b style="color:#6ee7b7">Save</b> 開いているプレーを上書き(New の状態なら、新しいプレーとして保存) ／
         <b style="color:#e4e4e7">Save as…</b> 同じタイトルの下に、別のプレーとして新規保存(元のプレーは残る) ／
         <b style="color:#e4e4e7">Close</b> 閉じて空の状態に戻す ／
@@ -1039,25 +1076,34 @@
         <input type="file" id="bk-file" accept=".json,application/json" style="display:none;" onchange="GridironApp.restoreFile(event)">
       </div>
       <select id="play-catf" onchange="GridironApp.updatePlayList()" style="margin-bottom:3px;"><option value="all">Category: All</option><option value="play">Play (通常プレイ)</option><option value="rt">Route Tree</option><option value="form">Formation</option><option value="motion">Motion</option><option value="shift">Shift</option><option value="front">Defense Front / ID</option><option value="blitz">Blitz</option><option value="cov">Coverage</option><option value="prot">Protection</option><option value="other">その他</option></select>
+      <div style="display:flex; gap:3px; margin-bottom:3px;">
+        <button class="mini-btn" onclick="GridironApp.stepPlay(-1)" style="flex:1;" title="一覧の1つ前のプレーを開く (Alt+←)">◀ 前のプレー</button>
+        <button class="mini-btn" onclick="GridironApp.stepPlay(1)" style="flex:1;" title="一覧の次のプレーを開く (Alt+→)">次のプレー ▶</button>
+      </div>
       <input type="text" id="play-search" placeholder="🔍 検索..." oninput="GridironApp.updatePlayList()" style="margin-bottom:3px;">
       <div style="display:flex; gap:3px; align-items:center; margin-bottom:3px;">
         <button class="mini-btn" onclick="GridironApp.selectAllPlays()" style="flex:1;">Select All</button>
-        <button class="mini-btn" onclick="GridironApp.clearPlaySel()" style="flex:1;">Clear</button>
+        <button class="mini-btn" onclick="GridironApp.clearPlaySel()" style="flex:1;">選択解除</button>
         <button class="mini-btn danger" onclick="GridironApp.deleteSelected2()" style="flex:1.4;">🗑 Delete Selected</button>
-        <span id="play-sel-n" style="font-size:10px; color:#a1a1aa; white-space:nowrap;">Selected 0</span>
+        <span id="play-sel-n" style="font-size:11px; color:#d4d4d8; white-space:nowrap;">Selected 0</span>
       </div>
       <div style="border:1px solid #3f3f46; border-radius:5px; padding:5px; margin-bottom:4px; background:#1b1b1f;">
         <div style="font-size:10.5px; font-weight:bold; color:#fcd34d; margin-bottom:3px;">📤 選んだプレーをまとめて出力 / 配る</div>
         <input type="text" id="sh-title" placeholder="資料名(例: 2026 Spring Game Plan)" style="margin-bottom:3px;">
         <div style="display:flex; gap:3px; margin-bottom:3px;">
-          <select id="sh-per" style="flex:1;"><option value="1">1ページに 1枚</option><option value="2" selected>1ページに 2枚</option><option value="4">1ページに 4枚</option><option value="6">1ページに 6枚</option><option value="8">1ページに 8枚</option></select>
+          <select id="sh-per" style="flex:1;"><option value="1">1ページに 1枚</option><option value="2" selected>1ページに 2枚</option><option value="4">1ページに 4枚</option><option value="6">1ページに 6枚</option><option value="7">1ページに 7枚</option><option value="8">1ページに 8枚</option></select>
           <select id="sh-ori" style="flex:1;"><option value="landscape" selected>A4 横</option><option value="portrait">A4 縦</option></select>
+        </div>
+        <div style="display:flex; gap:3px; margin-bottom:3px;">
+          <select id="sh-lay" style="flex:1; min-width:0;" onchange="GridironApp.layApply()" title="登録した、ページの設定(資料名・枚数・向き)"><option value="">📐 ページ設定を呼び出す</option></select>
+          <button class="mini-btn" onclick="GridironApp.laySave()" title="今の 資料名・枚数・向き を、名前を付けて登録します" style="white-space:nowrap;">登録</button>
+          <button class="mini-btn danger" onclick="GridironApp.layDel()" title="選んでいるページ設定を削除">×</button>
         </div>
         <div style="display:flex; gap:3px;">
           <button class="mini-btn" onclick="GridironApp.pdfExport()" style="flex:1; font-size:10.5px;" title="一覧の□で選んだプレーを、1つのPDFにまとめます">📄 PDFにまとめる</button>
           <button class="mini-btn" onclick="GridironApp.playerFileExport()" style="flex:1; font-size:10.5px;" title="選手に配るための、1つのファイル(HTML)を作ります。LINE・メール・AirDropで送れて、スマホ/タブレットで開くだけで見られます">👥 選手用ファイル</button>
         </div>
-        <div style="font-size:10px; color:#a1a1aa; margin-top:3px;">一覧の□(または Select All)で、出したいプレーを選んでから押します。</div>
+        <div style="font-size:11px; color:#d4d4d8; margin-top:3px;">一覧の□(または Select All)で、出したいプレーを選んでから押します。</div>
       </div>
       <div class="play-list" id="play-list"></div>
     </div>
@@ -1124,13 +1170,13 @@
         </select>
       </div>
 
-      <div id="pb-sec-opts" style="display:none; font-size:10px; color:#a1a1aa; flex-direction:column; gap:2px;">
+      <div id="pb-sec-opts" style="display:none; font-size:11px; color:#d4d4d8; flex-direction:column; gap:2px;">
         <div style="color:#fbbf24; display:flex; gap:6px; align-items:center;">出力するセクション: <button type="button" class="mini-btn" onclick="GridironApp.pbSecAll(true)" style="padding:0 6px;">全部ON</button><button type="button" class="mini-btn" onclick="GridironApp.pbSecAll(false)" style="padding:0 6px;">全部OFF</button></div>
         <div id="pb-sec-list" style="display:flex; flex-direction:column; gap:1px; max-height:150px; overflow-y:auto;"></div>
         <label class="chk-label"><input type="checkbox" id="pb-sec-blank" checked style="width:auto; display:inline-block;"> 裏白ページ(両面印刷用)</label>
         <div style="color:#71717a;">プレイ名を「ページ名 - 図の名前」にすると、そのページに入ります(例: 2 BACK VARIATIONS - STRONG 1)。入れなかったページは空欄の雛形です。</div>
       </div>
-      <div id="pb-rt-opts" style="display:none; font-size:10px; color:#a1a1aa; gap:4px; align-items:center; flex-wrap:wrap;">
+      <div id="pb-rt-opts" style="display:none; font-size:11px; color:#d4d4d8; gap:4px; align-items:center; flex-wrap:wrap;">
         <span>Route Tree ページ数:</span> WR-TE <input type="number" id="pb-rt-wr" value="25" min="0" max="60" style="width:46px;"> RB/HB <input type="number" id="pb-rt-rb" value="3" min="0" max="30" style="width:46px;">
         <label class="chk-label"><input type="checkbox" id="pb-rt-blank" style="width:auto; display:inline-block;"> 裏白ページ(両面印刷用)</label>
         <div style="width:100%; color:#71717a;">プレイ名を「WR-TE - ルート名」「RB - ルート名」にすると行に入ります。足りないページは空欄の雛形になります。</div>
@@ -1173,7 +1219,7 @@ const APP_CONFIG = {
     { key: 'stunts',     label: 'Stunts',     placeholder: '例: TEX / Loop' },
     { key: 'blitz',      label: 'Blitz',      placeholder: '例: 6-Man Pressure / Saw' },
     { key: 'coverage',   label: 'Coverage',   placeholder: '例: Cover 3 Match' },
-    { key: 'farm',       label: 'ファーム',   placeholder: '例: Red Zone / 3rd Down' }
+    { key: 'farm',       label: '状況(Situation)',   placeholder: '例: Red Zone / 3rd Down' }
   ],
   storageKeys: {
     plays: 'gridiron_plays_v1623',
@@ -1210,6 +1256,7 @@ function isPlayerInActiveGroup(p, activeGroup) {
   if (!activeGroup) return false;
   if (activeGroup === 'all_off') return p.side !== 'def';
   if (activeGroup === 'all_def') return p.side === 'def';
+  if (activeGroup === 'all' || activeGroup === 'all_lines') return true;
   
   if (activeGroup === 'ol') return p.side !== 'def' && ['OT', 'OG', 'C', 'LT', 'LG', 'RG', 'RT'].includes(p.label);
   if (activeGroup === 'wr') return p.side !== 'def' && ['X', 'Z', 'S', 'W'].includes(p.label);
@@ -1287,6 +1334,7 @@ const GridironApp = (() => {
   let ctxTargetObj = null; 
   let ctxTargetLine = null;
   let dragLastPos = null;
+  let alignGuides = null;
   let currentLine = null;
   let mousePos = { x: 0, y: 0 };
   let historyStack = [];
@@ -1498,18 +1546,19 @@ const GridironApp = (() => {
   }
   async function loadFromIDB() {
     await lsRestoreIfLost(); setTimeout(lsMirror, 4000); setInterval(lsMirror, 20000);
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
     try {
       const d = await idb.get('plays');
-      if (d && Object.keys(d).length) { savedPlays = d; ensureIds(); }
+      if (d && Object.keys(d).length) { const mem = savedPlays; savedPlays = d; Object.keys(mem).forEach(k => { if (!(k in savedPlays)) savedPlays[k] = mem[k]; }); ensureIds(); }
       else if (Object.keys(savedPlays).length) { await persistPlays(); toast('保存先を IndexedDB に移行しました（容量制限なし）', 3000); }
       updatePlayList();
       const dr = await idb.get('draft');
-      if (dr && ((dr.players || []).length + (dr.lines || []).length + (dr.texts || []).length) > 0 && confirm('前回の編集内容（自動保存）を復元しますか？')) {
+      if (dr && ((dr.players || []).length + (dr.lines || []).length + (dr.texts || []).length) > 0 && (await choose('前回の編集内容があります', '自動保存されていた編集内容を復元しますか？\n（「キャンセル」を押すと、復元せずに新しく始めます）', [{ label: '↩ 復元する', color: '#059669' }])) === 0) {
         players = dr.players || []; lines = dr.lines || []; zones = dr.zones || []; texts = dr.texts || []; pnLoad(dr.pnotes);
         document.getElementById('play-name').value = dr.name || '';
         historyStack = []; redoStack = []; selectedObj = null; render(); toast('編集内容を復元しました');
       }
-    } catch (err) { console.warn('IndexedDB unavailable', err); }
+    } catch (err) { console.warn('IndexedDB unavailable', err); toast('⚠ このブラウザでは保存領域が使えません（プライベートモード等）。こまめに「バックアップ保存」をしてください', 7000); }
   }
 
   // ===== バックアップ(保存したもの全部を1ファイルに) =====
@@ -1517,7 +1566,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v190', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v195', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -1556,6 +1605,7 @@ const GridironApp = (() => {
   idb.del = async function (k) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').delete(k); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); };
   const hHash = str => { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + ':' + str.length; };
   const hDraft = () => ({ pnotes, players, lines, zones, texts, name: (document.getElementById('play-name') || {}).value || '' });
+  let histErr = '';
   async function histSnapshot(label, force) {
     try {
       await persistPlays();
@@ -1569,7 +1619,7 @@ const GridironApp = (() => {
       while (idx.length > HIST_MAX) { const o = idx.pop(); try { await idb.del('hist_' + o.id); } catch (e) {} }
       await idb.set('hist_index', idx);
       histRender(idx); return true;
-    } catch (e) { console.warn('histSnapshot', e); return false; }
+    } catch (e) { console.warn('histSnapshot', e); histErr = (e && (e.name || e.message)) || ''; return false; }
   }
   const hFmt = t => { const d = new Date(t), z = n => String(n).padStart(2, '0'); return `${d.getMonth() + 1}/${d.getDate()} ${z(d.getHours())}:${z(d.getMinutes())}`; };
   function histRender(idx) {
@@ -1585,7 +1635,7 @@ const GridironApp = (() => {
       row.appendChild(b); row.appendChild(x); el.appendChild(row);
     });
   }
-  async function histNow() { const ok = await histSnapshot('手動', true); toast(ok ? '履歴に保存しました' : '履歴に保存できませんでした', 1800); }
+  async function histNow() { const ok = await histSnapshot('手動', true); toast(ok ? '履歴に保存しました' : '履歴に保存できませんでした（' + (histErr || 'ブラウザの保存領域が使えない可能性') + '）', 4000); }
   async function histDel(id) {
     if (!confirm('この履歴を削除します。よろしいですか？')) return;
     try { const idx = ((await idb.get('hist_index')) || []).filter(h => h.id !== id); await idb.del('hist_' + id); await idb.set('hist_index', idx); histRender(idx); } catch (e) {}
@@ -1701,7 +1751,7 @@ const GridironApp = (() => {
   function shPerSync() {   // 横は最大6枚、縦は最大8枚まで選べる
     const ori = document.getElementById('sh-ori'), per = document.getElementById('sh-per'); if (!ori || !per) return;
     const max = ori.value === 'portrait' ? 8 : 6, keep = +per.value;
-    per.innerHTML = [1, 2, 4, 6, 8].filter(n => n <= max).map(n => '<option value="' + n + '">1ページに ' + n + '枚</option>').join('');
+    per.innerHTML = [1, 2, 4, 6, 7, 8].filter(n => n <= max && (n !== 7 || ori.value === 'portrait')).map(n => '<option value="' + n + '">1ページに ' + n + '枚</option>').join('');
     per.value = String(Math.min(keep, max));
   }
   try { const o = document.getElementById('sh-ori'); if (o) { o.addEventListener('change', shPerSync); shPerSync(); } } catch (e) {}
@@ -1710,7 +1760,7 @@ const GridironApp = (() => {
     toast('PDFを作っています… (' + ks.length + '枚)', 2400);
     try {
       const per = +document.getElementById('sh-per').value, land = document.getElementById('sh-ori').value === 'landscape', title = document.getElementById('sh-title').value.trim();
-      const PW = land ? 842 : 595, PH = land ? 595 : 842, S = 2.5, GR = { 1: [1, 1], 2: land ? [2, 1] : [1, 2], 4: [2, 2], 6: land ? [3, 2] : [2, 3], 8: land ? [4, 2] : [2, 4] }[per] || [2, 2], cols = GR[0], rows = GR[1];
+      const PW = land ? 842 : 595, PH = land ? 595 : 842, S = 2.5, GR = { 1: [1, 1], 2: land ? [2, 1] : [1, 2], 4: [2, 2], 6: land ? [3, 2] : [2, 3], 7: [2, 4], 8: land ? [4, 2] : [2, 4] }[per] || [2, 2], cols = GR[0], rows = GR[1];
       const totalPages = Math.ceil(ks.length / per), pages = [], FONT = '"Yu Gothic","Meiryo","Hiragino Sans",sans-serif';
       for (let i = 0; i < ks.length; i += per) {
         const cv = document.createElement('canvas'); cv.width = Math.round(PW * S); cv.height = Math.round(PH * S);
@@ -1866,12 +1916,36 @@ const GridironApp = (() => {
     });
     initTouchUI();
     initPanels();
+    setTimeout(() => { try { hdrBasicSync(); } catch (e) {} }, 300);
     syncPenUI();
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
   }
 
   function initPanels() {
     const sb = document.querySelector('.sidebar'), ins = document.querySelector('.inspector');
+    // A: ⚙ 小 大 ⇕ を、1つの「表示」メニューにまとめる(ボタン本体は、そのまま中へ移す)
+    try {
+      const hs = document.getElementById('btn-layout').parentElement, mb = document.createElement('button');
+      mb.id = 'btn-viewmenu'; mb.type = 'button'; mb.textContent = '表示 ▾'; mb.style.cssText = 'padding:1px 7px; font-size:10px; white-space:nowrap;'; mb.title = 'レイアウト設定・小・大・すべて折りたたむ';
+      const pop = document.createElement('div'); pop.id = 'view-pop'; pop.style.cssText = 'display:none; position:fixed; z-index:400; background:#18181b; border:1px solid #3f3f46; border-radius:8px; padding:6px; box-shadow:0 8px 24px rgba(0,0,0,.5); min-width:210px;';
+      [['btn-layout', 'レイアウト設定（パネルの位置）'], ['btn-compact', 'パネルを小さく（コンパクト）'], ['btn-big', 'ボタンを大きく（タッチ向け）'], ['btn-acc', 'すべて折りたたむ / 開く']].forEach(([id, t]) => {
+        const b = document.getElementById(id); if (!b) return;
+        const row = document.createElement('div'); row.style.cssText = 'display:flex; gap:8px; align-items:center; padding:3px 2px; font-size:12px; color:#e4e4e7;';
+        b.style.minWidth = '34px'; b.style.fontSize = '12px'; b.style.padding = '3px 8px'; row.appendChild(b); const sp = document.createElement('span'); sp.textContent = t; row.appendChild(sp); pop.appendChild(row);
+      });
+      document.body.appendChild(pop); hs.insertBefore(mb, hs.firstChild);
+      mb.onclick = e => { e.stopPropagation(); if (pop.style.display === 'block') { pop.style.display = 'none'; return; } const r = mb.getBoundingClientRect(); pop.style.left = Math.max(4, Math.min(innerWidth - 220, r.left)) + 'px'; pop.style.top = (r.bottom + 4) + 'px'; pop.style.display = 'block'; };
+      document.addEventListener('click', e => { if (!pop.contains(e.target) && e.target !== mb) pop.style.display = 'none'; });
+    } catch (e) { console.warn('viewmenu', e); }
+    // I: 履歴・下絵を、「その他」の1つの見出しにまとめる
+    try {
+      const gs = [...sb.querySelectorAll(':scope > .tool-group')].filter(g => /履歴・自動保存|下絵/.test((g.querySelector('h4') || {}).textContent || ''));
+      if (gs.length) {
+        const w = document.createElement('div'); w.className = 'tool-group'; w.id = 'misc-group';
+        const h = document.createElement('h4'); h.textContent = '⚙ その他（履歴・下絵）'; w.appendChild(h);
+        gs[0].before(w); gs.forEach(g => { g.style.borderBottom = 'none'; w.appendChild(g); });
+      }
+    } catch (e) { console.warn('misc', e); }
     const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
     // 右パネルの「状況設定・QBメモ・アサイメント表」を左へ集約（右は一覧と出力だけ）
     [...ins.children].slice(0, 3).forEach(b => { b.classList.add('tool-group', 'moved'); sb.appendChild(b); });
@@ -3078,8 +3152,8 @@ const GridironApp = (() => {
 
   function selectGroup(groupKey) {
     activeGroup = groupKey === 'clear' ? null : groupKey;
-    ['all_off', 'all_def', 'ol', 'wr', 'te', 'rb', 'qb'].forEach(k => {
-      const btn = document.getElementById('grp-' + k);
+    ['all_off', 'all_def', 'all', 'all_lines', 'ol', 'wr', 'te', 'rb', 'qb'].forEach(k => {
+      const btn = document.getElementById('grp-' + k) || document.getElementById('grp-' + k.replace('_', '-'));
       if (btn) {
         if (activeGroup === k) btn.className = 'group-active';
         else {
@@ -3126,6 +3200,20 @@ const GridironApp = (() => {
     return { show: ['form'], name: ['call-formation'], lab: { form: CAT_INPUT[c] + ':' } };   // Route Tree / Protection
   }
   let lastCat = 'play';
+  let hdrMore = false; try { hdrMore = localStorage.getItem('pdl_hdrmore') === '1'; } catch (e) {}
+  function hdrBasicSync(c) {
+    c = c || ((document.getElementById('play-cat') || {}).value || 'play');
+    const HID = { shift: 'call-shift', motion: 'call-motion', dps: 'def-personnel-input', stunts: 'meta-stunts', blitz: 'meta-blitz' };
+    if (c === 'play') {
+      Object.keys(HID).forEach(k => { const w = document.getElementById('f-' + k), i = document.getElementById(HID[k]); if (!w || !i) return; w.style.display = (hdrMore || i.value.trim()) ? 'contents' : 'none'; });
+    }
+    const sc = document.getElementById('row-scout');
+    if (sc) { const has = ['sc-ballon', 'sc-dd', 'sc-no'].some(id => { const e = document.getElementById(id); return e && e.value.trim(); }); sc.style.display = (hdrMore || has) ? '' : 'none'; }
+    const rd = document.getElementById('row-def');
+    if (rd && c === 'play' && !hdrMore) { /* DEF の行は FRONT / COVERAGE が残るので、そのまま */ }
+    const b = document.getElementById('btn-hdrmore'); if (b) { b.textContent = hdrMore ? '詳細 ▴' : '詳細 ▾'; b.style.display = c === 'play' ? '' : 'none'; }
+  }
+  function toggleHdrMore() { hdrMore = !hdrMore; try { localStorage.setItem('pdl_hdrmore', hdrMore ? '1' : '0'); } catch (e) {} applyCatUI(); }
   function applyCatUI() {
     const sel = document.getElementById('play-cat');
     if (sel && sel.value === '__add') {   // 分類にない場合は、その場で新しいCategoryを追加できる
@@ -3145,6 +3233,7 @@ const GridironApp = (() => {
     if (rd) rd.style.display = cf.show.some(k => ['dps', 'front', 'stunts', 'blitz', 'cov'].includes(k)) ? '' : 'none';
     const wp = document.getElementById('wrap-pname'); if (wp) wp.style.display = (c === 'play' || cf.manual) ? 'contents' : 'none';   // Play と Other/新規Category は、Name を自分で付ける。それ以外は入力欄の内容が名前
     { const ta = document.getElementById('title-auto'), tl = ta && ta.closest('label'); if (tl) tl.style.display = cf.manual ? 'none' : ''; if (ta && c !== 'play') ta.checked = !cf.manual; }
+    hdrBasicSync(c);
     syncPlayTitle();
     setTimeout(() => { try { fitView(); } catch (e) {} }, 0);
   }
@@ -3653,7 +3742,7 @@ const GridironApp = (() => {
       ctx.save();
       chars.forEach((c, k) => {
         const off = (k - (n - 1) / 2) * step * pos.dir;
-        ctx.save(); ctx.translate(pos.x, y + off); ctx.rotate(pos.angle); drawBlockDigit(c, gw, gh); ctx.restore();
+        ctx.save(); ctx.translate(pos.x, y + off); ctx.rotate(pos.angle); ctx.font='900 30px Arial, Helvetica, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round'; ctx.lineWidth=4; ctx.strokeStyle='#1e293b'; ctx.strokeText(c,0,1); ctx.fillStyle='#ffffff'; ctx.fillText(c,0,1); ctx.restore();
       });
       if (showArrow) {
         // 参考画像と同じ仕様: 細く小さい白抜きの三角を、数字の端のすぐ手前に、フィールド中央寄りへ少しずらして置く
@@ -3785,6 +3874,8 @@ const GridironApp = (() => {
       ctx.fillStyle = fill;
       ctx.lineWidth = lw;
 
+      ctx.save();
+      if (p.rot || p.oval) { ctx.translate(p.x, p.y); if (p.rot) ctx.rotate(p.rot * Math.PI / 180); if (p.oval) ctx.scale(0.72, 1); ctx.translate(-p.x, -p.y); }
       if (p.shape === 'circle') {
         ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
         if (fill !== 'transparent') ctx.fill();
@@ -3839,17 +3930,23 @@ const GridironApp = (() => {
         if (fill !== 'transparent') ctx.fill();
         ctx.stroke();
         ctx.beginPath(); ctx.moveTo(p.x, p.y - r); ctx.lineTo(p.x, p.y + r); ctx.stroke();
+      } else if (p.shape === 'ball') {
+        ctx.fillStyle = p.fillColor && p.fillColor !== 'transparent' ? p.fillColor : '#92400e';
+        ctx.beginPath(); ctx.ellipse(p.x, p.y, r * 0.55, r * 0.85, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(p.x, p.y - r * 0.4); ctx.lineTo(p.x, p.y + r * 0.4); ctx.stroke();
+        for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.moveTo(p.x - 3, p.y + i * r * 0.28); ctx.lineTo(p.x + 3, p.y + i * r * 0.28); ctx.stroke(); }
       } else if (p.shape === 'text' && isSel) {
         ctx.strokeStyle = isGroupSelected ? '#10b981' : '#2563eb'; ctx.lineWidth = 1.5;
         ctx.strokeRect(p.x - (r + 2), p.y - r, (r + 2) * 2, r * 2);
       }
 
+      ctx.restore();
       if (p.visible !== false) {
         ctx.fillStyle = p.side === 'def' ? ((!p.strokeColor || p.strokeColor === '#1e293b') ? defTextColor(p) : p.strokeColor) : (p.strokeColor || '#000000');
         const fontSize = p.side === 'def' ? Math.max(10, Math.min(60, Math.round(r <= 12 ? r * 0.95 : r * 0.95 + (r - 12) * 6.3))) : Math.max(10, Math.min(18, Math.round(r * 0.95)));   // DEFは13以上で文字を大きく(14で約24px)
         ctx.font = `bold ${fontSize}px Arial`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        if (!(p.side !== 'def' && OL_HIDE.includes((p.label || '').trim().toUpperCase())) && p.shape !== 'box-x' && p.shape !== 'circle-vline') ctx.fillText(p.label, p.x, p.y);   // OLは中身の文字を出さない
+        if (!(p.side !== 'def' && OL_HIDE.includes((p.label || '').trim().toUpperCase())) && p.shape !== 'box-x' && p.shape !== 'circle-vline' && p.shape !== 'ball') ctx.fillText(p.label, p.x, p.y);   // OLは中身の文字を出さない
         if (p.underline) {
           const uw = ctx.measureText(p.label).width;
           ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = Math.max(1.5, fontSize / 10);
@@ -3861,6 +3958,12 @@ const GridironApp = (() => {
       }
       ctx.restore();
     });
+    if (!hideHandles && alignGuides) {
+      ctx.save(); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1; ctx.setLineDash([5, 4]);
+      alignGuides.xs.forEach(x => { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); });
+      alignGuides.ys.forEach(y => { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); });
+      ctx.restore();
+    }
     if (!hideHandles) { try { symBarUpdate(); } catch (e) {} }
   }
 
@@ -3899,6 +4002,12 @@ const GridironApp = (() => {
         const b = document.createElement('button'); b.title = nm; if (sel.shape === sh) b.className = 'on';
         if (sh === 'text') { b.className += ' sb-x'; b.textContent = '文字'; } else b.appendChild(symIcon(sh));
         b.onclick = ev => { ev.stopPropagation(); pushHistory(); sel.shape = sh; render(); try { markDirty && 0; } catch (e) {} };
+        symBarEl.appendChild(b);
+      });
+      const sep = document.createElement('span'); sep.style.cssText = 'width:1px;background:#52525b;margin:0 3px;align-self:stretch;'; symBarEl.appendChild(sep);
+      [['⟲', '左へ15度', () => { sel.rot = ((sel.rot || 0) - 15 + 360) % 360; }], ['⟳', '右へ15度', () => { sel.rot = ((sel.rot || 0) + 15) % 360; }], ['0°', '向きを戻す', () => { sel.rot = 0; }], ['⬭', '丸を楕円に(もう一度で戻す)', () => { sel.oval = !sel.oval; }]].forEach(([t, ti, fn]) => {
+        const b = document.createElement('button'); b.className = 'sb-x'; b.textContent = t; b.title = ti;
+        b.onclick = ev => { ev.stopPropagation(); pushHistory(); fn(); render(); };
         symBarEl.appendChild(b);
       });
       symBarKey = key;
@@ -4473,6 +4582,14 @@ const GridironApp = (() => {
         const dx = rawX - dragLastPos.x, dy = rawY - dragLastPos.y;
         if (selectedObj.type === 'group') {
           players.forEach(p => { if (isPlayerInActiveGroup(p, activeGroup)) { p.x += dx; p.y += dy; } });
+          if (activeGroup === 'all_lines') lines.forEach(l => (l.points || []).forEach(q => { q.x += dx; q.y += dy; }));
+        } else if (selectedObj.type === 'player' && selectedObj.item) {
+          const it = selectedObj.item;
+          if (selectedObj.rawFor !== it) { selectedObj.rawFor = it; selectedObj.rx = it.x; selectedObj.ry = it.y; }
+          selectedObj.rx += dx; selectedObj.ry += dy;
+          let nx = selectedObj.rx, ny = selectedObj.ry; const gx = [], gy = [];
+          players.forEach(q => { if (q === it || q.visible === false) return; if (Math.abs(q.x - selectedObj.rx) < 5) { nx = q.x; gx.push(q.x); } if (Math.abs(q.y - selectedObj.ry) < 5) { ny = q.y; gy.push(q.y); } });
+          it.x = nx; it.y = ny; alignGuides = (gx.length || gy.length) ? { xs: gx, ys: gy } : null;
         } else if (selectedObj.type && selectedObj.item) {
           selectedObj.item.x += dx; selectedObj.item.y += dy;
         }
@@ -4481,7 +4598,7 @@ const GridironApp = (() => {
       }
     });
 
-    canvas.addEventListener('mouseup', () => { if (selectedObj) selectedObj.dragging = false; dragLastPos = null; });
+    canvas.addEventListener('mouseup', () => { if (selectedObj) { selectedObj.dragging = false; selectedObj.rawFor = null; } dragLastPos = null; if (alignGuides) { alignGuides = null; render(); } });
 
     // ドラッグで一気に描画（マウス・ペン・タッチ対応）
     canvas.style.touchAction = 'none';
@@ -4674,10 +4791,14 @@ const GridironApp = (() => {
 
     // キーボードショートカット
     window.addEventListener('keydown', e => {
-      if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (/TEXTAREA|SELECT/.test(e.target.tagName) || (e.target.tagName === 'INPUT' && !/^(checkbox|radio|button|range|color)$/.test(e.target.type))) return;
       const k = e.key.toLowerCase(), mod = e.ctrlKey || e.metaKey;
       if (mod && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
       else if (mod && k === 'y') { e.preventDefault(); redo(); }
+      else if (mod && k === 'a') { e.preventDefault(); selectGroup('all'); toast('全選手を選びました（ドラッグで、まとめて動かせます）', 2200); }
+      else if (mod && k === 'd') { e.preventDefault(); duplicateSelected(); }
+      else if (mod && e.shiftKey && k === 'h') { e.preventDefault(); flipLR(); }
+      else if (e.altKey && (k === 'arrowleft' || k === 'arrowright')) { e.preventDefault(); stepPlay(k === 'arrowright' ? 1 : -1); }
       else if (k === 'delete' || k === 'backspace') { e.preventDefault(); deleteSelected(); }
       else if (k === 'escape') { currentLine = null; render(); }
       else if (k === 'enter' && currentLine) { currentLine.bend ? confirmBend(mousePos.x, mousePos.y) : finalizeCurrentLine(); }
@@ -4696,13 +4817,74 @@ const GridironApp = (() => {
   function nudgeStep() { const el = document.getElementById('nudge-step'); const v = el ? parseFloat(el.value) : 6; return v > 0 ? v : 6; }
   function nudge(dx, dy) {
     let did = false;
-    if (activeGroup) { const g = players.filter(p => isPlayerInActiveGroup(p, activeGroup)); if (g.length) { pushHistory(); g.forEach(p => { p.x += dx; p.y += dy; }); did = true; } }
+    if (activeGroup) { const g = players.filter(p => isPlayerInActiveGroup(p, activeGroup)); if (g.length) { pushHistory(); g.forEach(p => { p.x += dx; p.y += dy; }); if (activeGroup === 'all_lines') lines.forEach(l => (l.points || []).forEach(q => { q.x += dx; q.y += dy; })); did = true; } }
     else if (selectedObj && selectedObj.item) {
       const it = selectedObj.item;
       if (selectedObj.type === 'line') { pushHistory(); (it.points || []).forEach(q => { q.x += dx; q.y += dy; }); did = true; }
       else if (it.x !== undefined) { pushHistory(); it.x += dx; it.y += dy; did = true; }
     }
     if (did) { render(); } else toast('動かしたい選手(または線・グループ)を、先に選んでください', 2200);
+  }
+  const layGet = () => { try { return JSON.parse(localStorage.getItem('pdl_layouts') || '{}'); } catch (e) { return {}; } };
+  function layFill(sel) {
+    const el = document.getElementById('sh-lay'); if (!el) return; const L = layGet();
+    el.innerHTML = '<option value="">📐 ページ設定を呼び出す</option>' + Object.keys(L).map(n => '<option>' + esc(n) + '</option>').join(''); el.value = sel || '';
+  }
+  async function laySave() {
+    const nm = ((await askText('このページ設定の名前を入力してください(例: 練習カード 4枚)', '')) || '').trim(); if (!nm) return;
+    const L = layGet(); L[nm] = { per: document.getElementById('sh-per').value, ori: document.getElementById('sh-ori').value, title: document.getElementById('sh-title').value };
+    try { localStorage.setItem('pdl_layouts', JSON.stringify(L)); } catch (e) { return toast('登録できませんでした', 2000); }
+    layFill(nm); toast('ページ設定「' + nm + '」を登録しました', 2200);
+  }
+  function layApply() {
+    const nm = document.getElementById('sh-lay').value; if (!nm) return; const o = layGet()[nm]; if (!o) return;
+    document.getElementById('sh-ori').value = o.ori; shPerSync(); document.getElementById('sh-per').value = String(o.per); document.getElementById('sh-title').value = o.title || '';
+    toast('ページ設定「' + nm + '」を呼び出しました', 1800);
+  }
+  function layDel() {
+    const nm = document.getElementById('sh-lay').value; if (!nm) return toast('削除するページ設定を、先に選んでください', 2000);
+    if (!confirm('ページ設定「' + nm + '」を削除しますか？')) return; const L = layGet(); delete L[nm]; try { localStorage.setItem('pdl_layouts', JSON.stringify(L)); } catch (e) {} layFill('');
+  }
+  try { setTimeout(() => layFill(''), 0); } catch (e) {}
+  const cmbGet = () => { try { return JSON.parse(localStorage.getItem('pdl_combos') || '{}'); } catch (e) { return {}; } };
+  function cmbFill(sel) {
+    const el = document.getElementById('combo-sel'); if (!el) return; const C = cmbGet();
+    el.innerHTML = '<option value="">(セットを選ぶ)</option>' + Object.keys(C).map(n => '<option>' + esc(n) + '</option>').join(''); el.value = sel || '';
+  }
+  function comboSave() {
+    const off = document.getElementById('off-form-select').value, def = document.getElementById('def-form-select').value;
+    if (!off && !def) return toast('先に OFF 隊形 か DEF フロント を選んでください', 2400);
+    const nm = (document.getElementById('combo-name').value || '').trim() || ((off || '(OFFなし)') + ' vs ' + (def || '(DEFなし)'));
+    const C = cmbGet(); C[nm] = { off, def };
+    try { localStorage.setItem('pdl_combos', JSON.stringify(C)); } catch (e) { return toast('登録できませんでした', 2000); }
+    document.getElementById('combo-name').value = ''; cmbFill(nm); toast('セット「' + nm + '」を登録しました', 2200);
+  }
+  function comboCall() {
+    const nm = document.getElementById('combo-sel').value; if (!nm) return toast('呼び出すセットを、先に選んでください', 2000);
+    const c = cmbGet()[nm]; if (!c) return; pushHistory();
+    if (c.off) { const a = document.getElementById('off-form-select'); a.value = c.off; applySelectedOff(false); }
+    if (c.def) { const b = document.getElementById('def-form-select'); b.value = c.def; applySelectedDef(false); }
+    render(); toast('セット「' + nm + '」を呼び出しました', 2000);
+  }
+  function comboDel() {
+    const nm = document.getElementById('combo-sel').value; if (!nm) return toast('削除するセットを、先に選んでください', 2000);
+    if (!confirm('セット「' + nm + '」を削除しますか？')) return; const C = cmbGet(); delete C[nm]; try { localStorage.setItem('pdl_combos', JSON.stringify(C)); } catch (e) {} cmbFill('');
+  }
+  try { setTimeout(() => cmbFill(''), 0); } catch (e) {}
+  function stepPlay(d) {
+    const rows = [...document.querySelectorAll('#play-list .play-row')]; if (!rows.length) return toast('保存したプレーがありません', 1800);
+    let i = rows.findIndex(r => r.dataset.k === curPlayName);
+    i = i < 0 ? (d > 0 ? 0 : rows.length - 1) : Math.max(0, Math.min(rows.length - 1, i + d));
+    const k = rows[i].dataset.k; if (!savedPlays[k]) return;
+    loadPlayObj(k, savedPlays[k]); try { rows[i].scrollIntoView({ block: 'nearest' }); } catch (e) {}
+    toast((i + 1) + ' / ' + rows.length + '  ' + nameOf(k), 1400);
+  }
+  function flipDup(name) {
+    const p = savedPlays[name]; if (!p) return;
+    loadPlayObj(name, p); flipLR();
+    const set = p.set || '', base = (p.pname || nameOf(name)) + ' (反転)', u = uniqueKey(set, base);
+    commitPlay(u.key, newId(), null, set, u.name);
+    toast('「' + u.name + '」として、左右反転して複製しました', 2800);
   }
   function duplicateSelected() {
     if (!selectedObj || !selectedObj.item || !['text', 'line', 'zone'].includes(selectedObj.type)) { toast('複製したい文字・線・ゾーンを、先に選んでください', 2400); return; }
@@ -4727,6 +4909,12 @@ const GridironApp = (() => {
     render();
   }
 
+  function addBall() {
+    pushHistory();
+    const c = players.find(p => p.side !== 'def' && (p.label || '').trim().toUpperCase() === 'C');
+    players.push({ label: '', shape: 'ball', side: 'off', x: c ? c.x : W / 2, y: c ? c.y + 30 : losY + 30, strokeColor: '#1e293b', fillColor: '#92400e', visible: true });
+    selectedObj = { type: 'player', item: players[players.length - 1] }; render(); toast('ボールを置きました（ドラッグで動かせます / Delete で消します）', 2600);
+  }
   function addPlayer(label, shape, side) {
     pushHistory();
     players.push({ label, shape, side, x: W / 2, y: side === 'def' ? losY - 40 : losY + 40, strokeColor: side === 'def' ? '#1e293b' : '#000000', fillColor: side === 'def' ? 'transparent' : '#ffffff', visible: true });
@@ -4894,7 +5082,7 @@ const GridironApp = (() => {
     document.getElementById('call-play').value = pData.callInfo?.play || '';
     { const vv = document.getElementById('call-vs'); if (vv) vv.value = pData.callInfo?.vs || ''; }
     { const sc = pData.scout || {}; [['sc-ballon', 'ballOn'], ['sc-dd', 'dd'], ['sc-no', 'no']].forEach(([id, k]) => { const e = document.getElementById(id); if (e) e.value = sc[k] || ''; }); }
-    curPlayName = name; if (!pData.id) pData.id = newId(); curPlayId = pData.id; setTimeout(() => { dirty = false; updateSaveState(); }, 0);
+    curPlayName = name; if (!pData.id) pData.id = newId(); curPlayId = pData.id; setTimeout(() => { try { hdrBasicSync(); } catch (e) {} }, 0); setTimeout(() => { dirty = false; updateSaveState(); }, 0);
     { const ta = document.getElementById('title-auto'); if (ta) { const cc = pData.cat === 'shift' ? 'motion' : (pData.cat || 'play'); ta.checked = cc !== 'play' && !catFields(cc).manual; } }
     document.getElementById('play-notes').value = pData.notes || '';
     pnLoad(pData.pnotes);
@@ -5036,7 +5224,7 @@ const GridironApp = (() => {
     if (c === 'form') {
       const off = players.filter(p => p.side !== 'def' && p.visible !== false), OL = ['LT', 'LG', 'C', 'RG', 'RT', 'OT', 'OG', 'T', 'G'];
       const cc = off.find(p => (p.label || '').trim().toUpperCase() === 'C') || off.find(p => p.shape === 'square'), cx = cc ? cc.x : W / 2;
-      const rec = off.filter(p => !OL.includes((p.label || '').trim().toUpperCase()) && (p.label || '').trim().toUpperCase() !== 'QB' && p.shape !== 'square');
+      const rec = off.filter(p => !OL.includes((p.label || '').trim().toUpperCase()) && (p.label || '').trim().toUpperCase() !== 'QB' && p.shape !== 'square' && p.shape !== 'ball');
       const backs = rec.filter(p => p.y - losY >= 45).length, wide = rec.filter(p => p.y - losY < 45);
       if (!wide.length) return '';
       const l = wide.filter(p => p.x < cx).length, r = wide.length - l;
@@ -5089,9 +5277,25 @@ const GridironApp = (() => {
       toast('「' + u.key + '」を保存しました。続けて、同じタイトルの次のプレーを作れます', 2800);
     }
   }
-  function saveAs() {
+  function askText(title, def) {
+    return new Promise(res => {
+      const ov = document.createElement('div');
+      ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:100000;display:flex;align-items:center;justify-content:center;';
+      const box = document.createElement('div');
+      box.style.cssText = 'background:#18181b;color:#e4e4e7;border:1px solid #3f3f46;border-radius:10px;padding:16px;width:420px;max-width:92vw;font-size:13px;';
+      box.innerHTML = '<div style="font-weight:bold;margin-bottom:8px;white-space:pre-wrap"></div><input type="text" style="width:100%;box-sizing:border-box;padding:8px;font-size:14px;margin-bottom:10px"><div style="display:flex;gap:8px"><button data-k="ok" style="flex:1;padding:9px;background:#059669;color:#fff;border:0;border-radius:6px">保存</button><button data-k="no" style="flex:1;padding:9px;background:#52525b;color:#fff;border:0;border-radius:6px">キャンセル</button></div>';
+      box.firstChild.textContent = title; const inp = box.querySelector('input'); inp.value = def || '';
+      const done = v => { ov.remove(); res(v); };
+      box.querySelector('[data-k=ok]').onclick = () => done(inp.value);
+      box.querySelector('[data-k=no]').onclick = () => done(null);
+      inp.onkeydown = e => { if (e.key === 'Enter') done(inp.value); else if (e.key === 'Escape') done(null); };
+      ov.onclick = e => { if (e.target === ov) done(null); };
+      ov.appendChild(box); document.body.appendChild(ov); inp.focus(); inp.select();
+    });
+  }
+  async function saveAs() {
     const set = curSet();
-    const t = prompt('新しいプレーとして保存します。プレー名を入力してください' + (set ? '(タイトル: ' + set + ')' : '') + ':', curName() || 'Untitled Play');
+    const t = await askText('新しいプレーとして保存します。プレー名を入力してください' + (set ? '(タイトル: ' + set + ')' : '') + ':', curName() || 'Untitled Play');
     if (t === null) return;
     const u = uniqueKey(set, t.trim() || 'Untitled Play'); commitPlay(u.key, newId(), null, set, u.name);
   }
@@ -5099,7 +5303,7 @@ const GridironApp = (() => {
     players = []; lines = []; zones = []; texts = []; selectedObj = null; currentLine = null;
     ['set-name', 'play-name', 'off-personnel-input', 'def-personnel-input', 'meta-defFront', 'meta-stunts', 'meta-blitz', 'meta-coverage', 'call-shift', 'call-formation', 'call-motion', 'call-play', 'call-vs', 'sc-ballon', 'sc-dd', 'sc-no'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
     const ta = document.getElementById('title-auto'); if (ta) ta.checked = true;
-    curPlayId = null; curPlayName = ''; render();
+    curPlayId = null; curPlayName = ''; render(); setTimeout(() => { try { hdrBasicSync(); } catch (e) {} }, 0);
   }
   async function closePlay() {
     if (!(await confirmDirty('Close'))) return;
@@ -5411,6 +5615,8 @@ const GridironApp = (() => {
       div.querySelector('.mvu').onclick = e => { e.stopPropagation(); movePlay(name, ks, -1); };
       div.querySelector('.mvd').onclick = e => { e.stopPropagation(); movePlay(name, ks, 1); };
       div.querySelector('.mvc').onclick = e => { e.stopPropagation(); const sel = [...playSel].filter(k => savedPlays[k]); openMoveMenu(e.currentTarget, (playSel.has(name) && sel.length > 1) ? sel : [name]); };
+      { const fb = document.createElement('button'); fb.type = 'button'; fb.className = 'mini-btn'; fb.textContent = '⇋'; fb.title = '左右を反転して、別のプレーとして複製(元のプレーは、そのまま残ります)'; fb.style.cssText = 'padding:0 6px;font-size:11px;margin-right:3px;flex:none;';
+        fb.onclick = e => { e.stopPropagation(); flipDup(name); }; div.querySelector('.mvc').after(fb); }
       div.querySelector('.mrg').onclick = e => { e.stopPropagation(); mergePlayObj(name, savedPlays[name]); };
       div.dataset.k = name; div.classList.add('play-row'); div.title = (div.title ? div.title + '\n' : '') + 'ドラッグで、順番を入れ替えられます';
       { const gp = document.createElement('span'); gp.textContent = '⠿'; gp.className = 'grip'; gp.style.cssText = 'flex:none;cursor:grab;touch-action:none;color:#71717a;margin-right:3px;'; div.insertBefore(gp, div.firstChild);
@@ -6369,7 +6575,7 @@ const GridironApp = (() => {
   }
 
   return {
-    init, setMode, undo, redo, toast, toggleBlockEnd, openFontDialog, deleteSelected, addPlayer, clearField, render,
+    init, toggleHdrMore, hdrBasicSync, addBall, stepPlay, flipDup, laySave, layApply, layDel, comboSave, comboCall, comboDel, setMode, undo, redo, toast, toggleBlockEnd, openFontDialog, deleteSelected, addPlayer, clearField, render,
     selectGroup, applySelectedOff, applySelectedDef, renameFormation, moveFormation, openFormOrder, openFormPicker, smOp, rtOp, covOp, cdOp, visOp, pbPreset, pbSecAll, backupAll, restoreAll, restoreFile, openCatPicker, placeDef34, placeDef425, placeDef43, placeOff11, assignFormCat, catAdd, catRename, catDelete, catMove, overwriteFormation, createNewFormation, deleteFormation, clearOffOnly, clearDefOnly,
     histNow, histAutoChanged, ulOp, ulReset, ulLoad, ulClear, pdfExport, playerFileExport, flipOffDefPositions, flipLR, duplicateSelected, togglePenOnly, shareExport, editTextContent, textEditStart, savePlayAs, nudgeDir, pnSide, pnAdd, pnFromField, pnReset, renameGroup, resetGroupNames, changeOffHashPosition, changeDefHashPosition, alignSide,
     changePlayerSize, syncPlayTitle, changeFieldSettings, changeEndZone, changeSelectedColor, updateLineProps, updateTextProps,
