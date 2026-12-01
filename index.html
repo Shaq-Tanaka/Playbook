@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v204)</title>
+<title>Play Draw Lab (Pro Edition v207)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -367,7 +367,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v204</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v207</span></span>
     </div>
 
     <div class="tool-group" style="background:#1e1e22; border-radius:5px;">
@@ -988,6 +988,7 @@
         <span style="font-size: 10.5px; color: #fff; white-space:nowrap;">Name:</span>
         <input type="text" id="play-name" value="Gun 3x1 (Trips) - Mesh" oninput="var t=document.getElementById('title-auto');if(t)t.checked=false;GridironApp.updateSaveState();" style="flex:2; min-width:90px; font-weight:bold; color:#ffffff;"><label title="オン: FORM/SHIFT/PLAY CALLから自動でタイトルを作ります。オフ: 保存タイトルを自由に手で決められます" style="font-size:10.5px; color:#fff; white-space:nowrap; display:flex; align-items:center; gap:2px;"><input type="checkbox" id="title-auto" checked style="width:auto;">自動</label></span>
         <button onclick="GridironApp.save()" title="開いているプレーがあれば上書き。New の状態なら、新しいプレーとして保存して、そのまま New に戻ります(連続保存)" style="background:#10b981; border-color:#059669; font-weight:bold; white-space:nowrap;">💾 Save</button>
+        <button onclick="GridironApp.nextPage()" title="いまの図を保存して、次のページ(新しい図)へ進みます。Category と Title は引き継ぎます。名前は自動で「Title - 番号」" style="background:#2563eb; border-color:#3b82f6; font-weight:bold; white-space:nowrap;">次のページ ▶</button><label title="オン: 前の図をコピーして次のページを始めます(Front の DB を消した状態などを続けたいとき)。オフ: 白紙から始めます" style="font-size:10.5px;display:flex;align-items:center;gap:3px;white-space:nowrap;cursor:pointer;"><input type="checkbox" id="np-keep" style="width:auto" onchange="try{localStorage.setItem('pdl_npkeep',this.checked?'1':'0')}catch(e){}">前の図を引き継ぐ</label>
         <button onclick="GridironApp.saveAs()" title="タイトルを入力して、新しいプレーとして保存します(元のプレーは、そのまま残ります)" style="white-space:nowrap;">Save as…</button>
         <button onclick="GridironApp.closePlay()" title="いまのプレーを閉じて、空の状態に戻します" style="white-space:nowrap;">Close</button>
         <button onclick="GridironApp.newPlay()" title="新しいプレーを始めます(空の図 / いまの図をコピー を選べます)" style="white-space:nowrap;">New</button>
@@ -1564,7 +1565,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v204', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v207', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -1915,6 +1916,7 @@ const GridironApp = (() => {
     initTouchUI();
     initPanels();
     try { initShapePickers(); } catch (e) { console.warn('shapePickers', e); }
+    try { const nk = document.getElementById('np-keep'); if (nk) nk.checked = localStorage.getItem('pdl_npkeep') === '1'; } catch (e) {}
     setTimeout(() => { try { hdrBasicSync(); } catch (e) {} }, 300);
     syncPenUI();
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
@@ -2693,7 +2695,10 @@ const GridironApp = (() => {
     const hd = '<span class="cat-hd" style="flex:none; padding:2px 8px; color:#71717a; touch-action:none; cursor:grab; user-select:none;" title="Drag to reorder">☰</span>';
     const draw = () => {
       pop.innerHTML = '';
+      let lastG = -1;
       allCats().forEach(c => {
+        const g = catGrp(c.k);
+        if (g !== lastG) { lastG = g; const gh = document.createElement('div'); gh.textContent = CAT_GRP_NAME[g]; gh.style.cssText = 'padding:4px 10px 2px;font-size:10.5px;font-weight:bold;color:' + (g === 1 ? '#34d399' : g === 2 ? '#f87171' : '#a1a1aa') + ';border-top:1px solid #2f2f33;background:#111114;'; pop.appendChild(gh); }
         const row = document.createElement('div'); row.className = 'cat-pop-row'; row.dataset.k = c.k;
         row.style.cssText = 'display:flex; align-items:center; padding:7px 4px 7px 10px; cursor:pointer;' + (c.k === sel.value ? 'background:#2563eb; color:#fff;' : '');
         row.innerHTML = `<span style="flex:1;">${esc(c.l)}</span>${hd}`;
@@ -5385,7 +5390,7 @@ const GridironApp = (() => {
     return (document.getElementById('play-name').value || '').trim();
   };
   function save() {
-    const k = keyOfId(curPlayId), set = curSet(), name = curName() || 'Untitled Play';
+    const k = keyOfId(curPlayId), set = curSet(), name = curName() || (set ? autoPageName(set) : 'Untitled Play');
     if (k) {   // 開いているプレーを上書き
       const want = composeKey(set, name);
       if (want === k) commitPlay(k, curPlayId, k, set, name);
@@ -5441,10 +5446,37 @@ const GridironApp = (() => {
     dirty = false; updatePlayList(); updateSaveState();
     if (sn) sn.focus();
   }
+
+  // 「Title - 番号」の自動名(同じタイトルの図の数+1。重なれば次の番号)
+  function autoPageName(set) {
+    let n = Object.keys(savedPlays).filter(k => setOf(k) === set).length + 1;
+    while (savedPlays[composeKey(set, set + ' - ' + n)]) n++;
+    return set + ' - ' + n;
+  }
+  // 保存して、次のページへ(Category / Title は引き継ぐ。名前は空にして、次の Save で自動採番)
+  function nextPage() {
+    const set = curSet();
+    if (!set) { toast('先に Title(ページ名)を入れてください', 2400); const sn = document.getElementById('set-name'); if (sn) sn.focus(); return; }
+    const hasObj = players.length + lines.length + zones.length + texts.length > 0;
+    let saved = '';
+    if (hasObj && (dirty || !curPlayId)) {
+      const nm = curName(); save(); saved = nm || '';
+    }
+    const keep = !!(document.getElementById('np-keep') || {}).checked;
+    if (!keep) blankAll(); else { curPlayId = null; curPlayName = ''; selectedObj = null; render(); }
+    const sn = document.getElementById('set-name'), pn = document.getElementById('play-name');
+    if (sn) sn.value = set; if (pn) pn.value = '';
+    const ta = document.getElementById('title-auto'); if (ta) ta.checked = false;
+    dirty = false; updatePlayList(); updateSaveState();
+    toast((hasObj ? '保存しました → ' : '') + '次のページです(' + set + ')', 2400);
+  }
   const savePlay = save;
 
   const BASE_CATS = [['play', 'Play'], ['rt', 'Route Tree'], ['form', 'Formation'], ['front', 'Def Front'], ['stunt', 'Stunts'], ['blitz', 'Blitz'], ['cov', 'Coverage'], ['motion', 'Motion/Shift'], ['prot', 'Protection'], ['other', 'Other']];
   const CAT_INPUT = { rt: 'Route', form: 'Formation', front: 'Front', stunt: 'Stunts', blitz: 'Blitz', cov: 'Cover', motion: 'Motion/Shift', prot: 'Protection', other: 'Other' };
+  let catOver = {}, catHidden = [];
+  try { catOver = JSON.parse(localStorage.getItem('pdl_catover') || '{}') || {}; catHidden = JSON.parse(localStorage.getItem('pdl_cathidden') || '[]') || []; if (!Array.isArray(catHidden)) catHidden = []; } catch (e) { catOver = {}; catHidden = []; }
+  const saveCatBase = () => { try { localStorage.setItem('pdl_catover', JSON.stringify(catOver)); localStorage.setItem('pdl_cathidden', JSON.stringify(catHidden)); } catch (e) {} };
   let customCats = [];
   try { customCats = JSON.parse(localStorage.getItem('gridiron_cats_v1') || '[]').filter(c => c && c.k && c.l); } catch (e) { customCats = []; }
   const saveCats = () => { try { localStorage.setItem('gridiron_cats_v1', JSON.stringify(customCats)); } catch (e) {} };
@@ -5452,10 +5484,13 @@ const GridironApp = (() => {
   try { catOrder = JSON.parse(localStorage.getItem('pdl_catorder') || '[]'); if (!Array.isArray(catOrder)) catOrder = []; } catch (e) { catOrder = []; }
   const saveCatOrder = () => { try { localStorage.setItem('pdl_catorder', JSON.stringify(catOrder)); } catch (e) {} };
   const allCats = () => {
-    const l = BASE_CATS.map(c => ({ k: c[0], l: c[1] })).concat(customCats);
+    const l = BASE_CATS.filter(c => !catHidden.includes(c[0])).map(c => ({ k: c[0], l: catOver[c[0]] || c[1] })).concat(customCats);
     const ix = k => { const i = catOrder.indexOf(k); return i < 0 ? 1e6 : i; };
-    return l.map((c, i) => [c, i]).sort((a, b) => (ix(a[0].k) - ix(b[0].k)) || (a[1] - b[1])).map(a => a[0]);
+    return l.map((c, i) => [c, i]).sort((a, b) => (catGrp(a[0].k) - catGrp(b[0].k)) || (ix(a[0].k) - ix(b[0].k)) || (a[1] - b[1])).map(a => a[0]);
   };
+  // 攻撃 / 守備 の2段にまとめる(0=全体 1=攻撃 2=守備 3=その他)
+  const CAT_GRP_NAME = ['全体', '攻撃 (OFF)', '守備 (DEF)', 'その他'];
+  const catGrp = k => ({ play: 0, form: 1, motion: 1, shift: 1, rt: 1, prot: 1, front: 2, stunt: 2, blitz: 2, cov: 2 })[k] ?? 3;
   function moveCat(k, dir) {
     const l = allCats().map(c => c.k), i = l.indexOf(k), j = i + dir; if (i < 0 || j < 0 || j >= l.length) return;
     [l[i], l[j]] = [l[j], l[i]]; catOrder = l; saveCatOrder(); fillCatSelects(); updatePlayList();
@@ -5630,7 +5665,10 @@ const GridironApp = (() => {
     const cnt = {}; Object.values(savedPlays).forEach(p => { const c = p.cat || 'play'; cnt[c] = (cnt[c] || 0) + 1; });
     const items = [['all', 'All', Object.keys(savedPlays).length]].concat(allCats().map(c => [c.k, c.l, cnt[c.k] || 0]));
     box.innerHTML = '';
-    items.forEach(([k, l, n]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mini-btn'; b.textContent = l + (n ? ' ' + n : ''); b.style.cssText = 'padding:2px 7px; font-size:10px;' + (sel.value === k ? 'background:#2563eb; border-color:#60a5fa; color:#fff;' : ''); b.onclick = () => { if (dragSwallow) return; sel.value = k; updatePlayList(); };
+    let lastG = -1;
+    items.forEach(([k, l, n]) => {
+      if (k !== 'all') { const g = catGrp(k); if (g !== lastG) { lastG = g; const gl = document.createElement('span'); gl.textContent = CAT_GRP_NAME[g]; gl.style.cssText = 'flex-basis:100%;font-size:9.5px;font-weight:bold;margin-top:2px;color:' + (g === 1 ? '#34d399' : g === 2 ? '#f87171' : '#a1a1aa') + ';'; box.appendChild(gl); } }
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'mini-btn'; b.textContent = l + (n ? ' ' + n : ''); b.style.cssText = 'padding:2px 7px; font-size:10px;' + (sel.value === k ? 'background:#2563eb; border-color:#60a5fa; color:#fff;' : ''); b.onclick = () => { if (dragSwallow) return; sel.value = k; updatePlayList(); };
       if (k !== 'all') { b.dataset.k = k; b.classList.add('cat-chip'); b.style.touchAction = 'none'; b.style.cursor = 'grab'; b.title = 'Drag to reorder'; b.onpointerdown = e => dragSort(e, k, '.cat-chip', catMoveTo, kk => catLabel(kk)); }
       box.appendChild(b); });
     { let tg = document.getElementById('catchips-toggle');
@@ -5651,8 +5689,9 @@ const GridironApp = (() => {
       ov.innerHTML = `<div style="background:#18181b; color:#e4e4e7; border:1px solid #3f3f46; border-radius:8px; padding:14px; width:380px; max-width:92vw; max-height:85vh; overflow:auto; font-size:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><b style="font-size:14px;">Categories</b><button id="cm-close" style="padding:2px 8px;">✕ 閉じる</button></div>
         <div style="display:flex; gap:4px; margin-bottom:10px;"><input id="cm-new" type="text" placeholder="追加するCategory名（例: Screen）" style="flex:1;"><button id="cm-add" style="background:#10b981; border-color:#059669; font-weight:bold; white-space:nowrap;">＋ 追加</button></div>
-        <div style="color:#a1a1aa; margin-bottom:4px;">Drag ☰ to reorder (you can also drag the category buttons above the play list). Rename / delete below. Built-in categories can be reordered but not renamed.</div>
-        ${allCats().map((c, n, arr) => { const ci = customCats.findIndex(x => x.k === c.k); return `<div class="cm-row" data-k="${c.k}" style="display:flex; gap:4px; margin-bottom:4px; align-items:center;"><span class="cm-hd" style="flex:none; cursor:grab; padding:2px 8px; color:#a1a1aa; touch-action:none; user-select:none;" title="Drag to reorder">☰</span>${ci >= 0 ? `<input data-i="${ci}" class="cm-name" type="text" value="${esc(c.l)}" style="flex:1;"><button data-i="${ci}" class="cm-ren">✔ Rename</button><button data-i="${ci}" class="cm-del danger">Delete</button>` : `<span style="flex:1; padding:4px 6px; color:#a1a1aa;">${esc(c.l)} <span style="color:#71717a;">(built-in)</span></span>`}</div>`; }).join('')}
+        <div style="color:#a1a1aa; margin-bottom:4px;">Drag ☰ to reorder (you can also drag the category buttons above the play list). Rename / delete below. すべてのカテゴリーで、名前の変更・削除ができます(Play と Other は削除不可)。</div>
+        ${allCats().map((c, n, arr) => { const ci = customCats.findIndex(x => x.k === c.k); return `<div class="cm-row" data-k="${c.k}" style="display:flex; gap:4px; margin-bottom:4px; align-items:center;"><span class="cm-hd" style="flex:none; cursor:grab; padding:2px 8px; color:#a1a1aa; touch-action:none; user-select:none;" title="Drag to reorder">☰</span>${ci >= 0 ? `<input data-i="${ci}" class="cm-name" type="text" value="${esc(c.l)}" style="flex:1;"><button data-i="${ci}" class="cm-ren">✔ Rename</button><button data-i="${ci}" class="cm-del danger">Delete</button>` : `<input data-bk="${c.k}" class="cm-bname" type="text" value="${esc(c.l)}" style="flex:1;"><button data-bk="${c.k}" class="cm-bren">✔ Rename</button>${(c.k === 'play' || c.k === 'other') ? '<span style="width:58px;flex:none;color:#71717a;font-size:10px;text-align:center;" title="この2つは、消せません">固定</span>' : `<button data-bk="${c.k}" class="cm-bdel danger">Delete</button>`}`}</div>`; }).join('')}
+        ${catHidden.length ? `<div style="margin-top:8px;color:#a1a1aa;">非表示にしたカテゴリー(戻せます):</div>` + catHidden.map(k => { const b = BASE_CATS.find(x => x[0] === k); return b ? `<div style="display:flex;gap:4px;margin-top:3px;align-items:center;"><span style="flex:1;padding:4px 6px;color:#a1a1aa;">${esc(catOver[k] || b[1])}</span><button data-bk="${k}" class="cm-brest">↩ 戻す</button></div>` : ''; }).join('') : ''}
       </div>`;
       ov.querySelectorAll('.cm-row').forEach(r => { r.querySelector('.cm-hd').onpointerdown = e => { e.preventDefault(); dragSort(e, r.dataset.k, '.cm-row', (a, b) => { catMoveTo(a, b); draw(); }, kk => catLabel(kk)); }; });
       const add = () => { const v = ov.querySelector('#cm-new').value.trim(); if (!v) return; const k = 'c_' + Date.now().toString(36); customCats.push({ k, l: v }); saveCats(); fillCatSelects(); document.getElementById('play-cat').value = k; updatePlayList(); draw(); };
@@ -5660,6 +5699,17 @@ const GridironApp = (() => {
       ov.querySelector('#cm-add').onclick = add;
       ov.querySelector('#cm-new').onkeydown = e => { if (e.key === 'Enter') add(); };
       ov.querySelectorAll('.cm-ren').forEach(b => b.onclick = () => { const i = +b.dataset.i, v = ov.querySelector(`.cm-name[data-i="${i}"]`).value.trim(); if (!v) return; customCats[i].l = v; saveCats(); fillCatSelects(); updatePlayList(); draw(); });
+      ov.querySelectorAll('.cm-bren').forEach(b => b.onclick = () => { const k = b.dataset.bk, v = ov.querySelector(`.cm-bname[data-bk="${k}"]`).value.trim(); if (!v) return; const base = (BASE_CATS.find(x => x[0] === k) || [])[1]; if (v === base) delete catOver[k]; else catOver[k] = v; saveCatBase(); fillCatSelects(); updatePlayList(); draw(); toast('名前を変更しました', 1500); });
+      ov.querySelectorAll('.cm-bname').forEach(inp => inp.onkeydown = e => { if (e.key === 'Enter') ov.querySelector(`.cm-bren[data-bk="${inp.dataset.bk}"]`).click(); });
+      ov.querySelectorAll('.cm-bdel').forEach(b => b.onclick = () => {
+        const k = b.dataset.bk, n = Object.keys(savedPlays).filter(x => (savedPlays[x].cat || 'play') === k).length;
+        if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = n ? `本当に削除？(${n}件は「Other」へ)` : '本当に削除？'; return; }
+        Object.keys(savedPlays).forEach(x => { if ((savedPlays[x].cat || 'play') === k) savedPlays[x].cat = 'other'; });
+        if (!catHidden.includes(k)) catHidden.push(k); saveCatBase();
+        const pc = document.getElementById('play-cat'); if (pc && pc.value === k) pc.value = 'play';
+        fillCatSelects(); persistPlays(); updatePlayList(); draw(); toast('削除しました(下の「戻す」で復活できます)', 2200);
+      });
+      ov.querySelectorAll('.cm-brest').forEach(b => b.onclick = () => { catHidden = catHidden.filter(x => x !== b.dataset.bk); saveCatBase(); fillCatSelects(); updatePlayList(); draw(); });
       ov.querySelectorAll('.cm-name').forEach(inp => inp.onkeydown = e => { if (e.key === 'Enter') ov.querySelector(`.cm-ren[data-i="${inp.dataset.i}"]`).click(); });
       ov.querySelectorAll('.cm-del').forEach(b => b.onclick = () => {
         const i = +b.dataset.i, c = customCats[i], n = Object.keys(savedPlays).filter(x => savedPlays[x].cat === c.k).length;
@@ -6699,7 +6749,7 @@ const GridironApp = (() => {
   }
 
   return {
-    init, toggleHdrMore, hdrBasicSync, addBall, stepPlay, flipDup, laySave, layApply, layDel, comboSave, comboCall, comboDel, setMode, undo, redo, toast, toggleBlockEnd, openFontDialog, deleteSelected, addPlayer, clearField, render,
+    init, nextPage, toggleHdrMore, hdrBasicSync, addBall, stepPlay, flipDup, laySave, layApply, layDel, comboSave, comboCall, comboDel, setMode, undo, redo, toast, toggleBlockEnd, openFontDialog, deleteSelected, addPlayer, clearField, render,
     selectGroup, applySelectedOff, applySelectedDef, renameFormation, moveFormation, openFormOrder, openFormPicker, smOp, rtOp, covOp, cdOp, visOp, pbPreset, pbSecAll, backupAll, restoreAll, restoreFile, openCatPicker, placeDef34, placeDef425, placeDef43, placeOff11, assignFormCat, catAdd, catRename, catDelete, catMove, overwriteFormation, createNewFormation, deleteFormation, clearOffOnly, clearDefOnly,
     histNow, histAutoChanged, ulOp, ulReset, ulLoad, ulClear, pdfExport, playerFileExport, flipOffDefPositions, flipLR, duplicateSelected, togglePenOnly, shareExport, editTextContent, textEditStart, savePlayAs, nudgeDir, pnSide, pnAdd, pnFromField, pnReset, renameGroup, resetGroupNames, changeOffHashPosition, changeDefHashPosition, alignSide,
     changePlayerSize, syncPlayTitle, changeFieldSettings, changeEndZone, changeSelectedColor, updateLineProps, updateTextProps,
