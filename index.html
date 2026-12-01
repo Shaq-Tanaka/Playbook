@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v202)</title>
+<title>Play Draw Lab (Pro Edition v203)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -367,7 +367,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v202</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v203</span></span>
     </div>
 
     <div class="tool-group" style="background:#1e1e22; border-radius:5px;">
@@ -1564,7 +1564,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v202', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v203', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -1994,6 +1994,41 @@ const GridironApp = (() => {
     build('pb-template-type', '雛形の種類', 3, v => (T[v] ? T[v]() : ''));
     const o = document.getElementById('pb-orientation'); if (o) o.addEventListener('change', () => { const p = picks[1]; if (p) p.draw(); });
     setInterval(() => picks.forEach(p => p.mark()), 700);   // 他の操作で値が変わったときも、枠を合わせる
+  }
+
+
+  // ===== 図の上で、そのまま文字を打ち込む（Enter=確定 / Shift+Enter=改行 / Esc=取消）=====
+  function editTextInPlace(obj, nx, ny) {
+    return new Promise(res => {
+      const old = document.getElementById('txt-inplace'); if (old) old.remove();
+      const rect = canvas.getBoundingClientRect();
+      const tx = obj ? obj.x : nx, ty = obj ? obj.y : ny;
+      const fs = parseInt(obj ? obj.fontSize : document.getElementById('text-size').value, 10) || 15;
+      const fam = obj ? obj.fontFamily : document.getElementById('text-font').value;
+      const sty = obj ? obj.fontStyle : document.getElementById('text-style').value;
+      const col = obj ? obj.color : document.getElementById('text-color').value;
+      const ta = document.createElement('textarea'); ta.id = 'txt-inplace'; ta.rows = 1; ta.spellcheck = false; ta.placeholder = '文字を入力';
+      const f = fs * zoom;
+      ta.style.cssText = `position:fixed;z-index:100001;box-sizing:content-box;resize:none;overflow:hidden;white-space:pre;margin:0;padding:2px 4px;min-width:90px;width:auto;background:rgba(255,255,255,.94);color:${col};border:2px solid #2563eb;border-radius:3px;outline:none;line-height:1.25;font:${(sty || 'normal')} ${f}px "${fam || 'Calibri'}", sans-serif;left:${rect.left + (tx * zoom) - 6}px;top:${rect.top + (ty * zoom) - f * 0.7}px;`;
+      ta.style.lineHeight = '1.25';
+      if (obj) { ta.value = obj.text || ''; obj._editing = true; render(); }
+      const fit = () => { const L = ta.value.split('\n'); ta.rows = Math.max(1, L.length); ta.style.width = (Math.max(90, Math.max(...L.map(q => q.length)) * f * 0.62 + 14)) + 'px'; };
+      let done = false;
+      const finish = (ok) => {
+        if (done) return; done = true;
+        const v = ta.value; ta.remove();
+        if (obj) {
+          obj._editing = false;
+          if (ok && v.trim() !== '' && v !== obj.text) { pushHistory(); obj.text = v.replace(/\s+$/, ''); syncTextControls(obj); }
+          render(); res(null);
+        } else { res(ok ? v : null); setMode('select'); }
+      };
+      ta.oninput = fit;
+      ta.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); finish(true); } else if (e.key === 'Escape') { e.preventDefault(); finish(false); } };
+      ta.onblur = () => finish(true);
+      ta.onmousedown = ta.onpointerdown = e => e.stopPropagation();
+      document.body.appendChild(ta); fit(); setTimeout(() => { ta.focus(); ta.select(); }, 0);
+    });
   }
 
   function initPanels() {
@@ -3911,26 +3946,29 @@ const GridironApp = (() => {
     }
 
     texts.forEach(t => {
-      if (grpHidden(t)) return;
+      if (grpHidden(t) || t._editing) return;
       ctx.save();
       const isSel = !hideHandles && selectedObj && selectedObj.item === t;
       ctx.font = `${t.fontStyle || 'normal'} ${t.fontSize || 15}px "${t.fontFamily || 'Calibri'}", sans-serif`;
       ctx.fillStyle = t.color || '#000000';
       ctx.textBaseline = 'middle';
       ctx.textAlign = 'left';
-      if (t.box) { const bw = ctx.measureText(t.text).width, bh = parseInt(t.fontSize || 15, 10); ctx.save(); ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.fillRect(t.x - 4, t.y - bh / 2 - 4, bw + 8, bh + 8); ctx.strokeRect(t.x - 4, t.y - bh / 2 - 4, bw + 8, bh + 8); ctx.restore(); }
-      ctx.fillText(t.text, t.x, t.y);
-      if (t.underline) {
-        const uw = ctx.measureText(t.text).width, ufs = parseInt(t.fontSize || 15, 10);
-        ctx.strokeStyle = t.color || '#000000'; ctx.lineWidth = Math.max(1, ufs / 14);
-        ctx.beginPath(); ctx.moveTo(t.x, t.y + ufs * 0.55); ctx.lineTo(t.x + uw, t.y + ufs * 0.55); ctx.stroke();
-      }
+      const TL = String(t.text).split('\n'), TFS = parseInt(t.fontSize || 15, 10), TLH = TFS * 1.25;
+      const TW = Math.max(...TL.map(q => ctx.measureText(q).width)), TH = TFS + (TL.length - 1) * TLH;
+      if (t.box) { const bw = TW, bh = TH; ctx.save(); ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.6; ctx.fillRect(t.x - 4, t.y - bh / 2 - 4, bw + 8, bh + 8); ctx.strokeRect(t.x - 4, t.y - bh / 2 - 4, bw + 8, bh + 8); ctx.restore(); }
+      TL.forEach((q, i) => {
+        const yy = t.y + (i - (TL.length - 1) / 2) * TLH;
+        ctx.fillText(q, t.x, yy);
+        if (t.underline) {
+          const uw = ctx.measureText(q).width;
+          ctx.strokeStyle = t.color || '#000000'; ctx.lineWidth = Math.max(1, TFS / 14);
+          ctx.beginPath(); ctx.moveTo(t.x, yy + TFS * 0.55); ctx.lineTo(t.x + uw, yy + TFS * 0.55); ctx.stroke();
+        }
+      });
 
       if (isSel) {
-        const metrics = ctx.measureText(t.text);
-        const h = parseInt(t.fontSize || 15, 10);
         ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 1.5;
-        ctx.strokeRect(t.x - 4, t.y - h / 2 - 4, metrics.width + 8, h + 8);
+        ctx.strokeRect(t.x - 4, t.y - TH / 2 - 4, TW + 8, TH + 8);
       }
       ctx.restore();
     });
@@ -4516,13 +4554,16 @@ const GridironApp = (() => {
       const arcDir = document.getElementById('line-arc-dir').value;
 
       if (mode === 'text') {
-        const content = prompt('フィールドに配置するテキストを入力してください:');
+        const tObj0 = [...texts].reverse().find(t => Math.abs(t.x - rawX) < 40 && Math.abs(t.y - rawY) < 15);
+        if (tObj0) { setMode('select'); selectedObj = { type: 'text', item: tObj0 }; syncTextControls(tObj0); render(); editTextInPlace(tObj0); return; }
+        editTextInPlace(null, x, y).then(content => {
         if (content && content.trim() !== '') {
           pushHistory();
-          texts.push({ text: content.trim(), x, y, fontFamily: document.getElementById('text-font').value, fontSize: document.getElementById('text-size').value, fontStyle: document.getElementById('text-style').value, color: document.getElementById('text-color').value, underline: document.getElementById('text-underline').checked });
+          texts.push({ text: content.replace(/\s+$/, ''), x, y, fontFamily: document.getElementById('text-font').value, fontSize: document.getElementById('text-size').value, fontStyle: document.getElementById('text-style').value, color: document.getElementById('text-color').value, underline: document.getElementById('text-underline').checked });
           setMode('select');
           render();
         }
+        });
         return;
       }
 
@@ -4618,9 +4659,7 @@ const GridironApp = (() => {
         const to = [...texts].reverse().find(t => Math.abs(t.x - rx) < 56 && Math.abs(t.y - ry) < 26);
         if (to) {
           selectedObj = { type: 'text', item: to }; syncTextControls(to);
-          const nv = prompt('文字を書き換え (空にすると、そのまま残します):', to.text);
-          if (nv !== null && nv.trim() !== '') { pushHistory(); to.text = nv.trim(); syncTextControls(to); }
-          render(); return;
+          editTextInPlace(to); return;
         }
       }
       if (clickTimer) { clearTimeout(clickTimer); clickTimer = null; }
