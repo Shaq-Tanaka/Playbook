@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v207)</title>
+<title>Play Draw Lab (Pro Edition v209)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -367,7 +367,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v207</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v209</span></span>
     </div>
 
     <div class="tool-group" style="background:#1e1e22; border-radius:5px;">
@@ -657,7 +657,7 @@
     </div>
 
     <div class="tool-group">
-      <h4>4. DEF FRONT</h4>
+      <h4>4. DEF</h4>
       <div style="display:flex; gap:3px; margin-bottom:4px; align-items:center;">
         <span style="font-size:10px; color:#fff; font-weight:bold; width:46px; flex:none;">Align:</span>
         <button type="button" onclick="GridironApp.alignSide('def','left')" style="flex:1;" title="ディフェンスを左ハッシュに寄せる">◀ L Hash</button>
@@ -711,7 +711,7 @@
       </div>
       <button onclick="GridironApp.covOp('overwrite')" style="width:100%; font-size:11px; margin-bottom:4px;" title="上で選んだ Cover を、今の図(ゾーン・線・文字)で置き換えます">⟳ 今の図で、選んだ Cover を上書き(変更)</button>
       <label class="chk-label" style="display:flex; gap:6px; align-items:center; font-size:11px;"><input type="checkbox" id="cov-replace" checked style="width:auto; display:inline-block;"> 出すとき、今ある ゾーン・線・文字 を消す</label>
-      <div style="font-size:11px; color:#d4d4d8; margin-top:3px;">FRONT(DEFの陣形)は、上の 4. DEF FRONT で登録・呼び出し</div>
+      <div style="font-size:11px; color:#d4d4d8; margin-top:3px;">FRONT(DEFの陣形)は、上の 4. DEF で登録・呼び出し</div>
     </div>
 
     <div class="tool-group">
@@ -943,6 +943,10 @@
           <option value="left">Hash Left (左ハッシュ)</option>
           <option value="right">Hash Right (右ハッシュ)</option>
         </select>
+      </div>
+      <div class="prop-row">
+        <label style="color:#fcd34d;" title="Formation / Front を選んだとき、自動で左ハッシュに寄せます">自動で:</label>
+        <label class="chk-label" style="flex:1;"><input type="checkbox" id="auto-left" checked style="width:auto" onchange="try{localStorage.setItem('pdl_autoleft',this.checked?'1':'0')}catch(e){}"> 選ぶと L Hash に寄せる</label>
       </div>
       <div class="prop-row">
         <label style="color:#a5b4fc;">Def Align:</label>
@@ -1565,7 +1569,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v207', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v209', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -1916,6 +1920,7 @@ const GridironApp = (() => {
     initTouchUI();
     initPanels();
     try { initShapePickers(); } catch (e) { console.warn('shapePickers', e); }
+    try { const al = document.getElementById('auto-left'); if (al) { const v = localStorage.getItem('pdl_autoleft'); al.checked = v === null ? true : v === '1'; } } catch (e) {}
     try { const nk = document.getElementById('np-keep'); if (nk) nk.checked = localStorage.getItem('pdl_npkeep') === '1'; } catch (e) {}
     setTimeout(() => { try { hdrBasicSync(); } catch (e) {} }, 300);
     syncPenUI();
@@ -2975,8 +2980,15 @@ const GridironApp = (() => {
     const defPlayers = players.filter(p => p.side === 'def');
     const off = OFF11.map(([label, shape, x, relY]) => ({ label, shape, side: 'off', x, y: losY + relY, strokeColor: '#000000', fillColor: '#ffffff', visible: true }));
     players = [...defPlayers, ...off];
-    applyOffHashShift(false);
+    autoLeftHash('off');
     render();
+  }
+  // Formation / Front を選んだとき、自動で左ハッシュに寄せる(設定「選ぶと L Hash に寄せる」がオンのとき)
+  function autoLeftHash(side) {
+    const on = (document.getElementById('auto-left') || { checked: true }).checked;
+    if (!on) { if (side === 'off') applyOffHashShift(false); else applyDefHashShift(false); return; }
+    const el = document.getElementById(side === 'off' ? 'off-hash-pos' : 'def-hash-pos'); if (el) el.value = 'left';
+    if (side === 'off') { orientOffToHash('left'); applyOffHashShift(false, true); snapXYToNumbers('left'); } else applyDefHashShift(false, true);
   }
   function applySelectedOff(recordHist = true) {
     const name = document.getElementById('off-form-select').value;
@@ -2997,8 +3009,7 @@ const GridironApp = (() => {
       visible: p.visible !== false
     }));
     players = [...defPlayers, ...loadedOff];
-    
-    applyOffHashShift(false);
+    autoLeftHash('off');
 
     document.getElementById('call-formation').value = name;
     const formMeta = document.getElementById('meta-formation');
@@ -3033,7 +3044,7 @@ const GridironApp = (() => {
     const pal = l => (defPalette.find(it => it.label === l) || { shape: 'text' });
     const def = DEF425.map(([label, dx, dy]) => ({ label, shape: pal(label).shape || 'text', side: 'def', x: W / 2 + dx, y: losY + dy, strokeColor: '#1e293b', fillColor: 'transparent', visible: true }));
     players = [...offPlayers, ...def];
-    applyDefHashShift(false);
+    autoLeftHash('def');
     render();
   }
   function placeDef34() {
@@ -3043,7 +3054,7 @@ const GridironApp = (() => {
     const pal = l => (defPalette.find(it => it.label === l) || { shape: 'text' });
     const def = DEF34.map(([label, dx, dy]) => ({ label, shape: pal(label).shape || 'text', side: 'def', x: W / 2 + dx, y: losY + dy, strokeColor: '#1e293b', fillColor: 'transparent', visible: true }));
     players = [...offPlayers, ...def];
-    applyDefHashShift(false);
+    autoLeftHash('def');
     render();
   }
   function placeDef43() {
@@ -3053,7 +3064,7 @@ const GridironApp = (() => {
     const pal = l => (defPalette.find(it => it.label === l) || { shape: 'text' });
     const def = DEF43.map(([label, dx, dy]) => ({ label, shape: pal(label).shape || 'text', side: 'def', x: W / 2 + dx, y: losY + dy, strokeColor: '#1e293b', fillColor: 'transparent', visible: true }));
     players = [...offPlayers, ...def];
-    applyDefHashShift(false);
+    autoLeftHash('def');
     render();
   }
   function applySelectedDef(recordHist = true) {
@@ -3073,7 +3084,7 @@ const GridironApp = (() => {
       visible: p.visible !== false
     }));
     players = [...offPlayers, ...loadedDef];
-    applyDefHashShift(false);
+    autoLeftHash('def');
     
     const frontInput = document.getElementById('meta-defFront');
     if (frontInput) frontInput.value = name;   // FRONT の欄には、選んだ Front の名前だけを入れる
@@ -5472,7 +5483,7 @@ const GridironApp = (() => {
   }
   const savePlay = save;
 
-  const BASE_CATS = [['play', 'Play'], ['rt', 'Route Tree'], ['form', 'Formation'], ['front', 'Def Front'], ['stunt', 'Stunts'], ['blitz', 'Blitz'], ['cov', 'Coverage'], ['motion', 'Motion/Shift'], ['prot', 'Protection'], ['other', 'Other']];
+  const BASE_CATS = [['play', 'Play'], ['rt', 'Route Tree'], ['form', 'Formation'], ['front', 'Front'], ['stunt', 'Stunts'], ['blitz', 'Blitz'], ['cov', 'Cover'], ['motion', 'Motion/Shift'], ['prot', 'Protection'], ['other', 'Other']];
   const CAT_INPUT = { rt: 'Route', form: 'Formation', front: 'Front', stunt: 'Stunts', blitz: 'Blitz', cov: 'Cover', motion: 'Motion/Shift', prot: 'Protection', other: 'Other' };
   let catOver = {}, catHidden = [];
   try { catOver = JSON.parse(localStorage.getItem('pdl_catover') || '{}') || {}; catHidden = JSON.parse(localStorage.getItem('pdl_cathidden') || '[]') || []; if (!Array.isArray(catHidden)) catHidden = []; } catch (e) { catOver = {}; catHidden = []; }
@@ -5486,9 +5497,10 @@ const GridironApp = (() => {
   const allCats = () => {
     const l = BASE_CATS.filter(c => !catHidden.includes(c[0])).map(c => ({ k: c[0], l: catOver[c[0]] || c[1] })).concat(customCats);
     const ix = k => { const i = catOrder.indexOf(k); return i < 0 ? 1e6 : i; };
-    return l.map((c, i) => [c, i]).sort((a, b) => (catGrp(a[0].k) - catGrp(b[0].k)) || (ix(a[0].k) - ix(b[0].k)) || (a[1] - b[1])).map(a => a[0]);
+    return l.map((c, i) => [c, i]).sort((a, b) => (catGrp(a[0].k) - catGrp(b[0].k)) || ((catGrp(a[0].k) === 2 ? DEF_ORD.indexOf(a[0].k) - DEF_ORD.indexOf(b[0].k) : 0)) || (ix(a[0].k) - ix(b[0].k)) || (a[1] - b[1])).map(a => a[0]);
   };
   // 攻撃 / 守備 の2段にまとめる(0=全体 1=攻撃 2=守備 3=その他)
+  const DEF_ORD = ['front', 'stunt', 'blitz', 'cov'];   // 守備は、この順番に固定
   const CAT_GRP_NAME = ['全体', '攻撃 (OFF)', '守備 (DEF)', 'その他'];
   const catGrp = k => ({ play: 0, form: 1, motion: 1, shift: 1, rt: 1, prot: 1, front: 2, stunt: 2, blitz: 2, cov: 2 })[k] ?? 3;
   function moveCat(k, dir) {
