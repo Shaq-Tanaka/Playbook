@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v195)</title>
+<title>Play Draw Lab (Pro Edition v197)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -367,7 +367,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v195</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v197</span></span>
     </div>
 
     <div class="tool-group" style="background:#1e1e22; border-radius:5px;">
@@ -1067,19 +1067,17 @@
 
     <div style="flex:1; display:flex; flex-direction:column;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
-        <h4 style="font-size: 10.5px; color: #ffffff;">Saved Plays (保存済み)</h4>
+        <h4 style="font-size: 10.5px; color: #ffffff;">Saved Plays</h4>
         <span id="play-count" style="font-size:10.5px; color:#ffffff;">0件</span>
       </div>
       <div style="display:flex; gap:3px; margin-bottom:3px;">
-        <button class="mini-btn" onclick="GridironApp.backupAll()" style="flex:1; font-size:10px;" title="保存したプレー・Formation・Category・Route・Cover など、すべてを1つのファイルに保存します(バージョンアップ前や、PC/iPad間の移動に)">💾 バックアップ保存</button>
-        <button class="mini-btn" onclick="GridironApp.restoreAll()" style="flex:1; font-size:10px;" title="バックアップのファイルを読み込みます">📂 バックアップ読込</button>
+        <button class="mini-btn" onclick="GridironApp.stepPlay(-1)" style="flex:1; white-space:nowrap; font-size:10.5px;" title="一覧の1つ前のプレーを開く (Alt+←)">◀ 前へ</button>
+        <button class="mini-btn" onclick="GridironApp.stepPlay(1)" style="flex:1; white-space:nowrap; font-size:10.5px;" title="一覧の次のプレーを開く (Alt+→)">次へ ▶</button>
+        <button class="mini-btn" onclick="GridironApp.backupAll()" style="flex:1.6; white-space:nowrap; font-size:10.5px;" title="保存したプレー・Formation・Category・Route・Cover など、すべてを1つのファイルに保存します">💾 バックアップ</button>
+        <button class="mini-btn" onclick="GridironApp.restoreAll()" style="flex:1.2; white-space:nowrap; font-size:10.5px;" title="バックアップのファイルを読み込みます">📂 読込</button>
         <input type="file" id="bk-file" accept=".json,application/json" style="display:none;" onchange="GridironApp.restoreFile(event)">
       </div>
       <select id="play-catf" onchange="GridironApp.updatePlayList()" style="margin-bottom:3px;"><option value="all">Category: All</option><option value="play">Play (通常プレイ)</option><option value="rt">Route Tree</option><option value="form">Formation</option><option value="motion">Motion</option><option value="shift">Shift</option><option value="front">Defense Front / ID</option><option value="blitz">Blitz</option><option value="cov">Coverage</option><option value="prot">Protection</option><option value="other">その他</option></select>
-      <div style="display:flex; gap:3px; margin-bottom:3px;">
-        <button class="mini-btn" onclick="GridironApp.stepPlay(-1)" style="flex:1;" title="一覧の1つ前のプレーを開く (Alt+←)">◀ 前のプレー</button>
-        <button class="mini-btn" onclick="GridironApp.stepPlay(1)" style="flex:1;" title="一覧の次のプレーを開く (Alt+→)">次のプレー ▶</button>
-      </div>
       <input type="text" id="play-search" placeholder="🔍 検索..." oninput="GridironApp.updatePlayList()" style="margin-bottom:3px;">
       <div style="display:flex; gap:3px; align-items:center; margin-bottom:3px;">
         <button class="mini-btn" onclick="GridironApp.selectAllPlays()" style="flex:1;">Select All</button>
@@ -1087,8 +1085,8 @@
         <button class="mini-btn danger" onclick="GridironApp.deleteSelected2()" style="flex:1.4;">🗑 Delete Selected</button>
         <span id="play-sel-n" style="font-size:11px; color:#d4d4d8; white-space:nowrap;">Selected 0</span>
       </div>
-      <div style="border:1px solid #3f3f46; border-radius:5px; padding:5px; margin-bottom:4px; background:#1b1b1f;">
-        <div style="font-size:10.5px; font-weight:bold; color:#fcd34d; margin-bottom:3px;">📤 選んだプレーをまとめて出力 / 配る</div>
+      <details id="sh-box" style="border:1px solid #3f3f46; border-radius:5px; padding:5px; margin-bottom:4px; background:#1b1b1f;">
+        <summary style="font-size:10.5px; font-weight:bold; color:#fcd34d; cursor:pointer;">📤 選んだプレーをまとめて出力 / 配る（PDF・選手用ファイル）</summary>
         <input type="text" id="sh-title" placeholder="資料名(例: 2026 Spring Game Plan)" style="margin-bottom:3px;">
         <div style="display:flex; gap:3px; margin-bottom:3px;">
           <select id="sh-per" style="flex:1;"><option value="1">1ページに 1枚</option><option value="2" selected>1ページに 2枚</option><option value="4">1ページに 4枚</option><option value="6">1ページに 6枚</option><option value="7">1ページに 7枚</option><option value="8">1ページに 8枚</option></select>
@@ -1104,7 +1102,7 @@
           <button class="mini-btn" onclick="GridironApp.playerFileExport()" style="flex:1; font-size:10.5px;" title="選手に配るための、1つのファイル(HTML)を作ります。LINE・メール・AirDropで送れて、スマホ/タブレットで開くだけで見られます">👥 選手用ファイル</button>
         </div>
         <div style="font-size:11px; color:#d4d4d8; margin-top:3px;">一覧の□(または Select All)で、出したいプレーを選んでから押します。</div>
-      </div>
+      </details>
       <div class="play-list" id="play-list"></div>
     </div>
 
@@ -1566,7 +1564,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v195', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v197', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -1937,6 +1935,7 @@ const GridironApp = (() => {
       mb.onclick = e => { e.stopPropagation(); if (pop.style.display === 'block') { pop.style.display = 'none'; return; } const r = mb.getBoundingClientRect(); pop.style.left = Math.max(4, Math.min(innerWidth - 220, r.left)) + 'px'; pop.style.top = (r.bottom + 4) + 'px'; pop.style.display = 'block'; };
       document.addEventListener('click', e => { if (!pop.contains(e.target) && e.target !== mb) pop.style.display = 'none'; });
     } catch (e) { console.warn('viewmenu', e); }
+    try { const d = document.getElementById('sh-box'); if (d) { d.open = (localStorage.getItem('pdl_shbox') === '1'); d.addEventListener('toggle', () => { try { localStorage.setItem('pdl_shbox', d.open ? '1' : '0'); } catch (e) {} }); } } catch (e) {}
     // I: 履歴・下絵を、「その他」の1つの見出しにまとめる
     try {
       const gs = [...sb.querySelectorAll(':scope > .tool-group')].filter(g => /履歴・自動保存|下絵/.test((g.querySelector('h4') || {}).textContent || ''));
@@ -1952,7 +1951,7 @@ const GridironApp = (() => {
     // 折りたたみ: 見出し(先頭の要素)を押して開閉。状態は覚えておく
     const blocks = [...sb.querySelectorAll(':scope > .tool-group'), ...ins.querySelectorAll(':scope > div')];
     const keyOf = b => 'gps_acc_' + (b.querySelector('h4') ? b.querySelector('h4').textContent.trim().slice(0, 24) : '');
-    const defOpen = b => /グループ|ルート|ライン設定|選手配置|FIELD|保存済み|プレイ・状況|Players Note|矢印ボタン|Pencil/.test((b.querySelector('h4') || {}).textContent || '');
+    const defOpen = b => /グループ|ルート|ライン設定|選手配置|FIELD|保存済み|Saved Plays|プレイ・状況|Players Note|矢印ボタン|Pencil/.test((b.querySelector('h4') || {}).textContent || '');
     blocks.forEach(b => {
       const head = b.firstElementChild; if (!head || !b.querySelector('h4')) return;
       head.classList.add('acc-head');
@@ -5502,16 +5501,20 @@ const GridironApp = (() => {
     mk2('pb-cat', [['play', 'Play (通常プレイ)のみ'], ['all', 'All Categories']]);
     buildCatChips();
   }
+  let catOpen = false;
   function buildCatChips() {
     const sel = document.getElementById('play-catf'); if (!sel) return;
     let box = document.getElementById('play-catchips');
-    if (!box) { box = document.createElement('div'); box.id = 'play-catchips'; box.style.cssText = 'display:flex; flex-wrap:wrap; gap:3px; margin-bottom:4px;'; sel.parentNode.insertBefore(box, sel); sel.style.display = 'none'; }
+    if (!box) { box = document.createElement('div'); box.id = 'play-catchips'; box.addEventListener('click', e => { if (e.target.closest('button')) catOpen = false; }, true); box.style.cssText = 'display:flex; flex-wrap:wrap; gap:3px; margin-bottom:4px;'; sel.parentNode.insertBefore(box, sel); sel.style.display = 'none'; }
     const cnt = {}; Object.values(savedPlays).forEach(p => { const c = p.cat || 'play'; cnt[c] = (cnt[c] || 0) + 1; });
     const items = [['all', 'All', Object.keys(savedPlays).length]].concat(allCats().map(c => [c.k, c.l, cnt[c.k] || 0]));
     box.innerHTML = '';
     items.forEach(([k, l, n]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mini-btn'; b.textContent = l + (n ? ' ' + n : ''); b.style.cssText = 'padding:2px 7px; font-size:10px;' + (sel.value === k ? 'background:#2563eb; border-color:#60a5fa; color:#fff;' : ''); b.onclick = () => { if (dragSwallow) return; sel.value = k; updatePlayList(); };
       if (k !== 'all') { b.dataset.k = k; b.classList.add('cat-chip'); b.style.touchAction = 'none'; b.style.cursor = 'grab'; b.title = 'Drag to reorder'; b.onpointerdown = e => dragSort(e, k, '.cat-chip', catMoveTo, kk => catLabel(kk)); }
       box.appendChild(b); });
+    { let tg = document.getElementById('catchips-toggle');
+      if (!tg) { tg = document.createElement('button'); tg.id = 'catchips-toggle'; tg.type = 'button'; tg.className = 'mini-btn'; tg.style.cssText = 'width:100%; text-align:left; margin-bottom:3px; padding:3px 8px; font-size:11px;'; tg.onclick = () => { catOpen = !catOpen; buildCatChips(); }; box.parentNode.insertBefore(tg, box); }
+      const cur = items.find(x => x[0] === sel.value) || items[0]; tg.textContent = '📂 分類: ' + cur[1] + (cur[2] ? ' (' + cur[2] + ')' : '') + (catOpen ? '  ▴' : '  ▾'); box.style.display = catOpen ? 'flex' : 'none'; }
     const ad = document.createElement('button'); ad.type = 'button'; ad.className = 'mini-btn'; ad.textContent = '＋ Category'; ad.title = '新しいCategoryを追加'; ad.style.cssText = 'padding:2px 7px; font-size:10px; background:#059669; border-color:#10b981;'; ad.onclick = manageCats; box.appendChild(ad);
   }
   function manageCats() {
