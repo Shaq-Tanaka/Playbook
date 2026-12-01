@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v222)</title>
+<title>Play Draw Lab (Pro Edition v224)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -369,7 +369,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v222</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v224</span></span>
     </div>
 
     <div class="tool-group" style="background:#1e1e22; border-radius:5px;">
@@ -378,6 +378,11 @@
         <button id="grp-all" onclick="GridironApp.selectGroup('all')" style="flex:1;" title="OFFとDEFの選手を、すべて選びます (Ctrl+A)。ドラッグで、まとめて動かせます">👥 全選手</button>
         <button id="grp-all-lines" onclick="GridironApp.selectGroup('all_lines')" style="flex:1;" title="全選手と、すべての線を選びます。ドラッグで、線も一緒に動きます">👥＋線</button>
         <button id="grp-clear" onclick="GridironApp.selectGroup('clear')" style="flex:.8; background:#7f1d1d;">選択解除</button>
+      </div>
+      <div style="display:flex; gap:3px; margin-bottom:3px;" title="選んだ選手(1人、または、グループ)を、Play Book の図に出す/外す。外した選手は、画面には残ります">
+        <button onclick="GridironApp.pbVis('hide')" style="flex:1; font-size:10.5px; color:#fcd34d;">🚫 PBから外す</button>
+        <button onclick="GridironApp.pbVis('show')" style="flex:1; font-size:10.5px; color:#86efac;">👁 PBに出す</button>
+        <button onclick="GridironApp.pbVis('auto')" style="flex:.6; font-size:10.5px;" title="自動(Front / Stunts は DB を外す)に戻す">自動</button>
       </div>
       <details id="grp-more" style="margin-bottom:3px;"><summary style="font-size:10.5px; color:#a1a1aa; cursor:pointer; padding:2px 0;">グループ別に選ぶ (OFF・DEF・OL・WR・TE・RB・QB)</summary>
       <div class="btn-grid-3" style="margin-bottom:3px;">
@@ -1609,7 +1614,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v222', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v224', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -4224,6 +4229,9 @@ const GridironApp = (() => {
       }
       ctx.restore();
     });
+    if (!hideHandles) {
+      players.forEach(p => { if (p.visible !== false && pbEffHidden(p)) { const r = getPlayerRadius(p.side) + 3; ctx.save(); ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#ef4444'; ctx.font = 'bold 9px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('PB×', p.x, p.y - r - 6); ctx.restore(); } });
+    }
     if (!hideHandles && alignGuides) {
       ctx.save(); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1; ctx.setLineDash([5, 4]);
       alignGuides.xs.forEach(x => { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); });
@@ -4261,7 +4269,7 @@ const GridironApp = (() => {
       symBarEl.addEventListener('mousedown', e => e.stopPropagation());
     }
     if (!sel || sel.visible === false && false) { symBarEl.style.display = 'none'; symBarKey = ''; return; }
-    const key = sel.shape + '|' + players.indexOf(sel);
+    const key = sel.shape + '|' + players.indexOf(sel) + '|' + (pbEffHidden(sel) ? 1 : 0);
     if (symBarKey !== key || !symBarEl.firstChild) {
       symBarEl.innerHTML = '';
       SYM_LIST.concat([['text','文字のみ']]).forEach(([sh, nm]) => {
@@ -4279,6 +4287,10 @@ const GridironApp = (() => {
       { const sp2 = document.createElement('span'); sp2.style.cssText = 'width:1px;background:#52525b;margin:0 3px;align-self:stretch;'; symBarEl.appendChild(sp2);
         const del = document.createElement('button'); del.className = 'sb-x'; del.textContent = '🗑 削除'; del.title = 'この選手を消します（Ctrl+Z で戻せます）'; del.style.cssText = 'color:#fca5a5;';
         del.onclick = ev => { ev.stopPropagation(); pushHistory(); players = players.filter(p => p !== sel); selectedObj = null; render(); toast('選手を削除しました（Ctrl+Z で戻せます）', 1800); };
+        const pb = document.createElement('button'); pb.className = 'sb-x'; const hidNow = pbEffHidden(sel);
+        pb.textContent = hidNow ? '👁 PBに出す' : '🚫 PBから外す'; pb.title = hidNow ? 'この選手を、Play Book の図に出します' : 'この選手を、Play Book の図から外します(画面には残ります)'; pb.style.cssText = 'color:' + (hidNow ? '#86efac' : '#fcd34d') + ';';
+        pb.onclick = ev => { ev.stopPropagation(); pbVis(hidNow ? 'show' : 'hide'); };
+        symBarEl.appendChild(pb);
         symBarEl.appendChild(del); }
       symBarKey = key;
     }
@@ -5389,8 +5401,33 @@ const GridironApp = (() => {
     toast('「' + nm + '」を重ねました(線' + ln.length + '・ゾーン' + zn.length + '・文字' + tx.length + (notes.length ? '・' + notes.join('/') : '') + ')。Ctrl+Zで戻せます', 3600);
   }
 
+  // Front / Stunts の図は、Play Book に DL・LB だけを出す(DB は、画面には残して、出力画像からだけ外す)。Blitz / Coverage は11人のまま
+  const DB_LABELS = ['CB', 'SS', 'FS', 'Ni', 'NB', 'DB', 'Star', 'ST', 'Rover', 'Dime', 'Dm', 'B', 'DS'];
+  // その選手を、Play Book の画像に出さないか(自分で「外す/出す」を決めていれば、それを優先。決めていなければ、Front / Stunts の DB は外す)
+  function pbEffHidden(p) {
+    if (p.pbHide === true) return true;
+    if (p.pbHide === false) return false;
+    const c = (document.getElementById('play-cat') || {}).value || 'play';
+    return (c === 'front' || c === 'stunt') && p.side === 'def' && DB_LABELS.includes(String(p.label || '').trim());
+  }
+  function pbVis(mode) {   // mode: 'hide' = Play Bookから外す / 'show' = 出す / 'auto' = 自動に戻す
+    let t = [];
+    if (selectedObj && selectedObj.type === 'player' && selectedObj.item) t = [selectedObj.item];
+    else if (activeGroup) t = players.filter(p => isPlayerInActiveGroup(p, activeGroup));
+    if (!t.length) return toast('先に、選手(または、グループ)を選んでください', 2400);
+    pushHistory();
+    t.forEach(p => { if (mode === 'auto') delete p.pbHide; else p.pbHide = mode === 'hide'; });
+    symBarKey = ''; render();
+    toast(t.length + '人を、Play Book ' + (mode === 'hide' ? 'から外しました(画面には残ります)' : mode === 'show' ? 'に出すようにしました' : 'の自動設定に戻しました'), 2400);
+  }
   function buildPlayObj() {
+    const catNow = (document.getElementById('play-cat') || {}).value || 'play';
+    const hid = players.filter(p => p.visible !== false && pbEffHidden(p));
+    hid.forEach(p => { p.visible = false; });
     render(true);
+    const imgPre = canvas.toDataURL('image/png');
+    let cropPre = null; try { cropPre = makeCrop(); } catch (e) {}
+    hid.forEach(p => { p.visible = true; });
     const o = {
       cat: document.getElementById('play-cat').value || 'play',
       savedAt: Date.now(), savedBy: shareUser(),
@@ -5421,9 +5458,9 @@ const GridironApp = (() => {
       showGoalPost: document.getElementById('show-goalpost').checked,
       offHashPos: document.getElementById('off-hash-pos').value,
       defHashPos: (document.getElementById('def-hash-pos') || {}).value || 'middle',
-      image: canvas.toDataURL('image/png'), imgH: H
+      image: imgPre, imgH: H
     };
-    try { const cr = makeCrop(); if (cr) { o.cimg = cr.url; o.cw = cr.w; o.ch = cr.h; } } catch (e) {}
+    if (cropPre) { o.cimg = cropPre.url; o.cw = cropPre.w; o.ch = cropPre.h; }
     render(false);
     return o;
   }
@@ -6897,7 +6934,7 @@ const GridironApp = (() => {
   }
 
   return {
-    init, nextPage, toggleHdrMore, hdrBasicSync, addBall, stepPlay, flipDup, laySave, layApply, layDel, comboSave, comboCall, comboDel, setMode, undo, redo, toast, toggleBlockEnd, openFontDialog, deleteSelected, addPlayer, clearField, render,
+    pbVis, init, nextPage, toggleHdrMore, hdrBasicSync, addBall, stepPlay, flipDup, laySave, layApply, layDel, comboSave, comboCall, comboDel, setMode, undo, redo, toast, toggleBlockEnd, openFontDialog, deleteSelected, addPlayer, clearField, render,
     libOp, selectGroup, applySelectedOff, applySelectedDef, renameFormation, moveFormation, openFormOrder, openFormPicker, smOp, rtOp, covOp, cdOp, visOp, pbPreset, pbSecAll, backupAll, restoreAll, restoreFile, openCatPicker, placeDef34, placeDef425, placeDef335, placeDef43, placeOff11, assignFormCat, catAdd, catRename, catDelete, catMove, overwriteFormation, createNewFormation, deleteFormation, clearOffOnly, clearDefOnly,
     histNow, histAutoChanged, ulOp, ulReset, ulLoad, ulClear, pdfExport, playerFileExport, flipOffDefPositions, flipLR, duplicateSelected, togglePenOnly, shareExport, editTextContent, textEditStart, savePlayAs, nudgeDir, pnSide, pnAdd, pnFromField, pnReset, renameGroup, resetGroupNames, changeOffHashPosition, changeDefHashPosition, alignSide,
     changePlayerSize, syncPlayTitle, changeFieldSettings, changeEndZone, changeSelectedColor, updateLineProps, updateTextProps,
