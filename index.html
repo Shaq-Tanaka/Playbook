@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v229)</title>
+<title>Play Draw Lab (Pro Edition v230)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -369,7 +369,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v229</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v230</span></span>
     </div>
 
     <div class="tool-group" style="background:#1e1e22; border-radius:5px;">
@@ -384,11 +384,11 @@
         <button onclick="GridironApp.pbVis('show')" style="flex:1; font-size:10.5px; color:#86efac;">👁 PBに出す</button>
         <button onclick="GridironApp.pbVis('auto')" style="flex:.6; font-size:10.5px;" title="自動(Front / Stunts は DB を外す)に戻す">自動</button>
       </div>
-      <div style="display:flex; gap:8px; align-items:center; margin-bottom:3px; font-size:10.5px; color:#d4d4d8; flex-wrap:wrap;" title="Play Book の図で、OFF を OL と TE だけにするカテゴリーを選びます(Rams のような図)。画面の選手は消えません。選手ごとの「外す/出す」が優先です">
-        <span>PBのOFF=OL+TEだけ:</span>
-        <label style="display:inline-flex; gap:2px; align-items:center;"><input type="checkbox" id="oloff-front" style="width:auto;">Front</label>
-        <label style="display:inline-flex; gap:2px; align-items:center;"><input type="checkbox" id="oloff-stunt" style="width:auto;">Stunts</label>
-        <label style="display:inline-flex; gap:2px; align-items:center;"><input type="checkbox" id="oloff-blitz" style="width:auto;">Blitz</label>
+      <div style="display:flex; gap:8px; align-items:center; margin-bottom:3px; font-size:10.5px; color:#d4d4d8; flex-wrap:wrap;" title="Play Book の図に出す OFF を、カテゴリーごとに選びます(11人 / OL+TE / OLだけ)。画面の選手は消えません。選手ごとの「外す/出す」が優先です">
+        <span>PBのOFF:</span>
+        <label style="display:inline-flex; gap:2px; align-items:center;">Front<select id="oloff-front" style="width:auto; font-size:10px; padding:0 2px;"><option value="all">11人</option><option value="olte">OL+TE</option><option value="ol">OLだけ</option></select></label>
+        <label style="display:inline-flex; gap:2px; align-items:center;">Stunts<select id="oloff-stunt" style="width:auto; font-size:10px; padding:0 2px;"><option value="all">11人</option><option value="olte">OL+TE</option><option value="ol">OLだけ</option></select></label>
+        <label style="display:inline-flex; gap:2px; align-items:center;">Blitz<select id="oloff-blitz" style="width:auto; font-size:10px; padding:0 2px;"><option value="all">11人</option><option value="olte">OL+TE</option><option value="ol">OLだけ</option></select></label>
       </div>
       <details id="grp-more" style="margin-bottom:3px;"><summary style="font-size:10.5px; color:#a1a1aa; cursor:pointer; padding:2px 0;">グループ別に選ぶ (OFF・DEF・OL・WR・TE・RB・QB)</summary>
       <div class="btn-grid-3" style="margin-bottom:3px;">
@@ -1620,7 +1620,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v229', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v230', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -5429,15 +5429,18 @@ const GridironApp = (() => {
     if (pbStuntOffHidden(p, c)) return true;
     return (c === 'front' || c === 'stunt') && p.side === 'def' && DB_LABELS.includes(String(p.label || '').trim());
   }
-  let olOff = { front: false, stunt: true, blitz: false };
-  try { const o = JSON.parse(localStorage.getItem('pdl_oloff') || 'null'); if (o && typeof o === 'object') olOff = Object.assign(olOff, o); } catch (e) {}
+  let olOff = { front: 'all', stunt: 'olte', blitz: 'all' };
+  try { const o = JSON.parse(localStorage.getItem('pdl_oloff') || 'null'); if (o && typeof o === 'object') ['front', 'stunt', 'blitz'].forEach(k => { if (k in o) olOff[k] = o[k] === true ? 'olte' : (o[k] === false ? 'all' : o[k]); }); } catch (e) {}
   ['front', 'stunt', 'blitz'].forEach(k => {
     const el = document.getElementById('oloff-' + k); if (!el) return;
-    el.checked = !!olOff[k];
-    el.addEventListener('change', () => { olOff[k] = el.checked; try { localStorage.setItem('pdl_oloff', JSON.stringify(olOff)); } catch (e) {} dirty = true; try { updateSaveState(); } catch (e) {} render(); toast('Play Book の図: ' + k + ' の OFF は ' + (el.checked ? 'OL と TE だけ' : '11人') + ' にします。もう一度 Save すると、画像に反映されます', 3200); });
+    el.value = olOff[k];
+    el.addEventListener('change', () => { olOff[k] = el.value; try { localStorage.setItem('pdl_oloff', JSON.stringify(olOff)); } catch (e) {} dirty = true; try { updateSaveState(); } catch (e) {} render(); toast('Play Book の図: ' + k + ' の OFF は ' + ({ all: '11人', olte: 'OL と TE だけ', ol: 'OL だけ' })[el.value] + ' にします。もう一度 Save すると、画像に反映されます', 3200); });
   });
-  function pbStuntOffHidden(p, c) {   // 図の OFF を OL と TE だけにする(カテゴリーごとに選べる)
-    return olOff[c] === true && p.side !== 'def' && !['OT', 'OG', 'C', 'T', 'G', 'LT', 'LG', 'RG', 'RT', 'TE', 'Y'].includes(String(p.label || '').trim());
+  function pbStuntOffHidden(p, c) {   // 図に出す OFF を、カテゴリーごとに限定する(OLだけ / OL+TE)
+    const m = olOff[c]; if ((m !== 'ol' && m !== 'olte') || p.side === 'def') return false;
+    const L = String(p.label || '').trim();
+    const ok = ['OT', 'OG', 'C', 'T', 'G', 'LT', 'LG', 'RG', 'RT'].concat(m === 'olte' ? ['TE', 'Y'] : []);
+    return !ok.includes(L);
   }
   function pbVis(mode) {   // mode: 'hide' = Play Bookから外す / 'show' = 出す / 'auto' = 自動に戻す
     let t = [];
