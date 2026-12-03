@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v246)</title>
+<title>Play Draw Lab (Pro Edition v253)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -369,7 +369,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v246</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v253</span></span>
     </div>
 
     <div class="tool-group" style="background:#1e1e22; border-radius:5px;">
@@ -1012,11 +1012,12 @@
         <label class="chk-label"><input type="checkbox" id="show-hash" checked onchange="GridironApp.render()"> Hash</label>
         <label class="chk-label"><input type="checkbox" id="show-goalpost" onchange="GridironApp.render()"> Hポール(上)</label>
         <label class="chk-label"><input type="checkbox" id="snap-grid" checked> スナップ</label>
-        <label class="chk-label" title="オン: 〇や文字の上を線が通っても、線は見えない(選手の下に隠れる)。オフ: 線が〇や文字の上に出る(PlayMaker Pro と同じ)"><input type="checkbox" id="line-under" checked> 線を選手の下に</label>
+        <label class="chk-label" title="オン: 〇や文字の上を線が通っても、線は見えない(選手の下に隠れる)。オフ: 線が〇や文字の上に出る(PlayMaker Pro と同じ)"><input type="checkbox" id="line-under"> 線を選手の下に</label>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; background:#1e1e22; padding:4px 6px; border-radius:4px; border:1px solid var(--border); margin-bottom:5px; font-size:11px;">
         <label class="chk-label" style="white-space:nowrap;" title="オン: 直線・破線・波線は、2か所クリックしたら自動で確定(ダブルクリック不要。PlayMaker Pro と同じ書き方)。曲線・折れ線は従来どおり"><input type="checkbox" id="two-click"> 2クリックで線を確定</label>
-        <label class="chk-label" style="white-space:nowrap;" title="オン: 直線・破線・波線で、最初は真横に短く出てから、斜めに進む線になる(DLの文字からの線など)。起点をクリック → 終点をクリックするだけ"><input type="checkbox" id="h-diag"> 横→斜め</label> 長さ<input type="number" id="h-len" value="6" min="1" max="120" step="1" style="width:46px;" title="真横に出す長さ(px)">
+        <label class="chk-label" style="white-space:nowrap;" title="オン: 線の起点は、クリックした位置(文字の端・〇の内側など)。オフ: 〇・文字をクリックすると、その中心から出る"><input type="checkbox" id="start-click" checked> 起点=クリック位置</label>
+        
       </div>
 
       <div style="display:flex; gap:5px; align-items:center;">
@@ -1640,7 +1641,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v246', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v253', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -4091,7 +4092,7 @@ const GridironApp = (() => {
     if (!(w > 0) || !(h > 0)) return;
     pushHistory(); selectedObj.item.rx = Math.max(6, w * PX_PER_YD / 2); selectedObj.item.ry = Math.max(6, h * PX_PER_YD / 2); render();
   }
-  let lineUnder = true; let twoClick = false; let hDiag = false;
+  let lineUnder = false; let startAtClick = true; let twoClick = false; let hDiag = false;
   function pushHDiag(end) {   // 起点から真横に短く出て、そこから終点へ斜めに進む線(角は角ばらせる)
     const a = currentLine.points[0], len = Math.max(1, parseFloat((document.getElementById('h-len') || {}).value) || 6);
     const dir = end.x >= a.x ? 1 : -1;
@@ -4100,8 +4101,9 @@ const GridironApp = (() => {
     currentLine.corner = 'sharp'; currentLine.keepShort = true;
     finalizeCurrentLine();
   }
-  try { lineUnder = localStorage.getItem('pdl_lineunder') !== '0'; } catch (e) {}
-  try { hDiag = localStorage.getItem('pdl_hdiag') === '1'; const hd = document.getElementById('h-diag'), hl = document.getElementById('h-len'); if (hd) { hd.checked = hDiag; hd.addEventListener('change', () => { hDiag = hd.checked; try { localStorage.setItem('pdl_hdiag', hDiag ? '1' : '0'); } catch (e) {} }); } if (hl) { const v = localStorage.getItem('pdl_hlen2'); if (v) hl.value = v; hl.addEventListener('change', () => { try { localStorage.setItem('pdl_hlen2', hl.value); } catch (e) {} }); } } catch (e) {}
+  try { lineUnder = localStorage.getItem('pdl_lineunder') === '1'; } catch (e) {}
+  try { hDiag = false; const hd = document.getElementById('h-diag'), hl = document.getElementById('h-len'); if (hd) { hd.checked = hDiag; hd.addEventListener('change', () => { hDiag = hd.checked; try { localStorage.setItem('pdl_hdiag', hDiag ? '1' : '0'); } catch (e) {} }); } if (hl) { const v = localStorage.getItem('pdl_hlen2'); if (v) hl.value = v; hl.addEventListener('change', () => { try { localStorage.setItem('pdl_hlen2', hl.value); } catch (e) {} }); } } catch (e) {}
+  try { const v = localStorage.getItem('pdl_startclick'); startAtClick = v !== '0'; const sc = document.getElementById('start-click'); if (sc) { sc.checked = startAtClick; sc.addEventListener('change', () => { startAtClick = sc.checked; try { localStorage.setItem('pdl_startclick', startAtClick ? '1' : '0'); } catch (e) {} }); } } catch (e) {}
   try { twoClick = localStorage.getItem('pdl_twoclick') === '1'; const tc = document.getElementById('two-click'); if (tc) { tc.checked = twoClick; tc.addEventListener('change', () => { twoClick = tc.checked; try { localStorage.setItem('pdl_twoclick', twoClick ? '1' : '0'); } catch (e) {} }); } } catch (e) {}
   try { const lu = document.getElementById('line-under'); if (lu) { lu.checked = lineUnder; lu.addEventListener('change', () => { lineUnder = lu.checked; try { localStorage.setItem('pdl_lineunder', lineUnder ? '1' : '0'); } catch (e) {} render(); }); } } catch (e) {}
   function render(hideHandles = false) {
@@ -4295,11 +4297,17 @@ const GridironApp = (() => {
     if (lineUnder) {   // 線の起点の選手(丸・文字)の中だけは、線を上に出す(中心から線が出て見える)。ほかの選手の上は、隠れたまま
       lines.forEach(l => {
         if (grpHidden(l) || !l.points || !l.points.length || l.type === 'ink') return;
-        const p0 = l.points[0];
-        const sp = players.find(p => p.visible !== false && Math.hypot(p.x - p0.x, p.y - p0.y) < 1);
-        if (!sp) return;
-        ctx.save(); ctx.beginPath(); ctx.arc(sp.x, sp.y, getPlayerRadius(sp.side) + 1, 0, Math.PI * 2); ctx.clip();
-        skipTrim = true; try { drawCustomLine(l, true); } finally { skipTrim = false; } ctx.restore();
+        const ends = [l.points[0]]; if (l.type !== 'curve' && l.points.length > 1) ends.push(l.points[l.points.length - 1]);   // 起点と終点の選手の、丸の内側にも線を出す
+        const seen = [];
+        ends.forEach((pe, ei) => {
+          const sp = players.find(p => p.visible !== false && Math.hypot(p.x - pe.x, p.y - pe.y) < 1);
+          if (!sp || seen.includes(sp)) return; seen.push(sp);
+          const pr = getPlayerRadius(sp.side);
+          ctx.save(); ctx.beginPath(); ctx.arc(sp.x, sp.y, pr + 1, 0, Math.PI * 2);
+          if (ei === 1) { ctx.moveTo(sp.x + pr * 0.45, sp.y); ctx.arc(sp.x, sp.y, pr * 0.45, 0, Math.PI * 2, true); ctx.clip('evenodd'); }   // 終点の丸は、内側をかすめるだけ(中心までは入らない)
+          else ctx.clip();
+          skipTrim = true; try { drawCustomLine(l, true); } finally { skipTrim = false; } ctx.restore();
+        });
       });
     }
     if (!hideHandles) {
@@ -4664,7 +4672,7 @@ const GridironApp = (() => {
   }
 
   function finalizeCurrentLine() {
-    if (currentLine) currentLine.points = currentLine.points.filter((p, i, a) => i === 0 || currentLine.keepShort || Math.hypot(p.x - a[i-1].x, p.y - a[i-1].y) >= 4);
+    if (currentLine) currentLine.points = currentLine.points.filter((p, i, a) => i === 0 || Math.hypot(p.x - a[i-1].x, p.y - a[i-1].y) >= ((currentLine.keepShort && i === 1) ? 1 : 4));
     if (currentLine && currentLine.type === 'curve' && currentLine.points.length === 2 && !currentLine.bend) {
       currentLine.bend = true; render(); toast('マウスを動かして弧の膨らみを調整 → クリックで確定', 3000); return;
     }
@@ -4673,6 +4681,7 @@ const GridironApp = (() => {
         currentLine.points = [currentLine.points[0], currentLine.points[1], computeControlPoint(currentLine.points[0], currentLine.points[1], currentLine.arcDir)];
       } else if (currentLine.type === 'curve') currentLine.smooth = true;
       if (!currentLine.corner) currentLine.corner = document.getElementById('line-corner').value;
+      { const P = currentLine.points; if (currentLine.type !== 'curve' && P.length >= 3 && Math.abs(P[1].y - P[0].y) < 0.5 && Math.abs(P[1].x - P[0].x) <= 40) currentLine.corner = 'sharp'; }   // 最初に短く真横に出した線は、角ばらせる(真横のまま斜めへ)
       lines.push(currentLine);
     }
     currentLine = null;
@@ -4886,12 +4895,16 @@ const GridironApp = (() => {
         clickTimer = setTimeout(() => {
           clickTimer = null;
           const inP = [...players].reverse().find(pl => pl.visible !== false && Math.hypot(pl.x - rawX, pl.y - rawY) <= getPlayerRadius(pl.side) + 4);
-          const snappedP = getClosestPlayer(rawX, rawY);
-          const startX = snappedP ? snappedP.x : x, startY = snappedP ? snappedP.y : y;
+          let snappedP = getClosestPlayer(rawX, rawY);
+          let own = false;   // 2点目が、起点の選手のすぐそばなら、吸い付かない(短く真横に出せる)
+          if (currentLine && currentLine.points.length === 1 && snappedP && Math.hypot(snappedP.x - currentLine.points[0].x, snappedP.y - currentLine.points[0].y) <= getPlayerRadius(snappedP.side) + 6) { snappedP = null; own = true; }
+          let startX = snappedP ? snappedP.x : x, startY = snappedP ? snappedP.y : y;
+          if (own) { startX = rawX; startY = rawY; currentLine.keepShort = true; }   // 起点のそばは、グリッドにも吸い付かない(ごく短く真横に出せる)
+          if (own && Math.abs(startY - currentLine.points[0].y) <= 6) startY = currentLine.points[0].y;   // ほぼ横なら、真横にそろえる
 
           if (!currentLine) {
             pushHistory();
-            currentLine = { type: mode, color, thickness, arrowhead, arcDir, points: [{ x: inP ? inP.x : rawX, y: inP ? inP.y : rawY }] };   // 起点は、クリックした地点(〇・文字の上なら、その中心)
+            currentLine = { type: mode, color, thickness, arrowhead, arcDir, points: [{ x: inP && !startAtClick ? inP.x : rawX, y: inP && !startAtClick ? inP.y : rawY }] };   // 起点は、クリックした地点(〇・文字の上なら、その中心)
           } else {
             if (hDiag && ['route', 'dashed', 'wavy'].includes(mode) && currentLine.points.length === 1) { pushHDiag({ x: startX, y: startY }); return render(); }
             currentLine.points.push({ x: startX, y: startY });
@@ -5034,7 +5047,7 @@ const GridironApp = (() => {
         const sp = getClosestPlayer(drag.x, drag.y);
         const inP0 = [...players].reverse().find(pl => pl.visible !== false && Math.hypot(pl.x - drag.x, pl.y - drag.y) <= getPlayerRadius(pl.side) + 4);
         pushHistory();
-        currentLine = { type: mode, color: gv('stroke-color'), thickness: parseFloat(gv('line-thickness')), arrowhead: gv('line-arrowhead'), arcDir: gv('line-arc-dir'), points: [{ x: inP0 ? inP0.x : drag.x, y: inP0 ? inP0.y : drag.y }] };
+        currentLine = { type: mode, color: gv('stroke-color'), thickness: parseFloat(gv('line-thickness')), arrowhead: gv('line-arrowhead'), arcDir: gv('line-arc-dir'), points: [{ x: inP0 && !startAtClick ? inP0.x : drag.x, y: inP0 && !startAtClick ? inP0.y : drag.y }] };
       }
       if (drag.moved && (FREE.includes(mode) || drag.free) && currentLine) {
         const last = currentLine.points[currentLine.points.length - 1];
