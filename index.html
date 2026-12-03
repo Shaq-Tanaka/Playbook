@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v237)</title>
+<title>Play Draw Lab (Pro Edition v241)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -369,7 +369,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v237</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v241</span></span>
     </div>
 
     <div class="tool-group" style="background:#1e1e22; border-radius:5px;">
@@ -1225,6 +1225,21 @@
         </select>
       </div>
 
+      <div id="ctpl-box" style="border:1px dashed #a78bfa; border-radius:4px; padding:5px; display:flex; flex-direction:column; gap:4px;">
+        <div style="font-size:10.5px; color:#c4b5fd;" title="大学やNFLのプレイブックの PDF(1ページ)や画像を台紙にして、図を入れる枠を指定します。アプリの更新は、いりません">自作の雛形 (PDF・画像から)</div>
+        <button id="ctpl-add" type="button" class="mini-btn" style="padding:4px 6px;">＋ 雛形を追加 (PDF / 画像)</button>
+        <input type="file" id="ctpl-file" accept="application/pdf,image/*" style="display:none">
+        <select id="ctpl-sel"></select>
+        <div style="display:flex; gap:4px; flex-wrap:wrap;">
+          <button id="ctpl-print" type="button" class="mini-btn" style="background:#2563eb;color:#fff;padding:3px 8px;">この雛形で出力 (印刷/PDF)</button>
+          <button id="ctpl-edit" type="button" class="mini-btn">枠を編集</button>
+          <button id="ctpl-del" type="button" class="mini-btn">削除</button>
+          <button id="ctpl-exp" type="button" class="mini-btn" title="雛形を、1つのファイルに書き出します(別の端末に移せます)">書き出し</button>
+          <button id="ctpl-imp" type="button" class="mini-btn">読み込み</button>
+          <input type="file" id="ctpl-impf" accept="application/json,.json" style="display:none">
+        </div>
+        <div style="font-size:9.5px; color:#71717a;">出力には、上の「対象のCategory」のプレイが、保存順に入ります。</div>
+      </div>
       <div id="pb-sec-opts" style="display:none; font-size:11px; color:#d4d4d8; flex-direction:column; gap:2px;">
         <div style="color:#fbbf24; display:flex; gap:6px; align-items:center;">出力するセクション: <button type="button" class="mini-btn" onclick="GridironApp.pbSecAll(true)" style="padding:0 6px;">全部ON</button><button type="button" class="mini-btn" onclick="GridironApp.pbSecAll(false)" style="padding:0 6px;">全部OFF</button></div>
         <div id="pb-sec-list" style="display:flex; flex-direction:column; gap:1px; max-height:150px; overflow-y:auto;"></div>
@@ -1621,7 +1636,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v237', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v241', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -1972,6 +1987,7 @@ const GridironApp = (() => {
     initTouchUI();
     initPanels();
     try { initDef11Fold(); } catch (e) { console.warn('def11', e); }
+    try { ctplInit(); } catch (e) { console.warn('ctpl', e); }
     try { initDefTabs(); } catch (e) { console.warn('defTabs', e); }
     try { initShapePickers(); } catch (e) { console.warn('shapePickers', e); }
     try { const al = document.getElementById('auto-left'); if (al) { const v = localStorage.getItem('pdl_autoleft'); al.checked = v === null ? true : v === '1'; } } catch (e) {}
@@ -6151,6 +6167,167 @@ const GridironApp = (() => {
     return pages;
   }
 
+  // ===== 自作の雛形(PDF・画像の台紙 + 図の枠)。アプリの更新なしで、雛形を足せる =====
+  const CT = { list: [], db: null };
+  function ctDb() {
+    return CT.db || (CT.db = new Promise((res, rej) => {
+      const rq = indexedDB.open('pdl_ctpl', 1);
+      rq.onupgradeneeded = () => rq.result.createObjectStore('tpl', { keyPath: 'id' });
+      rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error);
+    }));
+  }
+  async function ctIdb(mode, fn) { const db = await ctDb(); return new Promise((res, rej) => { const tx = db.transaction('tpl', mode), st = tx.objectStore('tpl'); const r = fn(st); tx.oncomplete = () => res(r && r.result); tx.onerror = () => rej(tx.error); }); }
+  const ctAll = () => ctIdb('readonly', st => st.getAll());
+  const ctPut = t => ctIdb('readwrite', st => st.put(t));
+  const ctDel = id => ctIdb('readwrite', st => st.delete(id));
+  const ctSel = () => document.getElementById('ctpl-sel');
+  const ctCur = () => CT.list.find(t => t.id === (ctSel() || {}).value);
+  async function ctRefresh(keep) {
+    try { CT.list = (await ctAll() || []).sort((a, b) => (a.at || 0) - (b.at || 0)); } catch (e) { CT.list = []; }
+    const s = ctSel(); if (!s) return; const v = keep || s.value;
+    s.innerHTML = CT.list.length ? CT.list.map(t => `<option value="${esc(t.id)}">${esc(t.name)} (枠 ${t.slots.length})</option>`).join('') : '<option value="">(まだありません。「＋ 雛形を追加」から)</option>';
+    if (CT.list.some(t => t.id === v)) s.value = v;
+  }
+  const ctToast = m => { try { toast(m, 3200); } catch (e) { alert(m); } };
+  function ctLoadScript(src) { return new Promise((res, rej) => { if (document.querySelector('script[data-ct="' + src + '"]')) return res(); const s = document.createElement('script'); s.src = src; s.dataset.ct = src; s.onload = res; s.onerror = () => rej(new Error('読み込めません: ' + src)); document.head.appendChild(s); }); }
+  async function ctPdfToImage(file) {
+    await ctLoadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+    const lib = window.pdfjsLib; lib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const doc = await lib.getDocument({ data: await file.arrayBuffer() }).promise;
+    const ans = prompt('PDF は全部で ' + doc.numPages + ' ページです。雛形にするページの番号を入れてください。', '1'); if (ans === null) return null;
+    const n = Math.max(1, Math.min(doc.numPages, parseInt(ans, 10) || 1));
+    const pg = await doc.getPage(n), vp0 = pg.getViewport({ scale: 1 });
+    const cv = document.createElement('canvas'); const k = 1600 / Math.max(vp0.width, vp0.height); const v2 = pg.getViewport({ scale: k });
+    cv.width = Math.round(v2.width); cv.height = Math.round(v2.height);
+    await pg.render({ canvasContext: cv.getContext('2d'), viewport: v2 }).promise;
+    return { img: cv.toDataURL('image/jpeg', 0.82), w: cv.width, h: cv.height, name: file.name.replace(/\.pdf$/i, '') + ' p' + n };
+  }
+  function ctImgToImage(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader(); r.onerror = rej;
+      r.onload = () => { const im = new Image(); im.onerror = rej; im.onload = () => {
+        const k = Math.min(1, 1600 / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+        const c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height); c.drawImage(im, 0, 0, cv.width, cv.height);
+        res({ img: cv.toDataURL('image/jpeg', 0.85), w: cv.width, h: cv.height, name: file.name.replace(/\.[^.]+$/, '') });
+      }; im.src = r.result; };
+      r.readAsDataURL(file);
+    });
+  }
+  async function ctAddFile(file) {
+    if (!file) return;
+    ctToast('雛形を読み込んでいます…');
+    try {
+      const r = /pdf/i.test(file.type) || /\.pdf$/i.test(file.name) ? await ctPdfToImage(file) : await ctImgToImage(file);
+      if (!r) return;
+      const nm = prompt('この雛形の名前', r.name); if (nm === null) return;
+      const t = { id: 'ct' + Date.now().toString(36), name: nm.trim() || r.name, img: r.img, w: r.w, h: r.h, slots: [], caption: true, at: Date.now() };
+      await ctPut(t); await ctRefresh(t.id); ctEdit(t);
+    } catch (e) { console.error(e); alert('読み込めませんでした: ' + (e && e.message || e) + '\nPDF は、初回だけインターネットが必要です。画像(PNG/JPG)なら、オフラインでも読み込めます。'); }
+  }
+  // ---- 枠の編集 ----
+  function ctEdit(t) {
+    if (!t) return alert('雛形を選んでください。');
+    const old = document.getElementById('ctpl-ed'); if (old) old.remove();
+    const ov = document.createElement('div'); ov.id = 'ctpl-ed';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:100000;background:#0b0b0e;display:flex;flex-direction:column;';
+    ov.innerHTML = '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 8px;background:#18181b;border-bottom:1px solid #3f3f46;color:#e4e4e7;font-size:12px;">' +
+      '<b style="color:#fbbf24">雛形の枠を指定</b><input id="cted-name" type="text" style="width:160px;padding:3px 5px;"> ' +
+      '<button id="cted-del" class="mini-btn">選んだ枠を削除</button><button id="cted-clr" class="mini-btn">枠を全部消す</button>' +
+      '<label style="display:inline-flex;gap:3px;align-items:center"><input id="cted-cap" type="checkbox" style="width:auto"> 図の名前を入れる</label>' +
+      '<span style="color:#a1a1aa" id="cted-info"></span><span style="flex:1"></span>' +
+      '<button id="cted-save" style="background:#16a34a;color:#fff;border:0;border-radius:4px;padding:6px 12px;font-weight:bold">保存</button><button id="cted-close" style="background:#3f3f46;color:#fff;border:0;border-radius:4px;padding:6px 12px">閉じる</button></div>' +
+      '<div style="padding:4px 8px;color:#a1a1aa;font-size:11px;">台紙の上をなぞって、プレー図を入れる位置を四角で囲みます(順番に 1, 2, 3…)。枠は、ドラッグで動かせて、右下の角で大きさを変えられます。元の図は、枠で隠れます。</div>' +
+      '<div style="flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:6px;"><div id="cted-stage" style="position:relative;touch-action:none;user-select:none;background:#fff;"></div></div>';
+    document.body.appendChild(ov);
+    const st = ov.querySelector('#cted-stage'), nameEl = ov.querySelector('#cted-name'), capEl = ov.querySelector('#cted-cap'), info = ov.querySelector('#cted-info');
+    const slots = t.slots.map(s => Object.assign({}, s)); let sel = -1;
+    nameEl.value = t.name; capEl.checked = t.caption !== false;
+    const fit = () => { const maxW = Math.min(innerWidth - 24, 1100), maxH = innerHeight - 110; const k = Math.min(maxW / t.w, maxH / t.h, 1.6); st.style.width = Math.round(t.w * k) + 'px'; st.style.height = Math.round(t.h * k) + 'px'; };
+    const draw = () => {
+      st.innerHTML = '<img src="' + t.img + '" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">';
+      slots.forEach((s, i) => {
+        const d = document.createElement('div'); d.dataset.i = i;
+        d.style.cssText = `position:absolute;left:${s.x * 100}%;top:${s.y * 100}%;width:${s.w * 100}%;height:${s.h * 100}%;box-sizing:border-box;background:rgba(37,99,235,.22);border:2px ${i === sel ? 'solid #f59e0b' : 'dashed #2563eb'};color:#1e3a8a;font:bold 14px sans-serif;display:flex;align-items:center;justify-content:center;cursor:move;`;
+        d.textContent = (i + 1); const h = document.createElement('div'); h.className = 'h'; h.style.cssText = 'position:absolute;right:-2px;bottom:-2px;width:14px;height:14px;background:#f59e0b;cursor:nwse-resize;'; d.appendChild(h); st.appendChild(d);
+      });
+      info.textContent = '枠: ' + slots.length + ' 個';
+    };
+    const pt = e => { const r = st.getBoundingClientRect(); return { x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) }; };
+    let drag = null;
+    st.addEventListener('pointerdown', e => {
+      e.preventDefault(); st.setPointerCapture(e.pointerId); const p = pt(e), d = e.target.closest('[data-i]');
+      if (d) { const i = +d.dataset.i; sel = i; drag = { m: e.target.classList.contains('h') ? 'rs' : 'mv', i, p0: p, s0: Object.assign({}, slots[i]) }; }
+      else { slots.push({ x: p.x, y: p.y, w: 0, h: 0 }); sel = slots.length - 1; drag = { m: 'new', i: sel, p0: p }; }
+      draw();
+    });
+    st.addEventListener('pointermove', e => {
+      if (!drag) return; const p = pt(e), s = slots[drag.i], dx = p.x - drag.p0.x, dy = p.y - drag.p0.y;
+      if (drag.m === 'new') { s.x = Math.min(p.x, drag.p0.x); s.y = Math.min(p.y, drag.p0.y); s.w = Math.abs(dx); s.h = Math.abs(dy); }
+      else if (drag.m === 'mv') { s.x = Math.max(0, Math.min(1 - s.w, drag.s0.x + dx)); s.y = Math.max(0, Math.min(1 - s.h, drag.s0.y + dy)); }
+      else { s.w = Math.max(0.02, Math.min(1 - s.x, drag.s0.w + dx)); s.h = Math.max(0.02, Math.min(1 - s.y, drag.s0.h + dy)); }
+      draw();
+    });
+    const up = () => { if (!drag) return; if (drag.m === 'new') { const s = slots[drag.i]; if (s.w < 0.02 || s.h < 0.02) { slots.splice(drag.i, 1); sel = -1; } } drag = null; draw(); };
+    st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+    ov.querySelector('#cted-del').onclick = () => { if (sel >= 0) { slots.splice(sel, 1); sel = -1; draw(); } };
+    ov.querySelector('#cted-clr').onclick = () => { if (slots.length && confirm('枠を全部消しますか？')) { slots.length = 0; sel = -1; draw(); } };
+    const keyH = e => { if ((e.key === 'Delete' || e.key === 'Backspace') && sel >= 0 && !/INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) { e.preventDefault(); slots.splice(sel, 1); sel = -1; draw(); } };
+    document.addEventListener('keydown', keyH);
+    const close = () => { document.removeEventListener('keydown', keyH); ov.remove(); };
+    ov.querySelector('#cted-close').onclick = () => { if (confirm('保存せずに閉じますか？')) close(); };
+    ov.querySelector('#cted-save').onclick = async () => { t.slots = slots.map(s => ({ x: +s.x.toFixed(4), y: +s.y.toFixed(4), w: +s.w.toFixed(4), h: +s.h.toFixed(4) })); t.name = nameEl.value.trim() || t.name; t.caption = capEl.checked; await ctPut(t); await ctRefresh(t.id); ctToast('雛形「' + t.name + '」を保存しました(枠 ' + t.slots.length + ' 個)'); close(); };
+    fit(); draw();
+  }
+  // ---- 出力(印刷 / PDF保存) ----
+  function ctPrint() {
+    const t = ctCur(); if (!t) return alert('雛形を選んでください。');
+    if (!t.slots.length) return alert('この雛形には、まだ枠がありません。「枠を編集」で、図を入れる位置を囲んでください。');
+    const ks = pbKeys(); if (!ks.length) return alert('保存されたプレイがありません。(対象のCategory を確認してください)');
+    const pw = t.w <= t.h ? 210 : 297, ph = +(pw * t.h / t.w).toFixed(2), per = t.slots.length, pages = Math.ceil(ks.length / per);
+    let html = `<html><head><meta charset="utf-8"><title>${esc(t.name)}</title><style>
+      @page { size: ${pw}mm ${ph}mm; margin: 0; } body { margin: 0; font-family: 'Meiryo','Segoe UI',sans-serif; }
+      .pg { position: relative; width: ${pw}mm; height: ${ph}mm; page-break-after: always; overflow: hidden; }
+      .pg > img.bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+      .sl { position: absolute; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+      .sl img { width: 100%; height: 100%; object-fit: contain; } .sl .cp { position: absolute; left: 1mm; bottom: 0.5mm; font-weight: bold; font-size: 8pt; background: rgba(255,255,255,.85); padding: 0 1mm; }
+    </style></head><body>`;
+    for (let p = 0; p < pages; p++) {
+      html += `<div class="pg"><img class="bg" src="${t.img}">`;
+      t.slots.forEach((s, i) => {
+        const k = ks[p * per + i], pl = k && savedPlays[k];
+        html += `<div class="sl" style="left:${s.x * 100}%;top:${s.y * 100}%;width:${s.w * 100}%;height:${s.h * 100}%">${pl ? `<img src="${pl.image}">${t.caption !== false ? `<span class="cp">${esc(k)}</span>` : ''}` : ''}</div>`;
+      });
+      html += '</div>';
+    }
+    html += '</body></html>';
+    const win = window.open('', '_blank'); if (!win) return alert('ポップアップがブロックされました。許可してから再度お試しください。');
+    win.document.write(html); win.document.close(); setTimeout(() => win.print(), 700);
+  }
+  function ctExport() {
+    if (!CT.list.length) return alert('書き出す雛形がありません。');
+    const a = document.createElement('a'); a.download = 'PDL_templates.json'; a.href = URL.createObjectURL(new Blob([JSON.stringify({ pdlTemplates: 1, list: CT.list })], { type: 'application/json' })); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  async function ctImport(file) {
+    if (!file) return;
+    try {
+      const d = JSON.parse(await file.text()); const arr = d && d.pdlTemplates ? d.list : null; if (!Array.isArray(arr)) throw new Error('雛形のファイルではありません');
+      let n = 0; for (const t of arr) { if (!t || !t.img || !Array.isArray(t.slots)) continue; t.id = 'ct' + Date.now().toString(36) + (n++); t.at = Date.now() + n; await ctPut(t); }
+      await ctRefresh(); ctToast(n + ' 個の雛形を読み込みました');
+    } catch (e) { alert('読み込めませんでした: ' + (e && e.message || e)); }
+  }
+  function ctplInit() {
+    const g = id => document.getElementById(id); if (!g('ctpl-box')) return;
+    g('ctpl-add').onclick = () => g('ctpl-file').click();
+    g('ctpl-file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; ctAddFile(f); };
+    g('ctpl-edit').onclick = () => ctEdit(ctCur());
+    g('ctpl-print').onclick = ctPrint;
+    g('ctpl-del').onclick = async () => { const t = ctCur(); if (t && confirm('雛形「' + t.name + '」を削除しますか？')) { await ctDel(t.id); await ctRefresh(); } };
+    g('ctpl-exp').onclick = ctExport;
+    g('ctpl-imp').onclick = () => g('ctpl-impf').click();
+    g('ctpl-impf').onchange = e => { const f = e.target.files[0]; e.target.value = ''; ctImport(f); };
+    ctRefresh();
+  }
+
   function pbTeamPrint() {
     const pages = teamPages(pbKeys());
     let html = `<html><head><meta charset="utf-8"><title>Playbook</title><style>
@@ -7060,7 +7237,22 @@ window.addEventListener('DOMContentLoaded', GridironApp.init);
     { k: 'install', label: 'インストール表 (項目/内容)', file: 'templates/PDL_Install.pptx' },
     { k: 'stack3', label: '図3つ縦並び (横長)', file: 'templates/PDL_Stack3.pptx' },
     { k: 'form10', label: 'バリエーション10枠', file: 'templates/PDL_Form10.pptx' },
-    { k: 'concept', label: 'コンセプト1つ (横長+解説)', file: 'templates/PDL_Concept.pptx' }
+    { k: 'concept', label: 'コンセプト1つ (横長+解説)', file: 'templates/PDL_Concept.pptx' },
+    { k: 'ala_run', label: 'ラン (図4+ポジション別表・黄色ALERT)', file: 'templates/PDL_AlaRun.pptx' },
+    { k: 'lsu_run', label: 'ラン (図2横並び+コンセプト+ポジション別表)', file: 'templates/PDL_LsuRun.pptx' },
+    { k: 'personnel', label: 'パーソネル表 (RB / TE / WR)', file: 'templates/PDL_Personnel.pptx' },
+    { k: 'persnum', label: 'パーソネル番号表 (10・11・12・21…)', file: 'templates/PDL_PersNum.pptx' },
+    { k: 'cadence', label: 'ケイデンス・手順表 (名前/いつ/コール)', file: 'templates/PDL_Cadence.pptx' },
+    { k: 'protbig', label: 'プロテクション (大図+ポジション×3列表)', file: 'templates/PDL_ProtBig.pptx' },
+    { k: 'halfpair', label: 'ハーフフィールド2列 (図+ルート表+QBメモ)', file: 'templates/PDL_HalfPair.pptx' },
+    { k: 'mini20', label: '小さい図20枠 (4列x5行)', file: 'templates/PDL_Mini20.pptx' },
+    { k: 'dict', label: '用語辞書 (2列)', file: 'templates/PDL_Dict.pptx' },
+    { k: 'info', label: 'インフォメーション (青枠・文章3ブロック)', file: 'templates/PDL_Info.pptx' },
+    { k: 'infofig', label: 'インフォメーション (文章+図1つ)', file: 'templates/PDL_InfoFig.pptx' },
+    { k: 'contents', label: '目次 (項目/ページ)', file: 'templates/PDL_Contents.pptx' },
+    { k: 'formcol', label: 'フォーメーション 2列x5 (列見出し+名前バー)', file: 'templates/PDL_FormCol.pptx' },
+    { k: 'shifts', label: 'シフト一覧 (名前+説明+小図 x12 / テンポ欄)', file: 'templates/PDL_Shifts.pptx' },
+    { k: 'dictmotion', label: '用語辞書 (調整 / モーション 2ブロック)', file: 'templates/PDL_DictMotion.pptx' }
   ];
   const PFX = 'PDL_';
   let target = null;           // id of the placed figure being edited
