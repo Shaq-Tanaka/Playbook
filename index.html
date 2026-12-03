@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v253)</title>
+<title>Play Draw Lab (Pro Edition v254)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -349,6 +349,7 @@
       <div class="menu-item" onclick="GridironApp.setLineType('elbow')">∟ 直角折れ (Orthogonal)</div>
       <div class="menu-item" onclick="GridironApp.setLineType('dashed')">╌ 破線 (Dashed)</div>
       <div class="menu-item" onclick="GridironApp.setLineType('wavy')">〰 波線 (Motion)</div>
+      <div class="menu-item" onclick="GridironApp.setLineType('zigzag')">⩘ ジグザグ線</div>
       
       <div class="menu-divider"></div>
       <div style="padding: 4px 12px; font-size:10px; color:#ffffff; font-weight:bold;">↪ 弧の方向・膨らみ</div>
@@ -369,7 +370,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v253</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v254</span></span>
     </div>
 
     <div class="tool-group" style="background:#1e1e22; border-radius:5px;">
@@ -460,6 +461,7 @@
         <button id="mode-elbow" onclick="GridironApp.setMode('elbow')" title="Orthogonal (直角折れ)">∟ 直角</button>
         <button id="mode-dashed" onclick="GridironApp.setMode('dashed')" title="Dashed / Dotted (破線・点線)">╌ 破線</button>
         <button id="mode-wavy" onclick="GridironApp.setMode('wavy')" title="Wavy / Motion (波線・モーション)">〰 波線</button>
+        <button id="mode-zigzag" onclick="GridironApp.setMode('zigzag')" title="ジグザグ線 (細かいギザギザ。PlayMaker Pro と同じ)">⩘ ジグザグ</button>
         <button id="btn-block-end" onclick="GridironApp.toggleBlockEnd()" title="線の端をT字ブロックにする（どの線にも使えます）">⊥ ブロ端</button>
       </div>
       <div class="btn-grid-4" style="margin-bottom:4px;">
@@ -1641,7 +1643,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v253', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v254', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -4407,6 +4409,17 @@ const GridironApp = (() => {
     let P = line.points; const t = line.type;
     const sharp = line.corner === 'sharp';
     if (t === 'wavy' && P.length > 2 && !sharp) P = rounded(P, 22);
+    if (t === 'zigzag') {   // 細かいギザギザ(三角波)。両端は線の上に戻る
+      const o = [P[0]], amp = 3.5, hw = 5; let d = 0, next = hw, sg = 1;
+      for (let i = 0; i < P.length - 1; i++) {
+        const a = P[i], b = P[i + 1], L = Math.hypot(b.x - a.x, b.y - a.y); if (!L) continue;
+        const ux = (b.x - a.x) / L, uy = (b.y - a.y) / L;
+        while (next < d + L - 1.5) { const k = next - d; o.push({ x: a.x + ux * k - uy * amp * sg, y: a.y + uy * k + ux * amp * sg }); sg = -sg; next += hw; }
+        d += L;
+      }
+      o.push(P[P.length - 1]);
+      return o;
+    }
     if ((line.smooth || t === 'curve') && P.length > 2 && !(t === 'curve' && P.length === 3 && !line.smooth)) return spline(P);
     if (t === 'elbow') {
       const o = [P[0]];
@@ -4470,7 +4483,7 @@ const GridironApp = (() => {
       const cols = ['#000000', '#dc2626', '#2563eb', '#16a34a', '#ea580c', '#7c3aed'];
       const sel = (k, o) => `<select data-k="${k}" style="width:auto;padding:2px">${o.map(x => `<option value="${x[0]}">${x[1]}</option>`).join('')}</select>`;
       lineMenu.innerHTML = cols.map(c => `<span data-c="${c}" style="width:16px;height:16px;border-radius:50%;background:${c};border:2px solid #fff;cursor:pointer;display:inline-block"></span>`).join('') +
-        sel('type', [['route', '直線'], ['elbow', '直角'], ['dashed', '破線'], ['wavy', '波線'], ['tapered', '筆圧']]) +
+        sel('type', [['route', '直線'], ['elbow', '直角'], ['dashed', '破線'], ['wavy', '波線'], ['zigzag', 'ジグザグ'], ['tapered', '筆圧']]) +
         sel('arrowhead', [['none', '端:なし'], ['standard', '矢印'], ['block', 'T字'], ['dot', '丸']]) +
         sel('corner', [['round', '角:丸み'], ['sharp', '角:角ばり']]) +
         '<span>太さ</span><input type="range" data-k="thickness" min="1" max="10" step="0.5" style="width:80px;padding:0"><span id="lm-w" style="width:22px;text-align:right">2.5</span>' +
@@ -4582,6 +4595,7 @@ const GridironApp = (() => {
     if (line.type === 'ink') { drawInk(line, isSel); ctx.restore(); return; }
     if (line.type === 'glow') { ctx.shadowColor = color; ctx.shadowBlur = 12; }
     if (line.type === 'dashed') { ctx.setLineDash([6, 6]); }
+    if (line.type === 'zigzag') { ctx.lineJoin = 'miter'; ctx.miterLimit = 3; }
 
     if (line.type === 'curve' && line.points.length === 3 && !line.smooth) {
       const [p0, p1, cp] = line.points;
@@ -4906,10 +4920,10 @@ const GridironApp = (() => {
             pushHistory();
             currentLine = { type: mode, color, thickness, arrowhead, arcDir, points: [{ x: inP && !startAtClick ? inP.x : rawX, y: inP && !startAtClick ? inP.y : rawY }] };   // 起点は、クリックした地点(〇・文字の上なら、その中心)
           } else {
-            if (hDiag && ['route', 'dashed', 'wavy'].includes(mode) && currentLine.points.length === 1) { pushHDiag({ x: startX, y: startY }); return render(); }
+            if (hDiag && ['route', 'dashed', 'wavy', 'zigzag'].includes(mode) && currentLine.points.length === 1) { pushHDiag({ x: startX, y: startY }); return render(); }
             currentLine.points.push({ x: startX, y: startY });
             if (mode === 'block') finalizeCurrentLine();
-            else if (twoClick && ['route', 'dashed', 'wavy'].includes(mode) && currentLine.points.length === 2) finalizeCurrentLine();
+            else if (twoClick && ['route', 'dashed', 'wavy', 'zigzag'].includes(mode) && currentLine.points.length === 2) finalizeCurrentLine();
           }
           render();
         }, 0);
@@ -4918,7 +4932,7 @@ const GridironApp = (() => {
     canvas.addEventListener('click', onCanvasClick);
     // 線・ルートを描くモードは、指(マウス)を離すのを待たずに、押した瞬間に点を打つ(反応を速くする)
     canvas.addEventListener('pointerdown', e => {
-      if (e.button !== 0 || !['route', 'curve', 'elbow', 'dashed', 'wavy', 'block'].includes(mode)) return;
+      if (e.button !== 0 || !['route', 'curve', 'elbow', 'dashed', 'wavy', 'zigzag', 'block'].includes(mode)) return;
       if (e.pointerType !== 'mouse' && !currentLine) return;   // タッチの最初の点は、なぞって描く動作と共用のため、従来どおり
       if (typeof tIgnore !== 'undefined' && tIgnore) return;
       fastClickAt = performance.now();
@@ -4932,7 +4946,7 @@ const GridironApp = (() => {
       if (!f || e.pointerType !== 'mouse' || e.button !== 0 || !currentLine || currentLine.points.length !== 1 || currentLine.bend) return;
       if (Math.hypot(e.clientX - f.x, e.clientY - f.y) <= 8) return;
       const q = cpos(e), sp = getClosestPlayer(q.x, q.y);
-      if (hDiag && ['route', 'dashed', 'wavy'].includes(currentLine.type)) { pushHDiag({ x: sp ? sp.x : snap(q.x), y: sp ? sp.y : snap(q.y) }); render(); return; }
+      if (hDiag && ['route', 'dashed', 'wavy', 'zigzag'].includes(currentLine.type)) { pushHDiag({ x: sp ? sp.x : snap(q.x), y: sp ? sp.y : snap(q.y) }); render(); return; }
       currentLine.points.push({ x: sp ? sp.x : snap(q.x), y: sp ? sp.y : snap(q.y) });
       finalizeCurrentLine();
     });
@@ -5035,8 +5049,8 @@ const GridironApp = (() => {
     const gv = id => document.getElementById(id).value;
     canvas.addEventListener('pointerdown', e => {
       if (e.button !== 0 || currentLine) return;
-      if (mode !== 'tapered' && !(e.pointerType !== 'mouse' && ['route', 'curve', 'elbow', 'dashed', 'wavy'].includes(mode))) return;
-      drag = pos(e); drag.moved = false; drag.free = e.pointerType !== 'mouse' && ['route', 'dashed', 'wavy'].includes(mode);
+      if (mode !== 'tapered' && !(e.pointerType !== 'mouse' && ['route', 'curve', 'elbow', 'dashed', 'wavy', 'zigzag'].includes(mode))) return;
+      drag = pos(e); drag.moved = false; drag.free = e.pointerType !== 'mouse' && ['route', 'dashed', 'wavy', 'zigzag'].includes(mode);
       canvas.setPointerCapture(e.pointerId);
     });
     canvas.addEventListener('pointermove', e => {
