@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v255)</title>
+<title>Play Draw Lab (Pro Edition v257)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -370,7 +370,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v255</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v257</span></span>
     </div>
 
     <div class="tool-group" style="background:#1e1e22; border-radius:5px;">
@@ -1643,7 +1643,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v255', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v257', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -4991,6 +4991,11 @@ const GridironApp = (() => {
     canvas.addEventListener('contextmenu', e => {
       e.preventDefault();
       const rawX = cpos(e).x, rawY = cpos(e).y;
+      if (!currentLine && ['route', 'curve', 'elbow', 'dashed', 'wavy', 'zigzag', 'block', 'tapered'].includes(mode)) {   // 線を引くモードで、線を右クリック(iPad は長押し): その線をすぐ消す
+        const hitL = [...lines].reverse().find(l => !grpHidden(l) && l.points && lineHitAt(l, rawX, rawY));
+        const onP = [...players].reverse().find(pl => pl.visible !== false && Math.hypot(pl.x - rawX, pl.y - rawY) < getPlayerRadius(pl.side) + 2);
+        if (hitL && !onP) { pushHistory(); lines = lines.filter(l => l !== hitL); selectedObj = null; render(); toast('線を消しました(Ctrl+Z で戻せます)', 1500); return; }
+      }
       const playerSection = document.getElementById('ctx-player-section');
       const lineSection = document.getElementById('ctx-line-section');
       const menu = document.getElementById('context-menu');
@@ -5146,6 +5151,15 @@ const GridironApp = (() => {
       if (e.target !== canvas || e.button !== 0 || mode !== 'erase') return;
       e.stopImmediatePropagation(); e.preventDefault();
       pushHistory(); er = { n: 0 }; const p = cpos(e); eraseAt(p.x, p.y, true);
+    }, true);
+    // Alt(Mac は Option)を押しながらクリック: 今のモードのまま、クリックした線を1本消す(選択モードに切り替えなくてよい)
+    window.addEventListener('pointerdown', e => {
+      if (e.target !== canvas || e.button !== 0 || !e.altKey || currentLine || mode === 'erase') return;
+      const p = cpos(e), hit = [...lines].reverse().find(l => !grpHidden(l) && l.points && lineHitAt(l, p.x, p.y));
+      if (!hit) return;
+      e.stopImmediatePropagation(); e.preventDefault();
+      pushHistory(); lines = lines.filter(l => l !== hit); selectedObj = null; render(); toast('線を消しました(Ctrl+Z で戻せます)', 1500);
+      suppress = true; setTimeout(() => suppress = false, 50);
     }, true);
     window.addEventListener('pointermove', e => { if (er) { const p = cpos(e); eraseAt(p.x, p.y, false); } });
     window.addEventListener('pointerup', () => { if (er) { if (!er.n) { historyStack.pop(); } er = null; suppress = true; setTimeout(() => suppress = false, 50); } });
