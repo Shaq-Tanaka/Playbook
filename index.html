@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v245)</title>
+<title>Play Draw Lab (Pro Edition v246)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -369,7 +369,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v245</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v246</span></span>
     </div>
 
     <div class="tool-group" style="background:#1e1e22; border-radius:5px;">
@@ -1012,9 +1012,11 @@
         <label class="chk-label"><input type="checkbox" id="show-hash" checked onchange="GridironApp.render()"> Hash</label>
         <label class="chk-label"><input type="checkbox" id="show-goalpost" onchange="GridironApp.render()"> Hポール(上)</label>
         <label class="chk-label"><input type="checkbox" id="snap-grid" checked> スナップ</label>
-        <label class="chk-label" title="オン: 直線・破線・波線は、2か所クリックしたら自動で確定(ダブルクリック不要。PlayMaker Pro と同じ書き方)。曲線・折れ線は従来どおり"><input type="checkbox" id="two-click"> 2クリックで線を確定</label>
-        <label class="chk-label" title="オン: 直線・破線・波線で、最初は真横に短く出てから、斜めに進む線になる(DLの文字からの線など)。起点をクリック → 終点をクリックするだけ"><input type="checkbox" id="h-diag"> 横→斜め</label> <input type="number" id="h-len" value="6" min="1" max="120" step="1" style="width:46px;" title="真横に出す長さ(px)">
         <label class="chk-label" title="オン: 〇や文字の上を線が通っても、線は見えない(選手の下に隠れる)。オフ: 線が〇や文字の上に出る(PlayMaker Pro と同じ)"><input type="checkbox" id="line-under" checked> 線を選手の下に</label>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; background:#1e1e22; padding:4px 6px; border-radius:4px; border:1px solid var(--border); margin-bottom:5px; font-size:11px;">
+        <label class="chk-label" style="white-space:nowrap;" title="オン: 直線・破線・波線は、2か所クリックしたら自動で確定(ダブルクリック不要。PlayMaker Pro と同じ書き方)。曲線・折れ線は従来どおり"><input type="checkbox" id="two-click"> 2クリックで線を確定</label>
+        <label class="chk-label" style="white-space:nowrap;" title="オン: 直線・破線・波線で、最初は真横に短く出てから、斜めに進む線になる(DLの文字からの線など)。起点をクリック → 終点をクリックするだけ"><input type="checkbox" id="h-diag"> 横→斜め</label> 長さ<input type="number" id="h-len" value="6" min="1" max="120" step="1" style="width:46px;" title="真横に出す長さ(px)">
       </div>
 
       <div style="display:flex; gap:5px; align-items:center;">
@@ -1638,7 +1640,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v245', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v246', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
