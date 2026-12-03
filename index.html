@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v254)</title>
+<title>Play Draw Lab (Pro Edition v255)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -370,7 +370,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v254</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v255</span></span>
     </div>
 
     <div class="tool-group" style="background:#1e1e22; border-radius:5px;">
@@ -1643,7 +1643,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v254', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v255', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -3776,6 +3776,15 @@ const GridironApp = (() => {
   }
 
   function setMode(newMode) {
+    const SEGM = ['route', 'dashed', 'wavy', 'zigzag'];   // 線を引いている最中に、別の線のボタンを押すと、そこから線の種類が変わる
+    if (currentLine && SEGM.includes(newMode) && SEGM.includes(currentLine.type) && currentLine.points.length >= 1) {
+      const at = currentLine.points.length - 1;
+      let cur = currentLine.type; (currentLine.cuts || []).forEach(c => { if (c[0] <= at) cur = c[1]; });
+      if (cur !== newMode) { currentLine.cuts = (currentLine.cuts || []).filter(c => c[0] !== at).concat([[at, newMode]]); toast('ここから「' + ({ route: '直線', dashed: '破線', wavy: '波線', zigzag: 'ジグザグ' })[newMode] + '」に変わります', 1800); }
+      document.querySelectorAll('.sidebar button').forEach(b => { if (!b.id.startsWith('grp-') && !b.classList.contains('palette-del-badge') && !b.classList.contains('group-rename-badge')) b.classList.remove('active'); });
+      const bb = document.getElementById('mode-' + newMode); if (bb) bb.classList.add('active');
+      mode = newMode; render(); return;
+    }
     mode = newMode;
     document.querySelectorAll('.sidebar button').forEach(b => {
       if (!b.id.startsWith('grp-') && !b.classList.contains('palette-del-badge') && !b.classList.contains('group-rename-badge')) b.classList.remove('active');
@@ -4154,7 +4163,7 @@ const GridironApp = (() => {
 
       drawCustomLine({ 
         type: currentLine.type, color: currentLine.color, thickness: currentLine.thickness, 
-        arrowhead: currentLine.arrowhead, arcDir: document.getElementById('line-arc-dir').value, points: tempPoints, smooth: (currentLine.type === 'curve' && currentLine.points.length >= 2 && !currentLine.bend) || !!currentLine.smooth
+        arrowhead: currentLine.arrowhead, cuts: currentLine.cuts, corner: currentLine.corner, arcDir: document.getElementById('line-arc-dir').value, points: tempPoints, smooth: (currentLine.type === 'curve' && currentLine.points.length >= 2 && !currentLine.bend) || !!currentLine.smooth
       }, true, true);
     }
 
@@ -4593,6 +4602,16 @@ const GridironApp = (() => {
     ctx.lineCap = 'round';
 
     if (line.type === 'ink') { drawInk(line, isSel); ctx.restore(); return; }
+    if (line.cuts && line.cuts.length && line.points.length >= 3 && line.type !== 'curve') {   // 途中で線の種類が変わる線: 同じ種類が続く区間ごとに描く
+      const P0 = line.points, segT = j => { let t = line.type; line.cuts.forEach(c => { if (c[0] <= j) t = c[1]; }); return t; };
+      const runs = [];
+      for (let j = 0; j < P0.length - 1; j++) { const t = segT(j); if (runs.length && runs[runs.length - 1].t === t) runs[runs.length - 1].pts.push(P0[j + 1]); else runs.push({ t, pts: [P0[j], P0[j + 1]] }); }
+      if (runs.length > 1) {
+        runs.forEach((r, i) => { const last = i === runs.length - 1; drawCustomLine(Object.assign({}, line, { type: r.t, points: r.pts, cuts: null, smooth: false, arrowhead: last ? line.arrowhead : 'none' }), true, isTemp); });
+        if (isSel && !isTemp) P0.forEach(p => drawHandle(p.x, p.y, '#2563eb'));
+        ctx.restore(); return;
+      }
+    }
     if (line.type === 'glow') { ctx.shadowColor = color; ctx.shadowBlur = 12; }
     if (line.type === 'dashed') { ctx.setLineDash([6, 6]); }
     if (line.type === 'zigzag') { ctx.lineJoin = 'miter'; ctx.miterLimit = 3; }
