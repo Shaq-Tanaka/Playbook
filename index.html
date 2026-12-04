@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v271)</title>
+<title>Play Draw Lab (Pro Edition v272)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -385,7 +385,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v271</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v272</span></span>
     </div>
 
     <div class="tool-group" id="lcat-box" style="background:#1e1e22; border-radius:5px;">
@@ -1665,7 +1665,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v271', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v272', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -5400,6 +5400,21 @@ const GridironApp = (() => {
         if (showA) ag.querySelectorAll('button').forEach(b => { const on = b.dataset.a === sel.value; b.style.background = on ? '#2563eb' : ''; b.style.borderColor = on ? '#60a5fa' : ''; b.style.color = on ? '#fff' : ''; });
         if (mode === lastM) return; lastM = mode; fl.querySelectorAll('button[data-m]').forEach(b => { const on = b.dataset.m === mode; b.style.background = on ? '#2563eb' : ''; b.style.borderColor = on ? '#60a5fa' : ''; b.style.color = on ? '#fff' : ''; }); }, 150);
       const st = document.createElement('style'); st.textContent = '#line-float{max-width:calc(100vw - 600px);flex-wrap:nowrap;border-radius:12px;padding:2px 6px !important;opacity:.93}#line-float button{padding:1px 6px !important;line-height:1.3}#line-float #lf-body{flex-wrap:nowrap}#mode-select,#mode-text,#mode-route,#mode-elbow,#mode-dashed,#mode-wavy,#mode-zigzag,#mode-tapered,#mode-ink,#mode-zone,#mode-erase{display:none !important}body.hide-left #line-float{left:56px !important;max-width:calc(100vw - 400px)}@media (max-width:900px){#line-float .lf-t{display:none}}'; document.head.appendChild(st);
+    }
+    {   // 線を左クリックで選ぶと、そのそばに「この線を消す」ボタンを出す(左クリックだけで消せる)
+      const db = document.createElement('button'); db.id = 'line-del-pop'; db.type = 'button'; db.textContent = '🗑 この線を消す';
+      db.style.cssText = 'position:fixed;z-index:40;display:none;padding:3px 10px;font-size:12px;background:#7f1d1d;color:#fff;border:1px solid #f87171;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer';
+      document.body.appendChild(db);
+      let lp = null, lastSel = null;
+      canvas.addEventListener('pointerdown', e => { if (e.button === 0) lp = { x: e.clientX, y: e.clientY }; }, true);
+      db.addEventListener('pointerdown', e => e.stopPropagation());
+      db.onclick = e => { e.stopPropagation(); if (selectedObj && selectedObj.type === 'line') { ctxTargetLine = null; deleteSelected(); } db.style.display = 'none'; };
+      setInterval(() => {
+        const on = mode === 'select' && selectedObj && selectedObj.type === 'line' && selectedObj.item && !selectedObj.dragging && lp;
+        if (!on) { db.style.display = 'none'; lastSel = null; return; }
+        if (lastSel !== selectedObj.item) { lastSel = selectedObj.item; db.style.left = Math.max(8, Math.min(lp.x + 12, innerWidth - 130)) + 'px'; db.style.top = Math.max(8, lp.y - 38) + 'px'; }
+        db.style.display = 'block';
+      }, 120);
     }
     document.getElementById('z-out').onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, zoom / 1.2);
     document.getElementById('z-in').onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, zoom * 1.2);
