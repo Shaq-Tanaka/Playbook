@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v261)</title>
+<title>Play Draw Lab (Pro Edition v262)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -344,6 +344,7 @@
     </div>
 
     <div id="ctx-line-section">
+      <div class="menu-item" id="ctx-del-line" style="display:none; color:#fca5a5; font-weight:bold;" onclick="GridironApp.deleteCtxLine()">🗑 この線を消す</div>
       <div style="padding: 4px 12px; font-size:10px; color:#ffffff; font-weight:bold;">✏️ ライン種類変更</div>
       <div class="menu-item" onclick="GridironApp.setLineType('route')">↗ 直線 (Straight)</div>
       <div class="menu-item" onclick="GridironApp.setLineType('elbow')">∟ 直角折れ (Orthogonal)</div>
@@ -370,7 +371,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v261</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v262</span></span>
     </div>
 
     <div class="tool-group" id="lcat-box" style="background:#1e1e22; border-radius:5px;">
@@ -1647,7 +1648,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v261', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v262', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -3700,6 +3701,12 @@ const GridironApp = (() => {
     document.getElementById('context-menu').style.display = 'none';
   }
 
+  function deleteCtxLine() {
+    const target = ctxTargetLine || (selectedObj && selectedObj.type === 'line' ? selectedObj.item : null);
+    document.getElementById('context-menu').style.display = 'none';
+    if (!target) return;
+    pushHistory(); lines = lines.filter(l => l !== target); selectedObj = null; ctxTargetLine = null; render(); toast('線を消しました(Ctrl+Z で戻せます)', 1500);
+  }
   function setLineType(newType) {
     const target = ctxTargetLine || (selectedObj && selectedObj.type === 'line' ? selectedObj.item : null);
     if (!target) return;
@@ -5001,7 +5008,7 @@ const GridironApp = (() => {
     canvas.addEventListener('contextmenu', e => {
       e.preventDefault();
       const rawX = cpos(e).x, rawY = cpos(e).y;
-      if (!currentLine) {   // 線を右クリック(iPad は長押し): その線をすぐ消す(選択モードでも)
+      if (!currentLine && mode !== 'select') {   // 線を引くモードで、線を右クリック(iPad は長押し): その線をすぐ消す(選択モードは、メニューに「この線を消す」)
         const hitL = [...lines].reverse().find(l => !grpHidden(l) && l.points && lineHitAt(l, rawX, rawY));
         const onP = [...players].reverse().find(pl => pl.visible !== false && Math.hypot(pl.x - rawX, pl.y - rawY) < getPlayerRadius(pl.side) + 2);
         if (hitL && !onP) { pushHistory(); lines = lines.filter(l => l !== hitL); selectedObj = null; render(); toast('線を消しました(Ctrl+Z で戻せます)', 1500); return; }
@@ -5019,6 +5026,12 @@ const GridironApp = (() => {
       }
 
       ctxTargetObj = null;
+      {
+        const hl = [...lines].reverse().find(l => !grpHidden(l) && l.points && lineHitAt(l, rawX, rawY, 11));
+        ctxTargetLine = hl || null;
+        if (hl) { selectedObj = { type: 'line', item: hl }; render(); }
+        const dl = document.getElementById('ctx-del-line'); if (dl) dl.style.display = hl ? 'block' : 'none';
+      }
       playerSection.style.display = 'none'; lineSection.style.display = 'block';
       menu.style.display = 'block'; menu.style.left = e.pageX + 'px'; menu.style.top = e.pageY + 'px';
     });
@@ -7323,7 +7336,7 @@ const GridironApp = (() => {
   }
 
   return {
-    pbVis, init, nextPage, toggleHdrMore, hdrBasicSync, addBall, stepPlay, flipDup, laySave, layApply, layDel, comboSave, comboCall, comboDel, setMode, undo, redo, toast, toggleBlockEnd, openFontDialog, deleteSelected, addPlayer, clearField, render,
+    pbVis, deleteCtxLine, init, nextPage, toggleHdrMore, hdrBasicSync, addBall, stepPlay, flipDup, laySave, layApply, layDel, comboSave, comboCall, comboDel, setMode, undo, redo, toast, toggleBlockEnd, openFontDialog, deleteSelected, addPlayer, clearField, render,
     libOp, selectGroup, applySelectedOff, applySelectedDef, renameFormation, moveFormation, openFormOrder, openFormPicker, smOp, rtOp, covOp, cdOp, visOp, pbPreset, pbSecAll, backupAll, restoreAll, restoreFile, openCatPicker, placeDef34, placeDef425, placeDef335, placeDef43, placeOff11, assignFormCat, catAdd, catRename, catDelete, catMove, overwriteFormation, createNewFormation, deleteFormation, clearOffOnly, clearDefOnly,
     histNow, histAutoChanged, ulOp, ulReset, ulLoad, ulClear, pdfExport, playerFileExport, flipOffDefPositions, flipLR, duplicateSelected, togglePenOnly, shareExport, editTextContent, textEditStart, savePlayAs, nudgeDir, pnSide, pnAdd, pnFromField, pnReset, renameGroup, resetGroupNames, changeOffHashPosition, changeDefHashPosition, alignSide,
     changePlayerSize, syncPlayTitle, changeFieldSettings, changeEndZone, changeSelectedColor, updateLineProps, updateTextProps,
