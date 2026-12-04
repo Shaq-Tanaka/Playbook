@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v288)</title>
+<title>Play Draw Lab (Pro Edition v289)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -385,7 +385,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v288</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v289</span></span>
     </div>
 
     <div class="tool-group" id="lcat-box" style="background:#1e1e22; border-radius:5px;">
@@ -738,7 +738,7 @@
       </div>
       <div style="display:flex; gap:4px; margin-bottom:4px; align-items:center;">
         <span style="font-size:10px; color:#fff; font-weight:bold; width:58px; flex:none;">Name:</span>
-        <input type="text" id="new-def-name" placeholder="新規Front名..." style="flex:1;">
+        <input type="text" id="new-def-name" placeholder="新規Front名(Blitz等のFront名にもなります)" style="flex:1;">
         <button onclick="GridironApp.createNewFormation('def')" style="background:#4338ca; border-color:#6366f1; white-space:nowrap;">+ 新規登録</button>
       </div>
           </div>
@@ -1665,7 +1665,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v288', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v289', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -2720,6 +2720,15 @@ const GridironApp = (() => {
     saveFronts(); inp.value = ''; frontSync(); toast('Front「' + name + '」を覚えました', 2200);
     try { ['stun', 'blt', 'cov'].forEach(k => { const L = LC_KINDS[k]; if (L) L.fill(); }); } catch (e) {}
   }
+  function frontAuto(name, arr, force) {   // FRONT で登録・呼び出した陣形の名前を、Blitz などの「Front 名」としても覚える
+    const key = (arr || []).filter(p => p.visible !== false).map(p => p.label || '').sort().join(','); if (!key) return;
+    const same = FRONTS.find(f => f.key === key), nm = FRONTS.find(f => f.name === name);
+    if (nm) { if (force && nm.key !== key) { nm.key = key; } else return; }
+    else if (same) { if (!force) return; same.name = name; }
+    else if (!force && figNameOfKey(key)) return;
+    else FRONTS.push({ name, key });
+    saveFronts(); frontSync(); try { ['stun', 'blt', 'cov'].forEach(k => LC_KINDS[k].fill()); } catch (e) {}
+  }
   function frontOp(op) {
     const sel = document.getElementById('front-reg-sel'), f = FRONTS.find(x => x.name === sel.value); if (!f) return alert('一覧から Front を選んでください。');
     if (op === 'rename') { const t = (prompt('新しい名前:', f.name) || '').trim(); if (!t || t === f.name) return; if (FRONTS.some(x => x.name === t)) return alert('同じ名前が、すでにあります。'); f.name = t; }
@@ -3380,6 +3389,7 @@ const GridironApp = (() => {
       return;
     }
     if (recordHist) pushHistory();
+    try { frontAuto(name, defFormations[name], false); } catch (e) {}
 
     const offPlayers = players.filter(p => p.side !== 'def');
     const loadedDef = JSON.parse(JSON.stringify(defFormations[name])).map(p => ({
@@ -3547,7 +3557,7 @@ const GridironApp = (() => {
     if (!confirm(`「${name}」を上書き記憶しますか？`)) return;
 
     if (side === 'off') offFormations[name] = targetPlayers;
-    else defFormations[name] = targetPlayers;
+    else { defFormations[name] = targetPlayers; try { frontAuto(name, targetPlayers, true); } catch (e) {} }
     persistFormations();
     alert(`更新しました。`);
   }
@@ -3564,7 +3574,7 @@ const GridironApp = (() => {
     if (targetPlayers.length === 0) return alert('選手がいません。');
 
     if (side === 'off') offFormations[name] = targetPlayers;
-    else defFormations[name] = targetPlayers;
+    else { defFormations[name] = targetPlayers; try { frontAuto(name, targetPlayers, true); } catch (e) {} }
     persistFormations();
     input.value = '';
     refreshFormationSelects(side, name);
