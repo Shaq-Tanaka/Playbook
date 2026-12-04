@@ -385,7 +385,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v290</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v291</span></span>
     </div>
 
     <div class="tool-group" id="lcat-box" style="background:#1e1e22; border-radius:5px;">
@@ -2763,12 +2763,30 @@ const GridironApp = (() => {
     else { if (!confirm('Front「' + f.name + '」を、覚えた一覧から消しますか？\n(登録済みの Blitz などの図は、消えません)')) return; FRONTS = FRONTS.filter(x => x !== f); }
     saveFronts(); frontSync(); try { ['stun', 'blt', 'cov'].forEach(k => LC_KINDS[k].fill()); } catch (e) {}
   }
+  function frontApply() {   // 一覧で選んだ Front の並びに、DEFの選手を動かす
+    const sel = document.getElementById('front-reg-sel'), f = FRONTS.find(x => x.name === sel.value); if (!f) return;
+    if (!f.pos || !f.pos.length) return toast('「' + f.name + '」は、位置を覚えていません。DEFを並べて、もう一度「＋ 覚える」を押してください', 3200);
+    const defs = players.filter(p => p.side === 'def' && p.visible !== false), by = {}, want = {};
+    defs.forEach(p => (by[p.label || ''] = by[p.label || ''] || []).push(p));
+    f.pos.forEach(q => (want[q.l] = want[q.l] || []).push(q));
+    const cmp = (a, b) => a.x - b.x || a.y - b.y;
+    const miss = Object.keys(want).filter(l => !by[l] || by[l].length !== want[l].length);
+    if (miss.length) return toast('今のDEFの選手が合いません(' + miss.join(',') + ')。先に、その人数のDEFを出してください', 3600);
+    pushHistory();
+    Object.keys(want).forEach(l => {
+      const P = by[l].map(p => ({ p, x: p.x - W / 2, y: p.y - losY })).sort((a, b) => cmp(a, b)), Q = want[l].slice().sort(cmp);
+      P.forEach((o, i) => { o.p.x = W / 2 + Q[i].x; o.p.y = losY + Q[i].y; });
+    });
+    try { render(); } catch (e) {}
+    frontSync(); toast('「' + f.name + '」の並びにしました', 2000);
+  }
   function frontInit() {
     const tabs = document.getElementById('def-tabs'); if (!tabs || document.getElementById('front-reg-name')) return;
     const d = document.createElement('div'); d.style.cssText = 'border:1px solid #f59e0b;border-radius:6px;padding:4px 5px;margin-bottom:6px;';
     d.innerHTML = '<div style="font-size:10.5px;color:#fde68a;margin-bottom:3px;">Front の名前(Blitz・Stunts・Coverage で共通)</div><div style="display:flex;gap:4px;margin-bottom:3px;align-items:center;"><input type="text" id="front-reg-name" placeholder="例: 3-3 Over (今のDEFの並びに名前を付ける)" style="flex:1;min-width:0;"><button type="button" id="front-reg-add" style="white-space:nowrap;background:#0e7490;">＋ 覚える</button></div><div style="display:flex;gap:4px;align-items:center;"><select id="front-reg-sel" style="flex:1;min-width:0;"></select><button type="button" class="mini-btn" id="front-reg-rn" title="名前変更">✏️</button><button type="button" class="mini-btn danger" id="front-reg-dl" title="一覧から消す">🗑</button></div><div id="front-reg-cur" style="font-size:10.5px;color:#fde68a;margin-top:3px;"></div>';
     tabs.parentNode.insertBefore(d, tabs);
     document.getElementById('front-reg-add').onclick = frontAdd; document.getElementById('front-reg-rn').onclick = () => frontOp('rename'); document.getElementById('front-reg-dl').onclick = () => frontOp('del');
+    document.getElementById('front-reg-sel').addEventListener('change', frontApply);
     document.getElementById('front-reg-name').addEventListener('keydown', e => { if (e.key === 'Enter') frontAdd(); });
     frontSync(); setInterval(frontSync, 900);
   }
