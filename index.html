@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v275)</title>
+<title>Play Draw Lab (Pro Edition v276)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -352,7 +352,7 @@
       <div style="display:flex; align-items:center; gap:6px; padding:2px 12px 6px; color:#fff; font-size:11px;">細かく <input type="range" id="ctx-th-range" min="1" max="10" step="0.5" value="2.5" style="width:110px; padding:0;" onpointerdown="GridironApp.lineThickBegin()" oninput="GridironApp.setLineThicknessLive(this.value)"> <span id="ctx-th-val">2.5</span></div>
       <div class="menu-divider"></div>
       <div style="padding: 4px 12px; font-size:10px; color:#ffffff; font-weight:bold;">✏️ ライン種類変更</div>
-      <div id="ctx-seg-row" style="display:none; padding:2px 12px 4px; gap:4px;"><span id="ctx-seg-a" onclick="GridironApp.setSegMode(true)" style="padding:2px 7px;border:1px solid #52525b;border-radius:5px;cursor:pointer;font-size:11px;">この区間だけ</span><span id="ctx-seg-b" onclick="GridironApp.setSegMode(false)" style="padding:2px 7px;border:1px solid #52525b;border-radius:5px;cursor:pointer;font-size:11px;">線全体</span></div>
+      <div id="ctx-seg-row" style="display:none; padding:2px 12px 4px; gap:4px; flex-wrap:wrap;"><span id="ctx-seg-a" onclick="GridironApp.setSegMode('seg')" title="右クリックした区間(折れ点から折れ点まで)だけ" style="padding:2px 7px;border:1px solid #52525b;border-radius:5px;cursor:pointer;font-size:11px;">この区間</span><span id="ctx-seg-c" onclick="GridironApp.setSegMode('to')" title="線の始点から、右クリックした所まで" style="padding:2px 7px;border:1px solid #52525b;border-radius:5px;cursor:pointer;font-size:11px;">ここまで</span><span id="ctx-seg-d" onclick="GridironApp.setSegMode('from')" title="右クリックした所から、線の終点まで" style="padding:2px 7px;border:1px solid #52525b;border-radius:5px;cursor:pointer;font-size:11px;">ここから先</span><span id="ctx-seg-b" onclick="GridironApp.setSegMode('all')" style="padding:2px 7px;border:1px solid #52525b;border-radius:5px;cursor:pointer;font-size:11px;">線全体</span></div>
       <div class="menu-item" onclick="GridironApp.setLineType('route')">↗ 直線 (Straight)</div>
       <div class="menu-item" onclick="GridironApp.setLineType('elbow')">∟ 直角折れ (Orthogonal)</div>
       <div class="menu-item" onclick="GridironApp.setLineType('dashed')">╌ 破線 (Dashed)</div>
@@ -385,7 +385,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v275</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v276</span></span>
     </div>
 
     <div class="tool-group" id="lcat-box" style="background:#1e1e22; border-radius:5px;">
@@ -1665,7 +1665,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v275', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v276', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -3785,11 +3785,11 @@ const GridironApp = (() => {
     document.getElementById('context-menu').style.display = 'none';
     if (!target) return; pushHistory(); target.corner = v; render();
   }
-  let ctxSeg = -1, segOnly = true;
-  function setSegMode(v) { segOnly = v; segRowSync(); }
+  let ctxSeg = -1, segMode = 'seg', ctxPt = null;
+  function setSegMode(v) { segMode = v === true ? 'seg' : v === false ? 'all' : v; segRowSync(); }
   function segRowSync() {
-    const a = document.getElementById('ctx-seg-a'), b = document.getElementById('ctx-seg-b'); if (!a) return;
-    [[a, segOnly], [b, !segOnly]].forEach(x => { x[0].style.background = x[1] ? '#2563eb' : ''; x[0].style.color = x[1] ? '#fff' : ''; });
+    const a = document.getElementById('ctx-seg-a'), b = document.getElementById('ctx-seg-b'), c = document.getElementById('ctx-seg-c'), d = document.getElementById('ctx-seg-d'); if (!a) return;
+    [[a, segMode === 'seg'], [b, segMode === 'all'], [c, segMode === 'to'], [d, segMode === 'from']].forEach(x => { x[0].style.background = x[1] ? '#2563eb' : ''; x[0].style.color = x[1] ? '#fff' : ''; });
   }
   function segOfLine(l, x, y) {   // クリック位置に一番近い区間の番号
     const P = l.points; let best = -1, bd = 1e9;
@@ -3805,9 +3805,20 @@ const GridironApp = (() => {
     if (!target) return;
     pushHistory();
     const P = target.points || [];
-    if (segOnly && ctxSeg >= 0 && P.length >= 3 && ctxSeg < P.length - 1 && target.type !== 'curve' && target.type !== 'ink' && !['curve', 'tapered', 'ink'].includes(newType)) {
+    const okT = target.type !== 'curve' && target.type !== 'ink' && !['curve', 'tapered', 'ink'].includes(newType);
+    if (segMode !== 'all' && ctxSeg >= 0 && ctxSeg < P.length - 1 && okT && (segMode !== 'seg' || P.length >= 3)) {
       const T = []; for (let j = 0; j < P.length - 1; j++) { let t = target.type; (target.cuts || []).forEach(c => { if (c[0] <= j) t = c[1]; }); T.push(t); }
-      T[ctxSeg] = newType;
+      let v0 = ctxSeg;   // 新しい種類にする区間の範囲 [lo, hi)
+      let lo = ctxSeg, hi = ctxSeg + 1;
+      if (segMode === 'from' || segMode === 'to') {
+        const a = P[ctxSeg], b = P[ctxSeg + 1], dx = b.x - a.x, dy = b.y - a.y, L2 = dx * dx + dy * dy;
+        let u = L2 && ctxPt ? ((ctxPt.x - a.x) * dx + (ctxPt.y - a.y) * dy) / L2 : 0.5; u = Math.max(0, Math.min(1, u));
+        const Ln = Math.sqrt(L2); let v;
+        if (u * Ln < 10) v = ctxSeg; else if ((1 - u) * Ln < 10) v = ctxSeg + 1;
+        else { P.splice(ctxSeg + 1, 0, { x: a.x + u * dx, y: a.y + u * dy }); T.splice(ctxSeg + 1, 0, T[ctxSeg]); v = ctxSeg + 1; }
+        if (segMode === 'from') { lo = v; hi = T.length; } else { lo = 0; hi = v; }
+      }
+      for (let j = lo; j < hi; j++) T[j] = newType;
       target.type = T[0]; target.cuts = []; for (let j = 1; j < T.length; j++) if (T[j] !== T[j - 1]) target.cuts.push([j, T[j]]);
       if (!target.cuts.length) target.cuts = null;
       target.smooth = false;
@@ -5132,7 +5143,7 @@ const GridironApp = (() => {
       ctxTargetObj = null;
       {
         const hl = [...lines].reverse().find(l => !grpHidden(l) && l.points && lineHitAt(l, rawX, rawY, 11));
-        ctxTargetLine = hl || null; ctxSeg = hl && hl.points && hl.points.length >= 3 && hl.type !== 'curve' && hl.type !== 'ink' ? segOfLine(hl, rawX, rawY) : -1;
+        ctxTargetLine = hl || null; ctxPt = { x: rawX, y: rawY }; ctxSeg = hl && hl.points && hl.points.length >= 2 && hl.type !== 'curve' && hl.type !== 'ink' ? segOfLine(hl, rawX, rawY) : -1;
         { const sr = document.getElementById('ctx-seg-row'); if (sr) { sr.style.display = ctxSeg >= 0 ? 'flex' : 'none'; segRowSync(); } }
         if (hl) { selectedObj = { type: 'line', item: hl }; render(); }
         const dl = document.getElementById('ctx-del-line'); if (dl) dl.style.display = hl ? 'block' : 'none';
