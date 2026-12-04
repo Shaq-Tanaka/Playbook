@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v264)</title>
+<title>Play Draw Lab (Pro Edition v265)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -349,6 +349,7 @@
       <div style="display:flex; gap:6px; padding:2px 12px 6px;"><span class="ctx-sw" onclick="GridironApp.setLineColor('#000000')" style="width:22px;height:22px;border-radius:50%;background:#000000;border:2px solid #fff;display:inline-block;cursor:pointer;"></span><span class="ctx-sw" onclick="GridironApp.setLineColor('#dc2626')" style="width:22px;height:22px;border-radius:50%;background:#dc2626;border:2px solid #fff;display:inline-block;cursor:pointer;"></span><span class="ctx-sw" onclick="GridironApp.setLineColor('#2563eb')" style="width:22px;height:22px;border-radius:50%;background:#2563eb;border:2px solid #fff;display:inline-block;cursor:pointer;"></span><span class="ctx-sw" onclick="GridironApp.setLineColor('#16a34a')" style="width:22px;height:22px;border-radius:50%;background:#16a34a;border:2px solid #fff;display:inline-block;cursor:pointer;"></span><span class="ctx-sw" onclick="GridironApp.setLineColor('#ea580c')" style="width:22px;height:22px;border-radius:50%;background:#ea580c;border:2px solid #fff;display:inline-block;cursor:pointer;"></span><span class="ctx-sw" onclick="GridironApp.setLineColor('#7c3aed')" style="width:22px;height:22px;border-radius:50%;background:#7c3aed;border:2px solid #fff;display:inline-block;cursor:pointer;"></span></div>
       <div style="padding: 4px 12px; font-size:10px; color:#ffffff; font-weight:bold;">━ 太さ (px)</div>
       <div style="display:flex; gap:5px; padding:2px 12px 6px; flex-wrap:wrap;"><span class="ctx-th" onclick="GridironApp.setLineThickness(1.5)" style="padding:2px 7px;border:1px solid #52525b;border-radius:4px;cursor:pointer;font-size:11px;color:#fff;">1.5</span><span class="ctx-th" onclick="GridironApp.setLineThickness(2.5)" style="padding:2px 7px;border:1px solid #52525b;border-radius:4px;cursor:pointer;font-size:11px;color:#fff;">2.5</span><span class="ctx-th" onclick="GridironApp.setLineThickness(3.5)" style="padding:2px 7px;border:1px solid #52525b;border-radius:4px;cursor:pointer;font-size:11px;color:#fff;">3.5</span><span class="ctx-th" onclick="GridironApp.setLineThickness(5)" style="padding:2px 7px;border:1px solid #52525b;border-radius:4px;cursor:pointer;font-size:11px;color:#fff;">5</span><span class="ctx-th" onclick="GridironApp.setLineThickness(8)" style="padding:2px 7px;border:1px solid #52525b;border-radius:4px;cursor:pointer;font-size:11px;color:#fff;">8</span></div>
+      <div style="display:flex; align-items:center; gap:6px; padding:2px 12px 6px; color:#fff; font-size:11px;">細かく <input type="range" id="ctx-th-range" min="1" max="10" step="0.5" value="2.5" style="width:110px; padding:0;" onpointerdown="GridironApp.lineThickBegin()" oninput="GridironApp.setLineThicknessLive(this.value)"> <span id="ctx-th-val">2.5</span></div>
       <div class="menu-divider"></div>
       <div style="padding: 4px 12px; font-size:10px; color:#ffffff; font-weight:bold;">✏️ ライン種類変更</div>
       <div class="menu-item" onclick="GridironApp.setLineType('route')">↗ 直線 (Straight)</div>
@@ -356,6 +357,8 @@
       <div class="menu-item" onclick="GridironApp.setLineType('dashed')">╌ 破線 (Dashed)</div>
       <div class="menu-item" onclick="GridironApp.setLineType('wavy')">〰 波線 (Motion)</div>
       <div class="menu-item" onclick="GridironApp.setLineType('zigzag')">⩘ ジグザグ線</div>
+      <div class="menu-item" onclick="GridironApp.setLineType('curve')">⌒ 曲線 (Curve)</div>
+      <div class="menu-item" onclick="GridironApp.setLineType('tapered')">🖌 筆圧 (Tapered)</div>
       
       <div class="menu-divider"></div>
       <div style="padding: 4px 12px; font-size:10px; color:#ffffff; font-weight:bold;">↪ 弧の方向・膨らみ</div>
@@ -369,6 +372,11 @@
       <div class="menu-item" onclick="GridironApp.setLineArrowhead('standard')">標準矢印</div>
       <div class="menu-item" onclick="GridironApp.setLineArrowhead('block')">T字止め (Block)</div>
       <div class="menu-item" onclick="GridironApp.setLineArrowhead('dot')">丸止め (Dot)</div>
+
+      <div class="menu-divider"></div>
+      <div style="padding: 4px 12px; font-size:10px; color:#ffffff; font-weight:bold;">⌐ 角の形</div>
+      <div class="menu-item" onclick="GridironApp.setLineCorner('round')">角:丸み</div>
+      <div class="menu-item" onclick="GridironApp.setLineCorner('sharp')">角:角ばり</div>
     </div>
   </div>
 
@@ -376,7 +384,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v264</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v265</span></span>
     </div>
 
     <div class="tool-group" id="lcat-box" style="background:#1e1e22; border-radius:5px;">
@@ -1653,7 +1661,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v264', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v265', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -3720,11 +3728,21 @@ const GridironApp = (() => {
     document.getElementById('context-menu').style.display = 'none';
     if (!target) return; pushHistory(); target.thickness = t; const th = document.getElementById('line-thickness'); if (th && [...th.options].some(o => parseFloat(o.value) === t)) th.value = String(t); render();
   }
+  function lineThickBegin() { pushHistory(); }
+  function setLineThicknessLive(v) {
+    const target = ctxTargetLine || (selectedObj && selectedObj.type === 'line' ? selectedObj.item : null); if (!target) return;
+    target.thickness = parseFloat(v); const o = document.getElementById('ctx-th-val'); if (o) o.textContent = String(target.thickness); render();
+  }
+  function setLineCorner(v) {
+    const target = ctxTargetLine || (selectedObj && selectedObj.type === 'line' ? selectedObj.item : null);
+    document.getElementById('context-menu').style.display = 'none';
+    if (!target) return; pushHistory(); target.corner = v; render();
+  }
   function setLineType(newType) {
     const target = ctxTargetLine || (selectedObj && selectedObj.type === 'line' ? selectedObj.item : null);
     if (!target) return;
     pushHistory();
-    target.type = newType;
+    setLineKind(target, newType);
     render();
     document.getElementById('context-menu').style.display = 'none';
   }
@@ -4518,6 +4536,7 @@ const GridironApp = (() => {
   }
   let lineMenu = null;
   function updateLineMenu() {
+    if (lineMenu) lineMenu.style.display = 'none'; return;   // 左クリックで出ていた色・太さのバーは、右クリックのメニューにまとめた
     if (!lineMenu) {
       lineMenu = document.createElement('div');
       lineMenu.style.cssText = 'position:fixed;z-index:50;display:none;gap:6px;align-items:center;background:#27272a;border:1px solid #52525b;border-radius:10px;padding:5px 8px;font-size:11px;box-shadow:0 4px 14px rgba(0,0,0,.6);color:#f4f4f5';
@@ -5052,9 +5071,12 @@ const GridironApp = (() => {
         ctxTargetLine = hl || null;
         if (hl) { selectedObj = { type: 'line', item: hl }; render(); }
         const dl = document.getElementById('ctx-del-line'); if (dl) dl.style.display = hl ? 'block' : 'none';
+        { const tg = hl || (selectedObj && selectedObj.type === 'line' ? selectedObj.item : null), rg = document.getElementById('ctx-th-range'), vv = document.getElementById('ctx-th-val'); if (tg && rg) { rg.value = String(tg.thickness || 2.5); if (vv) vv.textContent = String(tg.thickness || 2.5); } }
       }
       playerSection.style.display = 'none'; lineSection.style.display = 'block';
       menu.style.display = 'block'; menu.style.left = e.pageX + 'px'; menu.style.top = e.pageY + 'px';
+      menu.style.maxHeight = (innerHeight - 16) + 'px'; menu.style.overflowY = 'auto';
+      { const r = menu.getBoundingClientRect(); const ny = Math.max(8, Math.min(e.clientY, innerHeight - r.height - 8)), nx = Math.max(8, Math.min(e.clientX, innerWidth - r.width - 8)); menu.style.position = 'fixed'; menu.style.left = nx + 'px'; menu.style.top = ny + 'px'; }
     });
 
     canvas.addEventListener('mousemove', e => {
@@ -7365,7 +7387,7 @@ const GridironApp = (() => {
   }
 
   return {
-    pbVis, deleteCtxLine, setLineColor, setLineThickness, init, nextPage, toggleHdrMore, hdrBasicSync, addBall, stepPlay, flipDup, laySave, layApply, layDel, comboSave, comboCall, comboDel, setMode, undo, redo, toast, toggleBlockEnd, openFontDialog, deleteSelected, addPlayer, clearField, render,
+    pbVis, lineThickBegin, setLineThicknessLive, setLineCorner, deleteCtxLine, setLineColor, setLineThickness, init, nextPage, toggleHdrMore, hdrBasicSync, addBall, stepPlay, flipDup, laySave, layApply, layDel, comboSave, comboCall, comboDel, setMode, undo, redo, toast, toggleBlockEnd, openFontDialog, deleteSelected, addPlayer, clearField, render,
     libOp, selectGroup, applySelectedOff, applySelectedDef, renameFormation, moveFormation, openFormOrder, openFormPicker, smOp, rtOp, covOp, cdOp, visOp, pbPreset, pbSecAll, backupAll, restoreAll, restoreFile, openCatPicker, placeDef34, placeDef425, placeDef335, placeDef43, placeOff11, assignFormCat, catAdd, catRename, catDelete, catMove, overwriteFormation, createNewFormation, deleteFormation, clearOffOnly, clearDefOnly,
     histNow, histAutoChanged, ulOp, ulReset, ulLoad, ulClear, pdfExport, playerFileExport, flipOffDefPositions, flipLR, duplicateSelected, togglePenOnly, shareExport, editTextContent, textEditStart, savePlayAs, nudgeDir, pnSide, pnAdd, pnFromField, pnReset, renameGroup, resetGroupNames, changeOffHashPosition, changeDefHashPosition, alignSide,
     changePlayerSize, syncPlayTitle, changeFieldSettings, changeEndZone, changeSelectedColor, updateLineProps, updateTextProps,
