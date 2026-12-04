@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v268)</title>
+<title>Play Draw Lab (Pro Edition v269)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -384,7 +384,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v268</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v269</span></span>
     </div>
 
     <div class="tool-group" id="lcat-box" style="background:#1e1e22; border-radius:5px;">
@@ -470,7 +470,7 @@
     </div>
 
     <div class="tool-group" id="route-group-old" style="display:none">
-      <h4>1. ルート・線描画</h4>
+      <h4>ルート・線描画</h4>
       <div class="btn-grid-4" style="margin-bottom:4px;">
         <button id="mode-select" class="active" onclick="GridironApp.setMode('select')" title="選択 / 変形">✋ 選択</button>
         <button id="mode-text" onclick="GridironApp.setMode('text')" title="Text（図の上に文字を入れる）">T</button>
@@ -594,7 +594,7 @@
     </div>
 
     <div class="tool-group">
-      <h4>2. 選手配置パレット & カラー自由設定</h4>
+      <h4>選手配置パレット & カラー自由設定</h4>
       
       <div style="font-size:10px; color:#ffffff; font-weight:bold; margin-bottom:2px; display:flex; justify-content:space-between; align-items:center;">
         <span>OFFENSIVE POSITIONS</span>
@@ -610,7 +610,7 @@
     </div>
 
     <div class="tool-group">
-      <h4>3. OFF FORMATION (空欄可)</h4>
+      <h4>OFF FORMATION (空欄可)</h4>
       <div style="display:flex; gap:3px; margin-bottom:4px; align-items:center;">
         <span style="font-size:10px; color:#fff; font-weight:bold; width:46px; flex:none;">Align:</span>
         <button type="button" data-oa="left" onclick="GridironApp.alignSide('off','left')" style="flex:1;" title="オフェンスを左ハッシュに寄せる">◀ L Hash</button>
@@ -649,7 +649,7 @@
     </div>
 
     <div class="tool-group">
-      <h4>3-2. SHIFT / MOTION</h4>
+      <h4>SHIFT / MOTION</h4>
       <div style="display:flex; gap:4px; margin-bottom:4px; align-items:center;">
         <span style="font-size:10px; color:#fff; font-weight:bold; width:58px; flex:none;">Category:</span>
         <select id="sm-cat" style="flex:1;" title="新規登録する項目の入れ先(SHIFT / MOTION)。選んだ項目の移動にも使えます"><option value="shift">SHIFT</option><option value="motion">MOTION</option></select>
@@ -668,7 +668,7 @@
     </div>
 
     <div class="tool-group">
-      <h4>3-3. ROUTE TREE</h4>
+      <h4>ROUTE TREE</h4>
       <label class="chk-label" style="display:flex; gap:6px; align-items:center; margin-bottom:4px; font-weight:bold; color:#fcd34d;"><input type="checkbox" id="rt-on" style="width:auto; display:inline-block;" onchange="GridironApp.rtOp('mode')"> Route Tree モード(ON → 選手をクリックで Route が付く)</label>
       <div style="display:flex; gap:4px; margin-bottom:4px; align-items:center;">
         <span style="font-size:10px; color:#fff; font-weight:bold; width:58px; flex:none;">Route:</span>
@@ -691,7 +691,7 @@
     </div>
 
     <div class="tool-group" id="def-group">
-      <h4>4. DEF</h4>
+      <h4>DEF</h4>
       <button type="button" id="def11-tg" style="width:100%;text-align:left;margin-bottom:4px;padding:4px 8px;font-size:11px;font-weight:bold;">▸ 11人を出す・位置合わせ</button>
       <div id="def11-box" style="display:none">
       <div style="display:flex; gap:3px; margin-bottom:4px; align-items:center;">
@@ -790,7 +790,7 @@
     </div>
 
     <div class="tool-group">
-      <h4>4-2. その他: 記号モード (Stunts / Blitz / Cover / Shift / Motion)</h4>
+      <h4>その他: 記号モード (Stunts / Blitz / Cover / Shift / Motion)</h4>
       <label class="chk-label" style="display:flex; gap:6px; align-items:center; margin-bottom:4px; font-weight:bold; color:#fcd34d;"><input type="checkbox" id="cd-on" style="width:auto; display:inline-block;" onchange="GridironApp.cdOp('mode')"> 記号モード ON</label>
       <div style="display:flex; gap:4px; margin-bottom:4px; align-items:center;">
         <span style="font-size:10px; color:#fff; font-weight:bold; width:58px; flex:none;">種類:</span>
@@ -818,7 +818,7 @@
     </div>
 
     <div class="tool-group">
-      <h4>4-3. その他: 表示する線 (Check)</h4>
+      <h4>その他: 表示する線 (Check)</h4>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px 8px; margin-bottom:5px; color:#e4e4e7;"><label class="chk-label" style="display:flex; gap:5px; align-items:center; font-size:11px;"><input type="checkbox" id="vis-cover" checked style="width:auto; display:inline-block;" onchange="GridironApp.visOp()"> Coverage</label><label class="chk-label" style="display:flex; gap:5px; align-items:center; font-size:11px;"><input type="checkbox" id="vis-blitz" checked style="width:auto; display:inline-block;" onchange="GridironApp.visOp()"> Blitz</label><label class="chk-label" style="display:flex; gap:5px; align-items:center; font-size:11px;"><input type="checkbox" id="vis-twist" checked style="width:auto; display:inline-block;" onchange="GridironApp.visOp()"> Stunts</label><label class="chk-label" style="display:flex; gap:5px; align-items:center; font-size:11px;"><input type="checkbox" id="vis-shift" checked style="width:auto; display:inline-block;" onchange="GridironApp.visOp()"> Shift</label><label class="chk-label" style="display:flex; gap:5px; align-items:center; font-size:11px;"><input type="checkbox" id="vis-motion" checked style="width:auto; display:inline-block;" onchange="GridironApp.visOp()"> Motion</label><label class="chk-label" style="display:flex; gap:5px; align-items:center; font-size:11px;"><input type="checkbox" id="vis-route" checked style="width:auto; display:inline-block;" onchange="GridironApp.visOp()"> Route(OFF)</label></div>
       <div style="font-size:11px; color:#d4d4d8; margin-bottom:4px;">チェックを外すと、その種類の線・文字が図から消えます(消えたデータは残るので、もう一度チェックすれば出ます)。PNG・Play Book・保存画像にも反映されます。</div>
       <div style="display:flex; gap:4px; align-items:center;">
@@ -829,7 +829,7 @@
     </div>
 
     <div class="tool-group">
-      <h4>4-4. その他: OFF × DEF セット</h4>
+      <h4>その他: OFF × DEF セット</h4>
       <div style="font-size:11px; color:#d4d4d8; margin-bottom:4px;">いま選んでいる OFF 隊形 と DEF フロント を、組にして登録します。呼び出すと、両方が一度に並びます。</div>
       <div style="display:flex; gap:4px; margin-bottom:4px;">
         <select id="combo-sel" style="flex:1; min-width:0;"><option value="">(セットを選ぶ)</option></select>
@@ -898,7 +898,7 @@
     </div>
 
     <div class="tool-group">
-      <h4>5. FIELD SITUATION</h4>
+      <h4>FIELD SITUATION</h4>
       <div class="prop-row">
         <label style="letter-spacing:1px; font-weight:bold;">FIELD LINES</label>
         <select id="field-lines-mode" style="display:none;" onchange="GridironApp.changeFieldSettings()">
@@ -1664,7 +1664,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v268', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v269', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -2643,6 +2643,7 @@ const GridironApp = (() => {
     const sel = document.getElementById('cov-sel'); if (!sel) return; const cur = keep !== undefined ? keep : sel.value;
     sel.innerHTML = '<option value="">(Coverage を選ぶ)</option>'; covLib.forEach(c => { const o = document.createElement('option'); o.value = c.name; o.textContent = c.name; sel.appendChild(o); });
     sel.value = [...sel.options].some(o => o.value === cur) ? cur : '';
+    try { lcGroup('cov'); } catch (e) {}
   }
   function covOp(op) {
     const sel = document.getElementById('cov-sel'), cur = sel.value, ox = W / 2, oy = losY;
@@ -2653,6 +2654,7 @@ const GridironApp = (() => {
       const rel = o => { const c = JSON.parse(JSON.stringify(o)); if (c.points) c.points.forEach(q => { q.x -= ox; q.y -= oy; }); else { c.x -= ox; c.y -= oy; } return c; };
       const item = { name, zones: zones.map(rel), lines: lines.map(rel), texts: texts.map(rel) };
       const i = covLib.findIndex(c => c.name === name);
+      { const cv = (document.getElementById('cov-cat') || {}).value; const cc = i >= 0 ? covLib[i].cat : cv; if (cc) item.cat = cc; }
       if (i >= 0) { if (!confirm('「' + name + '」は、すでにあります。今の図で上書きしますか？')) return; covLib[i] = item; } else covLib.push(item);
       saveCov(); el.value = ''; covFill(name); toast('「' + name + '」を登録しました', 2200); return;
     }
@@ -2687,6 +2689,40 @@ const GridironApp = (() => {
     const F = FIGLIB[kind], sel = document.getElementById(kind + '-sel'); if (!F || !sel) return; const cur = keep !== undefined ? keep : sel.value;
     sel.innerHTML = '<option value="">(' + F.lab + ' を選ぶ)</option>'; F.lib.forEach(c => { const o = document.createElement('option'); o.value = c.name; o.textContent = c.name; sel.appendChild(o); });
     sel.value = [...sel.options].some(o => o.value === cur) ? cur : '';
+    try { lcGroup(kind); } catch (e) {}
+  }
+  // ----- Stunts / Blitz / Coverage の Category -----
+  const LC_KINDS = { stun: { lab: 'Stunts', lib: () => FIGLIB.stun.lib, save: () => figSave(FIGLIB.stun), fill: k => libFill('stun', k) }, blt: { lab: 'Blitz', lib: () => FIGLIB.blt.lib, save: () => figSave(FIGLIB.blt), fill: k => libFill('blt', k) }, cov: { lab: 'Coverage', lib: () => covLib, save: () => saveCov(), fill: k => covFill(k) } };
+  const lcOrder = k => { try { return JSON.parse(localStorage.getItem('pdl_lcats_' + k) || '[]') || []; } catch (e) { return []; } };
+  const lcSaveOrder = (k, o) => { try { localStorage.setItem('pdl_lcats_' + k, JSON.stringify(o)); } catch (e) {} };
+  function lcGroup(k) {   // 一覧を Category ごとにまとめる + Category 選択欄を更新
+    const sel = document.getElementById(k + '-sel'), cs = document.getElementById(k + '-cat'); if (!sel || !LC_KINDS[k]) return;
+    const lib = LC_KINDS[k].lib(), ord = lcOrder(k), cur = sel.value, ph = sel.options[0] ? sel.options[0].outerHTML : '';
+    lib.forEach(c => { if (c.cat && !ord.includes(c.cat)) { ord.push(c.cat); lcSaveOrder(k, ord); } });
+    const mk = c => { const o = document.createElement('option'); o.value = c.name; o.textContent = c.name; return o; };
+    sel.innerHTML = ph;
+    ord.forEach(cn => { const m = lib.filter(c => c.cat === cn); if (!m.length) return; const g = document.createElement('optgroup'); g.label = cn; m.forEach(c => g.appendChild(mk(c))); sel.appendChild(g); });
+    lib.filter(c => !c.cat || !ord.includes(c.cat)).forEach(c => sel.appendChild(mk(c)));
+    sel.value = [...sel.querySelectorAll('option')].some(o => o.value === cur) ? cur : '';
+    if (cs) { const keep = cs.value; cs.innerHTML = '<option value="">(No category)</option>' + ord.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join(''); const it = lib.find(c => c.name === sel.value); cs.value = it ? (it.cat || '') : (ord.includes(keep) ? keep : ''); }
+  }
+  function lcInit() {
+    Object.keys(LC_KINDS).forEach(k => {
+      const pane = document.querySelector('.def-pane[data-p="' + (k === 'stun' ? 'stun' : k === 'blt' ? 'blt' : 'cov') + '"]'); if (!pane || document.getElementById(k + '-cat')) return;
+      const d = document.createElement('div');
+      d.innerHTML = `<div style="display:flex; gap:4px; margin-bottom:4px; align-items:center;"><span style="font-size:10px; color:#fff; font-weight:bold; width:58px; flex:none;">Category:</span><select id="${k}-cat" style="flex:1; min-width:0;"><option value="">(No category)</option></select><button type="button" class="mini-btn" id="${k}-cat-rn" title="Rename category">✏️</button><button type="button" class="mini-btn danger" id="${k}-cat-dl" title="Delete category (中身は残ります)">🗑</button></div><div style="display:flex; gap:4px; margin-bottom:6px; align-items:center;"><span style="width:58px; flex:none;"></span><input type="text" id="${k}-cat-new" placeholder="New category..." style="flex:1; min-width:0;"><button type="button" id="${k}-cat-add" style="white-space:nowrap;">+ Add</button></div>`;
+      while (d.firstChild) pane.insertBefore(d.firstChild, pane.firstChild === null ? null : pane.children[0]);
+      // 上の2行を先頭へ(順序を保つ)
+      const rows = [document.getElementById(k + '-cat').parentNode, document.getElementById(k + '-cat-new').parentNode]; rows.reverse().forEach(r => pane.insertBefore(r, pane.firstChild));
+      const L = LC_KINDS[k], sel = document.getElementById(k + '-sel'), cs = document.getElementById(k + '-cat');
+      const cur = () => L.lib().find(c => c.name === sel.value);
+      sel.addEventListener('change', () => lcGroup(k));
+      cs.onchange = () => { const it = cur(); if (!it) return; if (cs.value) it.cat = cs.value; else delete it.cat; L.save(); L.fill(it.name); };
+      document.getElementById(k + '-cat-add').onclick = () => { const inp = document.getElementById(k + '-cat-new'), t = inp.value.trim(); if (!t) return alert('Enter a category name.'); const o = lcOrder(k); if (o.includes(t)) return alert('That category already exists.'); o.push(t); lcSaveOrder(k, o); inp.value = ''; const it = cur(); if (it && !it.cat) { it.cat = t; L.save(); } L.fill(it ? it.name : undefined); cs.value = t; };
+      document.getElementById(k + '-cat-rn').onclick = () => { const old = cs.value; if (!old) return alert('Select a category first.'); const t = (prompt('Rename category:', old) || '').trim(); if (!t || t === old) return; const o = lcOrder(k); if (o.includes(t)) return alert('That category already exists.'); o[o.indexOf(old)] = t; lcSaveOrder(k, o); L.lib().forEach(c => { if (c.cat === old) c.cat = t; }); L.save(); L.fill(); cs.value = t; };
+      document.getElementById(k + '-cat-dl').onclick = () => { const old = cs.value; if (!old) return alert('Select a category first.'); if (!confirm('Delete category "' + old + '"? (中身は残り、未分類になります)')) return; lcSaveOrder(k, lcOrder(k).filter(c => c !== old)); L.lib().forEach(c => { if (c.cat === old) delete c.cat; }); L.save(); L.fill(); };
+      lcGroup(k);
+    });
   }
   function libOp(kind, op) {
     const F = FIGLIB[kind]; if (!F) return;
@@ -2699,6 +2735,7 @@ const GridironApp = (() => {
       if (!zones.length && !lines.length && !texts.length) return alert('登録する図(ゾーン・線・文字)が、まだありません。');
       const item = { name, zones: zones.map(rel), lines: lines.map(rel), texts: texts.map(rel) };
       const i = F.lib.findIndex(c => c.name === name);
+      { const cv = (document.getElementById(kind + '-cat') || {}).value; const cc = i >= 0 ? F.lib[i].cat : cv; if (cc) item.cat = cc; }
       if (i >= 0) { if (!confirm('「' + name + '」は、すでにあります。今の図で上書きしますか？')) return; F.lib[i] = item; } else F.lib.push(item);
       figSave(F); el.value = ''; libFill(kind, name); toast('「' + name + '」を登録しました', 2200); return;
     }
@@ -3042,7 +3079,7 @@ const GridironApp = (() => {
     });
     if (prevVal && map[prevVal]) sel.value = prevVal; else sel.value = '';
     hookFormSel(side); syncFormBtn(side);
-    try { rtFill(); covFill(); libFill('stun'); libFill('blt'); cdFill(); window.addEventListener('click', cdClick, true); window.addEventListener('click', rtClick, true); hookCatSel(); smRefresh(); ['call-shift','call-motion'].forEach(id => { const e = document.getElementById(id); if (e) e.addEventListener('input', smRefresh); }); } catch (e) {}
+    try { lcInit(); rtFill(); covFill(); libFill('stun'); libFill('blt'); cdFill(); window.addEventListener('click', cdClick, true); window.addEventListener('click', rtClick, true); hookCatSel(); smRefresh(); ['call-shift','call-motion'].forEach(id => { const e = document.getElementById(id); if (e) e.addEventListener('input', smRefresh); }); } catch (e) {}
     if (!sel._catL) { sel._catL = 1; sel.addEventListener('change', () => refreshCatSelect(side)); }
     refreshCatSelect(side);
   }
@@ -5315,9 +5352,9 @@ const GridironApp = (() => {
     document.body.appendChild(zc);
     {   // 図面の上に出す「ルート・線描画」ツール
       const fl = document.createElement('div'); fl.id = 'line-float';
-      fl.style.cssText = 'position:fixed;left:336px;bottom:46px;z-index:10;display:flex;gap:3px;align-items:center;background:rgba(39,39,42,.95);padding:3px 6px;border:1px solid #3f3f46;border-radius:16px;font-size:11px;color:#d4d4d8';
+      fl.style.cssText = 'position:fixed;left:336px;bottom:44px;z-index:10;display:flex;gap:3px;align-items:center;background:rgba(39,39,42,.95);padding:3px 6px;border:1px solid #3f3f46;border-radius:16px;font-size:11px;color:#d4d4d8';
       const T = [['select', '✋', '選択'], ['route', '↗', '直線'], ['dashed', '┄', '破線'], ['wavy', '〰', '波線'], ['zigzag', '⩘', 'ジグザグ'], ['elbow', '∟', '直角'], ['curve', '⌒', '曲線'], ['block', '⊥', 'ブロック(T字止め)'], ['erase', '🧽', '消しゴム'], ['text', 'T', '文字'], ['tapered', '✒️', '筆圧'], ['ink', '🖊', '自由ペン'], ['zone', '⬭', 'ゾーン']];
-      fl.innerHTML = '<span id="lf-body" style="display:flex;gap:3px;align-items:center;">' + T.map(t => `<button type="button" data-m="${t[0]}" title="${t[2]}" style="padding:2px 8px;font-size:13px;">${t[1]}<span class="lf-t" style="font-size:10px;margin-left:2px;">${t[2].replace(/\(.*/, '')}</span></button>`).join('') + '</span><button type="button" id="lf-tg" title="ツールを たたむ / 開く" style="padding:2px 6px;">▾</button>';
+      fl.innerHTML = '<span id="lf-body" style="display:flex;gap:3px;align-items:center;">' + T.map(t => `<button type="button" data-m="${t[0]}" title="${t[2]}" style="padding:2px 8px;font-size:13px;">${t[1]}<span class="lf-t" style="display:none;font-size:10px;margin-left:2px;">${t[2].replace(/\(.*/, '')}</span></button>`).join('') + '</span><button type="button" id="lf-tg" title="ツールを たたむ / 開く" style="padding:2px 6px;">▾</button>';
       const ag = document.createElement('span'); ag.id = 'lf-arc'; ag.style.cssText = 'display:none;gap:3px;align-items:center;margin-left:4px;padding-left:6px;border-left:1px solid #52525b;';
       ag.innerHTML = '<span style="color:#a1a1aa">曲線:</span>' + [['auto', '自動'], ['left', '⟲ 左回り'], ['right', '⟳ 右回り']].map(a => `<button type="button" data-a="${a[0]}" style="padding:2px 8px;font-size:12px;">${a[1]}</button>`).join('');
       fl.querySelector('#lf-body').appendChild(ag);
@@ -5338,7 +5375,7 @@ const GridironApp = (() => {
         const showA = mode === 'curve' || curveSel; ag.style.display = showA ? 'flex' : 'none';
         if (showA) ag.querySelectorAll('button').forEach(b => { const on = b.dataset.a === sel.value; b.style.background = on ? '#2563eb' : ''; b.style.borderColor = on ? '#60a5fa' : ''; b.style.color = on ? '#fff' : ''; });
         if (mode === lastM) return; lastM = mode; fl.querySelectorAll('button[data-m]').forEach(b => { const on = b.dataset.m === mode; b.style.background = on ? '#2563eb' : ''; b.style.borderColor = on ? '#60a5fa' : ''; b.style.color = on ? '#fff' : ''; }); }, 150);
-      const st = document.createElement('style'); st.textContent = '#line-float{max-width:calc(100vw - 640px);flex-wrap:wrap;border-radius:12px}#line-float #lf-body{flex-wrap:wrap}#mode-select,#mode-text,#mode-route,#mode-elbow,#mode-dashed,#mode-wavy,#mode-zigzag,#mode-tapered,#mode-ink,#mode-zone,#mode-erase{display:none !important}body.hide-left #line-float{left:56px !important;max-width:calc(100vw - 400px)}@media (max-width:900px){#line-float .lf-t{display:none}}'; document.head.appendChild(st);
+      const st = document.createElement('style'); st.textContent = '#line-float{max-width:calc(100vw - 600px);flex-wrap:nowrap;border-radius:12px;padding:2px 6px !important;opacity:.93}#line-float button{padding:1px 6px !important;line-height:1.3}#line-float #lf-body{flex-wrap:nowrap}#mode-select,#mode-text,#mode-route,#mode-elbow,#mode-dashed,#mode-wavy,#mode-zigzag,#mode-tapered,#mode-ink,#mode-zone,#mode-erase{display:none !important}body.hide-left #line-float{left:56px !important;max-width:calc(100vw - 400px)}@media (max-width:900px){#line-float .lf-t{display:none}}'; document.head.appendChild(st);
     }
     document.getElementById('z-out').onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, zoom / 1.2);
     document.getElementById('z-in').onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, zoom * 1.2);
