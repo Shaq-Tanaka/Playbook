@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v282)</title>
+<title>Play Draw Lab (Pro Edition v283)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -385,7 +385,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v282</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v283</span></span>
     </div>
 
     <div class="tool-group" id="lcat-box" style="background:#1e1e22; border-radius:5px;">
@@ -1665,7 +1665,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v282', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v283', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -5168,6 +5168,11 @@ const GridironApp = (() => {
             currentLine = { type: mode, color, thickness, arrowhead, arcDir, points: [{ x: inP && !startAtClick ? inP.x : rawX, y: inP && !startAtClick ? inP.y : rawY }] };   // 起点は、クリックした地点(〇・文字の上なら、その中心)
           } else {
             if (hDiag && ['route', 'dashed', 'wavy', 'zigzag'].includes(mode) && currentLine.points.length === 1) { pushHDiag({ x: startX, y: startY }); return render(); }
+            if (!snappedP && currentLine.points.length >= 2 && mode !== 'curve') {   // 短く真横に出したあとの線は、ほぼ縦(ほぼ横)なら、ぴったり縦(横)にそろえる
+              const pv = currentLine.points[currentLine.points.length - 1];
+              if (Math.abs(rawX - pv.x) <= 8) startX = pv.x; else if (Math.abs(rawY - pv.y) <= 6) startY = pv.y;
+              if (startX === pv.x && Math.abs(rawY - pv.y) > 6) startY = (Math.abs(startY - pv.y) < 1) ? rawY : startY;
+            }
             currentLine.points.push({ x: startX, y: startY });
             if (mode === 'block') finalizeCurrentLine();
             
@@ -5211,7 +5216,9 @@ const GridironApp = (() => {
       if (currentLine && !currentLine.bend) {
         const rawX = cpos(e).x, rawY = cpos(e).y;
         const snappedP = getClosestPlayer(rawX, rawY);
-        currentLine.points.push({ x: snappedP ? snappedP.x : snap(rawX), y: snappedP ? snappedP.y : snap(rawY) });
+        { let qx = snappedP ? snappedP.x : snap(rawX), qy = snappedP ? snappedP.y : snap(rawY);
+          if (!snappedP && currentLine.points.length >= 2 && currentLine.type !== 'curve') { const pv = currentLine.points[currentLine.points.length - 1]; if (Math.abs(rawX - pv.x) <= 8) qx = pv.x; else if (Math.abs(rawY - pv.y) <= 6) qy = pv.y; }
+          currentLine.points.push({ x: qx, y: qy }); }
         finalizeCurrentLine();
       }
     });
