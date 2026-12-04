@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v269)</title>
+<title>Play Draw Lab (Pro Edition v270)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -384,7 +384,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v269</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v270</span></span>
     </div>
 
     <div class="tool-group" id="lcat-box" style="background:#1e1e22; border-radius:5px;">
@@ -745,7 +745,7 @@
       <div style="display:flex; gap:4px; margin-bottom:4px; align-items:center;">
         <span style="font-size:10px; color:#fff; font-weight:bold; width:58px; flex:none;">Stunts:</span>
         <select id="stun-sel" style="flex:1; min-width:0;" onchange="GridironApp.libOp('stun','apply')"></select>
-        <button class="mini-btn" onclick="GridironApp.libOp('stun','rename')" title="名称修正">✏️</button>
+        <button class="mini-btn" onclick="GridironApp.libOp('stun','rename')" title="名称修正">✏️</button><button class="mini-btn" onclick="GridironApp.libOp('stun','overwrite')" title="上書き保存: 今の図(線・ゾーン・文字)で、選んだ Stunts を置き換えます">💾</button>
         <button class="mini-btn danger" onclick="GridironApp.libOp('stun','delete')" title="削除">🗑</button>
       </div>
       <div style="display:flex; gap:4px; margin-bottom:4px; align-items:center;">
@@ -753,14 +753,14 @@
         <input type="text" id="stun-name" placeholder="Stunts名(例: Tite Game / E-T Twist)" style="flex:1;" onkeydown="if(event.key==='Enter')GridironApp.libOp('stun','save')">
         <button onclick="GridironApp.libOp('stun','save')" style="background:#0e7490; white-space:nowrap;" title="今の図の ゾーン・線・文字 を登録(選手は含みません)">+ 新規登録</button>
       </div>
-      <button onclick="GridironApp.libOp('stun','overwrite')" style="width:100%; font-size:11px; margin-bottom:4px;" title="上で選んだ Stunts を、今の図(ゾーン・線・文字)で置き換えます">⟳ 今の図で、選んだ Stunts を上書き(変更)</button>
+      <button onclick="GridironApp.libOp('stun','overwrite')" style="width:100%; font-size:11px; margin-bottom:4px;" title="上で選んだ Stunts を、今の図(ゾーン・線・文字)で置き換えます">💾 上書き保存（今の図で、選んだ Stunts を置き換え）</button>
       <label class="chk-label" style="display:flex; gap:6px; align-items:center; font-size:11px;"><input type="checkbox" id="stun-replace" checked style="width:auto; display:inline-block;"> 出すとき、今ある ゾーン・線・文字 を消す</label>
           </div>
       <div class="def-pane" data-p="blt" style="display:none">
       <div style="display:flex; gap:4px; margin-bottom:4px; align-items:center;">
         <span style="font-size:10px; color:#fff; font-weight:bold; width:58px; flex:none;">Blitz:</span>
         <select id="blt-sel" style="flex:1; min-width:0;" onchange="GridironApp.libOp('blt','apply')"></select>
-        <button class="mini-btn" onclick="GridironApp.libOp('blt','rename')" title="名称修正">✏️</button>
+        <button class="mini-btn" onclick="GridironApp.libOp('blt','rename')" title="名称修正">✏️</button><button class="mini-btn" onclick="GridironApp.libOp('blt','overwrite')" title="上書き保存: 今の図(線・ゾーン・文字)で、選んだ Blitz を置き換えます">💾</button>
         <button class="mini-btn danger" onclick="GridironApp.libOp('blt','delete')" title="削除">🗑</button>
       </div>
       <div style="display:flex; gap:4px; margin-bottom:4px; align-items:center;">
@@ -768,14 +768,14 @@
         <input type="text" id="blt-name" placeholder="Blitz名(例: Cat Blitz / Double A Gap)" style="flex:1;" onkeydown="if(event.key==='Enter')GridironApp.libOp('blt','save')">
         <button onclick="GridironApp.libOp('blt','save')" style="background:#0e7490; white-space:nowrap;" title="今の図の ゾーン・線・文字 を登録(選手は含みません)">+ 新規登録</button>
       </div>
-      <button onclick="GridironApp.libOp('blt','overwrite')" style="width:100%; font-size:11px; margin-bottom:4px;" title="上で選んだ Blitz を、今の図(ゾーン・線・文字)で置き換えます">⟳ 今の図で、選んだ Blitz を上書き(変更)</button>
+      <button onclick="GridironApp.libOp('blt','overwrite')" style="width:100%; font-size:11px; margin-bottom:4px;" title="上で選んだ Blitz を、今の図(ゾーン・線・文字)で置き換えます">💾 上書き保存（今の図で、選んだ Blitz を置き換え）</button>
       <label class="chk-label" style="display:flex; gap:6px; align-items:center; font-size:11px;"><input type="checkbox" id="blt-replace" checked style="width:auto; display:inline-block;"> 出すとき、今ある ゾーン・線・文字 を消す</label>
           </div>
       <div class="def-pane" data-p="cov" style="display:none">
       <div style="display:flex; gap:4px; margin-bottom:4px; align-items:center;">
         <span style="font-size:10px; color:#fff; font-weight:bold; width:58px; flex:none;">Coverage:</span>
         <select id="cov-sel" style="flex:1; min-width:0;" onchange="GridironApp.covOp('apply')"></select>
-        <button class="mini-btn" onclick="GridironApp.covOp('rename')" title="名称修正">✏️</button>
+        <button class="mini-btn" onclick="GridironApp.covOp('rename')" title="名称修正">✏️</button><button class="mini-btn" onclick="GridironApp.covOp('overwrite')" title="上書き保存: 今の図(線・ゾーン・文字)で、選んだ Coverage を置き換えます">💾</button>
         <button class="mini-btn danger" onclick="GridironApp.covOp('delete')" title="削除">🗑</button>
       </div>
       <div style="display:flex; gap:4px; margin-bottom:4px; align-items:center;">
@@ -783,7 +783,7 @@
         <input type="text" id="cov-name" placeholder="Coverage名(例: Cover 3)" style="flex:1;" onkeydown="if(event.key==='Enter')GridironApp.covOp('save')">
         <button onclick="GridironApp.covOp('save')" style="background:#0e7490; white-space:nowrap;" title="今の図の ゾーン・線・文字 を登録(選手は含みません)">+ 新規登録</button>
       </div>
-      <button onclick="GridironApp.covOp('overwrite')" style="width:100%; font-size:11px; margin-bottom:4px;" title="上で選んだ Cover を、今の図(ゾーン・線・文字)で置き換えます">⟳ 今の図で、選んだ Coverage を上書き(変更)</button>
+      <button onclick="GridironApp.covOp('overwrite')" style="width:100%; font-size:11px; margin-bottom:4px;" title="上で選んだ Cover を、今の図(ゾーン・線・文字)で置き換えます">💾 上書き保存（今の図で、選んだ Coverage を置き換え）</button>
       <label class="chk-label" style="display:flex; gap:6px; align-items:center; font-size:11px;"><input type="checkbox" id="cov-replace" checked style="width:auto; display:inline-block;"> 出すとき、今ある ゾーン・線・文字 を消す</label>
       <div style="font-size:11px; color:#d4d4d8; margin-top:3px;">FRONT(DEFの陣形)は、上の FRONT で登録・呼び出し</div>
           </div>
@@ -1664,7 +1664,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v269', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v270', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
