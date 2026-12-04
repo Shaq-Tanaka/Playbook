@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v281)</title>
+<title>Play Draw Lab (Pro Edition v282)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -385,7 +385,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v281</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v282</span></span>
     </div>
 
     <div class="tool-group" id="lcat-box" style="background:#1e1e22; border-radius:5px;">
@@ -1665,7 +1665,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v281', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v282', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -2692,10 +2692,48 @@ const GridironApp = (() => {
     try { lcGroup(kind); } catch (e) {}
   }
   // ----- Front ごとの図(同じ名前の Blitz でも、4-3 用・4-2 Nickel 用…を別々に持つ) -----
-  function figFront() {
-    const labs = players.filter(p => p.side === 'def' && p.visible !== false).map(p => p.label || '').sort(), key = labs.join(',');
+  let FRONTS = []; try { FRONTS = JSON.parse(localStorage.getItem('pdl_fronts') || '[]') || []; } catch (e) { FRONTS = []; }
+  const saveFronts = () => { try { localStorage.setItem('pdl_fronts', JSON.stringify(FRONTS)); } catch (e) {} };
+  const defKey = () => players.filter(p => p.side === 'def' && p.visible !== false).map(p => p.label || '').sort().join(',');
+  function figNameOfKey(key) {
+    const c = FRONTS.find(f => f.key === key); if (c) return c.name;
     const known = [['4-3', DEF43], ['3-4', DEF34], ['3-3-5 Nickel', DEF335], ['4-2 Nickel', DEF425]].find(k => k[1].map(r => r[0]).sort().join(',') === key);
-    return { key, label: known ? known[0] : (labs.length ? 'DEF ' + labs.join('') : 'DEFなし') };
+    return known ? known[0] : null;
+  }
+  function figFront() {
+    const key = defKey(), nm = figNameOfKey(key);
+    return { key, label: nm || (key ? 'DEF ' + key.split(',').join('') : 'DEFなし') };
+  }
+  function frontSync() {
+    const sel = document.getElementById('front-reg-sel'), cur = document.getElementById('front-reg-cur'); if (!sel) return;
+    const v = sel.value; sel.innerHTML = '<option value="">(覚えた Front: ' + FRONTS.length + ' 件)</option>' + FRONTS.map(f => `<option value="${esc(f.name)}">${esc(f.name)}  (${f.key ? f.key.split(',').length : 0}人)</option>`).join('');
+    sel.value = FRONTS.some(f => f.name === v) ? v : ''; if (cur) cur.textContent = '今の Front: ' + figFront().label;
+  }
+  function frontAdd() {
+    const inp = document.getElementById('front-reg-name'), name = inp.value.trim(), key = defKey();
+    if (!name) return alert('Front の名前を入力してください。(例: 3-3 Over)');
+    if (!key) return alert('DEF の選手が、まだいません。先に DEF を並べてください。');
+    const same = FRONTS.find(f => f.key === key), nm = FRONTS.find(f => f.name === name);
+    if (nm && nm !== same) { if (!confirm('「' + name + '」は、すでにあります。今の並びで置き換えますか？')) return; nm.key = key; if (same && same !== nm) FRONTS = FRONTS.filter(f => f !== same); }
+    else if (same) { if (!confirm('同じ選手の組み合わせの「' + same.name + '」が、すでにあります。名前を「' + name + '」に変えますか？')) return; same.name = name; }
+    else FRONTS.push({ name, key });
+    saveFronts(); inp.value = ''; frontSync(); toast('Front「' + name + '」を覚えました', 2200);
+    try { ['stun', 'blt', 'cov'].forEach(k => { const L = LC_KINDS[k]; if (L) L.fill(); }); } catch (e) {}
+  }
+  function frontOp(op) {
+    const sel = document.getElementById('front-reg-sel'), f = FRONTS.find(x => x.name === sel.value); if (!f) return alert('一覧から Front を選んでください。');
+    if (op === 'rename') { const t = (prompt('新しい名前:', f.name) || '').trim(); if (!t || t === f.name) return; if (FRONTS.some(x => x.name === t)) return alert('同じ名前が、すでにあります。'); f.name = t; }
+    else { if (!confirm('Front「' + f.name + '」を、覚えた一覧から消しますか？\n(登録済みの Blitz などの図は、消えません)')) return; FRONTS = FRONTS.filter(x => x !== f); }
+    saveFronts(); frontSync(); try { ['stun', 'blt', 'cov'].forEach(k => LC_KINDS[k].fill()); } catch (e) {}
+  }
+  function frontInit() {
+    const tabs = document.getElementById('def-tabs'); if (!tabs || document.getElementById('front-reg-name')) return;
+    const d = document.createElement('div'); d.style.cssText = 'border:1px solid #f59e0b;border-radius:6px;padding:4px 5px;margin-bottom:6px;';
+    d.innerHTML = '<div style="font-size:10.5px;color:#fde68a;margin-bottom:3px;">Front の名前(Blitz・Stunts・Coverage で共通)</div><div style="display:flex;gap:4px;margin-bottom:3px;align-items:center;"><input type="text" id="front-reg-name" placeholder="例: 3-3 Over (今のDEFの並びに名前を付ける)" style="flex:1;min-width:0;"><button type="button" id="front-reg-add" style="white-space:nowrap;background:#0e7490;">＋ 覚える</button></div><div style="display:flex;gap:4px;align-items:center;"><select id="front-reg-sel" style="flex:1;min-width:0;"></select><button type="button" class="mini-btn" id="front-reg-rn" title="名前変更">✏️</button><button type="button" class="mini-btn danger" id="front-reg-dl" title="一覧から消す">🗑</button></div><div id="front-reg-cur" style="font-size:10.5px;color:#fde68a;margin-top:3px;"></div>';
+    tabs.parentNode.insertBefore(d, tabs);
+    document.getElementById('front-reg-add').onclick = frontAdd; document.getElementById('front-reg-rn').onclick = () => frontOp('rename'); document.getElementById('front-reg-dl').onclick = () => frontOp('del');
+    document.getElementById('front-reg-name').addEventListener('keydown', e => { if (e.key === 'Enter') frontAdd(); });
+    frontSync(); setInterval(frontSync, 900);
   }
   const figPick = (c, fk) => c.fk === fk ? c : ((c.alts || []).find(a => a.fk === fk) || null);
   function figPut(lib, name, data, catVal) {   // 登録・上書き。やめたら null
@@ -2708,7 +2746,7 @@ const GridironApp = (() => {
     if (!confirm('「' + name + '」に、「' + fr.label + '」用の図を追加しますか？\n(今ある「' + (ex.fl || '') + '」用の図は、そのまま残ります)')) return null;
     ex.alts = (ex.alts || []).concat([Object.assign({}, data)]); return 'add';
   }
-  const figVarLabel = c => { const L = [c.fl].concat((c.alts || []).map(a => a.fl)).filter(Boolean); return L.length > 1 ? '  [' + L.join(' / ') + ']' : ''; };
+  const figVarLabel = c => { const L = [c].concat(c.alts || []).map(a => figNameOfKey(a.fk) || a.fl).filter(Boolean); return L.length > 1 ? '  [' + L.join(' / ') + ']' : ''; };
   // 登録した線が、どの選手から出ていたかを覚えておき、呼び出したとき、今いる同じ選手の位置に合わせる
   function figAnchor(c, l, ox, oy) {
     const q = l.points && l.points[0]; if (!q) return c;
@@ -3112,7 +3150,7 @@ const GridironApp = (() => {
     });
     if (prevVal && map[prevVal]) sel.value = prevVal; else sel.value = '';
     hookFormSel(side); syncFormBtn(side);
-    try { lcInit(); rtFill(); covFill(); libFill('stun'); libFill('blt'); cdFill(); window.addEventListener('click', cdClick, true); window.addEventListener('click', rtClick, true); hookCatSel(); smRefresh(); ['call-shift','call-motion'].forEach(id => { const e = document.getElementById(id); if (e) e.addEventListener('input', smRefresh); }); } catch (e) {}
+    try { lcInit(); frontInit(); rtFill(); covFill(); libFill('stun'); libFill('blt'); cdFill(); window.addEventListener('click', cdClick, true); window.addEventListener('click', rtClick, true); hookCatSel(); smRefresh(); ['call-shift','call-motion'].forEach(id => { const e = document.getElementById(id); if (e) e.addEventListener('input', smRefresh); }); } catch (e) {}
     if (!sel._catL) { sel._catL = 1; sel.addEventListener('change', () => refreshCatSelect(side)); }
     refreshCatSelect(side);
   }
