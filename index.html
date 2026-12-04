@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v274)</title>
+<title>Play Draw Lab (Pro Edition v275)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -385,7 +385,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v274</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v275</span></span>
     </div>
 
     <div class="tool-group" id="lcat-box" style="background:#1e1e22; border-radius:5px;">
@@ -1665,7 +1665,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v274', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v275', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -5383,7 +5383,7 @@ const GridironApp = (() => {
       ag.innerHTML = '<span style="color:#a1a1aa">曲線:</span>' + [['auto', '自動'], ['left', '⟲ 左回り'], ['right', '⟳ 右回り']].map(a => `<button type="button" data-a="${a[0]}" style="padding:2px 8px;font-size:12px;">${a[1]}</button>`).join('');
       fl.querySelector('#lf-body').appendChild(ag);
       const xg = document.createElement('span'); xg.id = 'lf-x'; xg.style.cssText = 'display:flex;gap:3px;align-items:center;margin-left:4px;padding-left:6px;border-left:1px solid #52525b;';
-      xg.innerHTML = [['desel', '✕ 選択解除', '選んでいるものを全部外す (Esc)'], ['be', '⊥ ブロ端', '線の端をT字ブロックにする'], ['undo', '↩ 戻る', '戻る (Ctrl+Z)'], ['redo', '↪ やり直し', 'やり直し (Ctrl+Y)'], ['dup', '⧉ 複製', '選んだ線・文字・ゾーンを複製 (Ctrl+D)'], ['del', '🗑 削除', '選択を削除']].map(a => `<button type="button" data-x="${a[0]}" title="${a[2]}" style="padding:2px 8px;font-size:12px;${a[0]==='del'?'color:#fca5a5;':''}">${a[1]}</button>`).join('');
+      xg.innerHTML = [['be', '⊥ ブロ端', '線の端をT字ブロックにする'], ['undo', '↩ 戻る', '戻る (Ctrl+Z)'], ['redo', '↪ やり直し', 'やり直し (Ctrl+Y)'], ['dup', '⧉ 複製', '選んだ線・文字・ゾーンを複製 (Ctrl+D)'], ['del', '🗑 削除', '選択を削除']].map(a => `<button type="button" data-x="${a[0]}" title="${a[2]}" style="padding:2px 8px;font-size:12px;${a[0]==='del'?'color:#fca5a5;':''}">${a[1]}</button>`).join('');
       fl.querySelector('#lf-body').appendChild(xg);
       xg.querySelectorAll('button').forEach(b => b.onclick = () => { const k = b.dataset.x; if (k === 'desel') { currentLine = null; selectedObj = null; try { clearGroupSelection(); } catch (er) {} render(); } else if (k === 'be') { toggleBlockEnd(); b.style.background = document.getElementById('btn-block-end').classList.contains('active') ? '#2563eb' : ''; } else if (k === 'undo') undo(); else if (k === 'redo') redo(); else if (k === 'dup') duplicateSelected(); else if (k === 'del') deleteSelected(); });
       ag.querySelectorAll('button').forEach(b => b.onclick = () => { const sel = document.getElementById('line-arc-dir'); sel.value = b.dataset.a; sel.dispatchEvent(new Event('change', { bubbles: true })); });
