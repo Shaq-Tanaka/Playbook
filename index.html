@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v279)</title>
+<title>Play Draw Lab (Pro Edition v280)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -385,7 +385,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v279</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v280</span></span>
     </div>
 
     <div class="tool-group" id="lcat-box" style="background:#1e1e22; border-radius:5px;">
@@ -1665,7 +1665,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v279', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v280', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -2653,7 +2653,7 @@ const GridironApp = (() => {
       if (!name) return alert('Cover の名前を入力してください。');
       if (!zones.length && !lines.length && !texts.length) return alert('登録する図(ゾーン・線・文字)が、まだありません。');
       const rel = o => { const c = JSON.parse(JSON.stringify(o)); if (c.points) c.points.forEach(q => { q.x -= ox; q.y -= oy; }); else { c.x -= ox; c.y -= oy; } return c; };
-      const item = { name, zones: zones.map(rel), lines: lines.map(rel), texts: texts.map(rel) };
+      const item = { name, zones: zones.map(rel), lines: lines.map(rel), texts: texts.map(rel), players: players.map(rel) };
       const i = covLib.findIndex(c => c.name === name);
       { const cv = (document.getElementById('cov-cat') || {}).value; const cc = i >= 0 ? covLib[i].cat : cv; if (cc) item.cat = cc; }
       if (i >= 0) { if (!confirm('「' + name + '」は、すでにあります。今の図で上書きしますか？')) return; covLib[i] = item; } else covLib.push(item);
@@ -2665,6 +2665,7 @@ const GridironApp = (() => {
       pushHistory();
       const back = o => { const k = JSON.parse(JSON.stringify(o)); if (k.points) k.points.forEach(q => { q.x += ox; q.y += oy; }); else { k.x += ox; k.y += oy; } return k; };
       if (document.getElementById('cov-replace').checked) { zones = []; lines = []; texts = []; }
+      { const pc = document.getElementById('cov-pl'); if (c.players && c.players.length && (!pc || pc.checked)) players = c.players.map(back); }
       c.zones.forEach(o => zones.push(back(o))); c.lines.forEach(o => lines.push(back(o))); c.texts.forEach(o => texts.push(back(o)));
       selectedObj = null; render(); toast('「' + c.name + '」を出しました(Ctrl+Zで戻せます)', 2200); return;
     }
@@ -2672,7 +2673,7 @@ const GridironApp = (() => {
       if (!zones.length && !lines.length && !texts.length) return alert('今の図(ゾーン・線・文字)が、まだありません。');
       if (!confirm('「' + c.name + '」を、今の図で置き換えますか？')) return;
       const rel = o => { const k = JSON.parse(JSON.stringify(o)); if (k.points) k.points.forEach(q => { q.x -= ox; q.y -= oy; }); else { k.x -= ox; k.y -= oy; } return k; };
-      c.zones = zones.map(rel); c.lines = lines.map(rel); c.texts = texts.map(rel); saveCov(); toast('「' + c.name + '」を変更しました', 2200); return;
+      c.zones = zones.map(rel); c.lines = lines.map(rel); c.texts = texts.map(rel); c.players = players.map(rel); saveCov(); toast('「' + c.name + '」を変更しました', 2200); return;
     }
     if (op === 'rename') {
       const t = (prompt('新しい名前:', c.name) || '').trim(); if (!t || t === c.name) return;
@@ -2728,6 +2729,7 @@ const GridironApp = (() => {
       while (d.firstChild) pane.insertBefore(d.firstChild, pane.firstChild === null ? null : pane.children[0]);
       // 上の2行を先頭へ(順序を保つ)
       const rows = [document.getElementById(k + '-cat').parentNode, document.getElementById(k + '-cat-new').parentNode]; rows.reverse().forEach(r => pane.insertBefore(r, pane.firstChild));
+      { const rp = document.getElementById(k + '-replace'); if (rp && rp.parentNode && !document.getElementById(k + '-pl')) { const lb = document.createElement('label'); lb.className = 'chk-label'; lb.style.cssText = 'display:flex; gap:6px; align-items:center; font-size:11px;'; lb.innerHTML = `<input type="checkbox" id="${k}-pl" checked style="width:auto; display:inline-block;"> 出すとき、保存した 選手(OFF・DEF)の位置も出す`; rp.parentNode.insertAdjacentElement('afterend', lb); } }
       const L = LC_KINDS[k], sel = document.getElementById(k + '-sel'), cs = document.getElementById(k + '-cat');
       const cur = () => L.lib().find(c => c.name === sel.value);
       sel.addEventListener('change', () => lcGroup(k));
@@ -2747,7 +2749,7 @@ const GridironApp = (() => {
       const el = document.getElementById(kind + '-name'); const name = el.value.trim();
       if (!name) return alert(F.lab + ' の名前を入力してください。');
       if (!zones.length && !lines.length && !texts.length) return alert('登録する図(ゾーン・線・文字)が、まだありません。');
-      const item = { name, zones: zones.map(rel), lines: lines.map(l => figAnchor(rel(l), l, ox, oy)), texts: texts.map(rel) };
+      const item = { name, zones: zones.map(rel), lines: lines.map(l => figAnchor(rel(l), l, ox, oy)), texts: texts.map(rel), players: players.map(rel) };
       const i = F.lib.findIndex(c => c.name === name);
       { const cv = (document.getElementById(kind + '-cat') || {}).value; const cc = i >= 0 ? F.lib[i].cat : cv; if (cc) item.cat = cc; }
       if (i >= 0) { if (!confirm('「' + name + '」は、すでにあります。今の図で上書きしますか？')) return; F.lib[i] = item; } else F.lib.push(item);
@@ -2758,13 +2760,14 @@ const GridironApp = (() => {
     if (op === 'apply') {
       pushHistory();
       if (document.getElementById(kind + '-replace').checked) { zones = []; lines = []; texts = []; }
+      { const pc = document.getElementById(kind + '-pl'); if (c.players && c.players.length && (!pc || pc.checked)) players = c.players.map(back); }
       c.zones.forEach(o => zones.push(back(o))); c.lines.forEach(o => { const k = back(o); if (o.anc) k.anc = o.anc; figFollow(k, ox, oy); lines.push(k); }); c.texts.forEach(o => texts.push(back(o)));
       selectedObj = null; render(); toast('「' + c.name + '」を出しました(Ctrl+Zで戻せます)', 2200); return;
     }
     if (op === 'overwrite') {
       if (!zones.length && !lines.length && !texts.length) return alert('今の図(ゾーン・線・文字)が、まだありません。');
       if (!confirm('「' + c.name + '」を、今の図で置き換えますか？')) return;
-      c.zones = zones.map(rel); c.lines = lines.map(l => figAnchor(rel(l), l, ox, oy)); c.texts = texts.map(rel); figSave(F); toast('「' + c.name + '」を変更しました', 2200); return;
+      c.zones = zones.map(rel); c.players = players.map(rel); c.lines = lines.map(l => figAnchor(rel(l), l, ox, oy)); c.texts = texts.map(rel); figSave(F); toast('「' + c.name + '」を変更しました', 2200); return;
     }
     if (op === 'rename') {
       const t = (prompt('新しい名前:', c.name) || '').trim(); if (!t || t === c.name) return;
