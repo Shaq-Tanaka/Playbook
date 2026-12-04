@@ -37,7 +37,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Play Draw Lab (Pro Edition v262)</title>
+<title>Play Draw Lab (Pro Edition v263)</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>if(/[?&]addin=1/.test(location.search)){document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');}</script>
 <style>
@@ -355,8 +355,8 @@
       <div class="menu-divider"></div>
       <div style="padding: 4px 12px; font-size:10px; color:#ffffff; font-weight:bold;">↪ 弧の方向・膨らみ</div>
       <div class="menu-item" onclick="GridironApp.setLineArcDir('auto')">Auto (自動)</div>
-      <div class="menu-item" onclick="GridironApp.setLineArcDir('left')">Left / Outward (左・外側)</div>
-      <div class="menu-item" onclick="GridironApp.setLineArcDir('right')">Right / Inward (右・内側)</div>
+      <div class="menu-item" onclick="GridironApp.setLineArcDir('left')">⟲ 左回り (左へ曲がる)</div>
+      <div class="menu-item" onclick="GridironApp.setLineArcDir('right')">⟳ 右回り (右へ曲がる)</div>
 
       <div class="menu-divider"></div>
       <div style="padding: 4px 12px; font-size:10px; color:#ffffff; font-weight:bold;">🏹 矢印の形状</div>
@@ -371,7 +371,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span style="white-space:nowrap; font-size:13px;">Play Draw Lab</span>
-      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v262</span></span>
+      <span style="display:flex; gap:4px; align-items:center;"><button id="btn-layout" onclick="GridironApp.layoutSettings()" title="Layout(ツールバーの位置の設定)" style="padding:1px 6px; font-size:10px;">⚙</button><button id="btn-compact" title="パネルを小さく(コンパクト表示)" style="padding:1px 6px; font-size:10px;">小</button><button id="btn-big" title="ボタンを大きく(タッチ操作向け)" style="padding:1px 6px; font-size:10px;">大</button><button id="btn-acc" title="すべて折りたたむ / 開く" style="padding:1px 6px; font-size:10px;">⇕</button><button type="button" id="btn-update" title="最新版に更新（保存したデータは消えません）" style="padding:1px 5px; font-size:10px; white-space:nowrap;">🔄</button><span id="ver-badge" style="font-size:9.5px; white-space:nowrap; background:#1e3a8a; padding:2px 5px; border-radius:3px;">PRO v263</span></span>
     </div>
 
     <div class="tool-group" id="lcat-box" style="background:#1e1e22; border-radius:5px;">
@@ -511,11 +511,11 @@
         </select>
       </div>
       <div class="prop-row">
-        <label>Arc Bend:</label>
+        <label>曲線の向き:</label>
         <select id="line-arc-dir" onchange="GridironApp.updateLineProps()">
           <option value="auto" selected>Auto (自動)</option>
-          <option value="left">Left / Outward (左・外側へ膨らむ)</option>
-          <option value="right">Right / Inward (右・内側へ膨らむ)</option>
+          <option value="left">⟲ 左回り (左へ曲がる)</option>
+          <option value="right">⟳ 右回り (右へ曲がる)</option>
         </select>
       </div>
     </div>
@@ -1648,7 +1648,7 @@ const GridironApp = (() => {
   const lsDump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_PREFIX.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
   async function backupAll() {
     try { await persistPlays(); } catch (e) {}
-    const data = { app: 'PlayDrawLab', ver: 'v262', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
+    const data = { app: 'PlayDrawLab', ver: 'v263', date: new Date().toISOString(), ls: lsDump(), plays: savedPlays };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), a = document.createElement('a'), d = new Date(), z = n => String(n).padStart(2, '0');
     a.href = URL.createObjectURL(blob); a.download = `PlayDrawLab_backup_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -2202,8 +2202,6 @@ const GridironApp = (() => {
     { let sv = null; try { sv = localStorage.getItem('gps_big'); } catch (e) {} const on = sv === null ? (matchMedia('(pointer: coarse)').matches && !matchMedia('(max-width: 520px), (pointer: coarse) and (max-height: 520px)').matches) : sv === '1'; document.body.classList.toggle('big', on); }
     document.getElementById('btn-big').addEventListener('click', () => { document.body.classList.toggle('big'); if (document.body.classList.contains('big')) document.body.classList.remove('compact'); ls.set('gps_big', document.body.classList.contains('big') ? '1' : '0'); refit(); });
     document.getElementById('btn-compact').addEventListener('click', () => { document.body.classList.toggle('compact'); ls.set('gps_compact', document.body.classList.contains('compact') ? '1' : '0'); refit(); });
-    // 弧は使わない: Arc Bend 設定を隠す
-    const ad = document.getElementById('line-arc-dir'); if (ad && ad.closest('.prop-row')) ad.closest('.prop-row').style.display = 'none';
     refit();
   }
   const PHONE_Q = '(max-width: 820px), (pointer: coarse) and (max-height: 520px)';
@@ -4165,8 +4163,8 @@ const GridironApp = (() => {
       
       let tempPoints = [...currentLine.points];
       if (currentLine.bend) {
-        const [a, b] = tempPoints;
-        tempPoints = [a, b, { x: 2*mousePos.x - .5*(a.x + b.x), y: 2*mousePos.y - .5*(a.y + b.y) }];
+        const [a, b] = tempPoints; const bm = bendMouse(a, b, mousePos.x, mousePos.y, currentLine.arcDir);
+        tempPoints = [a, b, { x: 2*bm.x - .5*(a.x + b.x), y: 2*bm.y - .5*(a.y + b.y) }];
       } else if (currentLine.type === 'curve' && tempPoints.length === 1) {
         const p0 = tempPoints[0];
         const p1 = { x: mX, y: mY };
@@ -4715,8 +4713,16 @@ const GridironApp = (() => {
     ctx.restore();
   }
 
+  function bendMouse(a, b, x, y, dir) {   // 向きが「左回り / 右回り」のときは、マウスがどちら側でも、その向きに曲げる
+    if (dir !== 'left' && dir !== 'right') return { x, y };
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy); if (!d) return { x, y };
+    const nx = -dy / d, ny = dx / d, mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    const t = (x - mx) * nx + (y - my) * ny, tt = (dir === 'left' ? 1 : -1) * Math.max(Math.abs(t), 8);
+    return { x: mx + nx * tt, y: my + ny * tt };
+  }
   function confirmBend(x, y) {
     const [a, b] = currentLine.points;
+    { const m = bendMouse(a, b, x, y, currentLine.arcDir); x = m.x; y = m.y; }
     currentLine.points = [a, b, { x: 2*x - .5*(a.x + b.x), y: 2*y - .5*(a.y + b.y) }];
     currentLine.smooth = false; delete currentLine.bend;
     if (!currentLine.corner) currentLine.corner = document.getElementById('line-corner').value;
@@ -5271,6 +5277,10 @@ const GridironApp = (() => {
       fl.style.cssText = 'position:fixed;left:336px;bottom:8px;z-index:10;display:flex;gap:3px;align-items:center;background:rgba(39,39,42,.95);padding:3px 6px;border:1px solid #3f3f46;border-radius:16px;font-size:11px;color:#d4d4d8';
       const T = [['select', '✋', '選択'], ['route', '↗', '直線'], ['dashed', '┄', '破線'], ['wavy', '〰', '波線'], ['zigzag', '⩘', 'ジグザグ'], ['elbow', '∟', '直角'], ['curve', '⌒', '曲線'], ['block', '⊥', 'ブロック(T字止め)'], ['erase', '🧽', '消しゴム']];
       fl.innerHTML = '<span id="lf-body" style="display:flex;gap:3px;align-items:center;">' + T.map(t => `<button type="button" data-m="${t[0]}" title="${t[2]}" style="padding:2px 8px;font-size:13px;">${t[1]}<span class="lf-t" style="font-size:10px;margin-left:2px;">${t[2].replace(/\(.*/, '')}</span></button>`).join('') + '</span><button type="button" id="lf-tg" title="ツールを たたむ / 開く" style="padding:2px 6px;">▾</button>';
+      const ag = document.createElement('span'); ag.id = 'lf-arc'; ag.style.cssText = 'display:none;gap:3px;align-items:center;margin-left:4px;padding-left:6px;border-left:1px solid #52525b;';
+      ag.innerHTML = '<span style="color:#a1a1aa">曲線:</span>' + [['auto', '自動'], ['left', '⟲ 左回り'], ['right', '⟳ 右回り']].map(a => `<button type="button" data-a="${a[0]}" style="padding:2px 8px;font-size:12px;">${a[1]}</button>`).join('');
+      fl.querySelector('#lf-body').appendChild(ag);
+      ag.querySelectorAll('button').forEach(b => b.onclick = () => { const sel = document.getElementById('line-arc-dir'); sel.value = b.dataset.a; sel.dispatchEvent(new Event('change', { bubbles: true })); });
       document.body.appendChild(fl);
       let fo = true; try { fo = localStorage.getItem('pdl_lfopen') !== '0'; } catch (e) {}
       const setO = o => { fo = o; document.getElementById('lf-body').style.display = o ? 'flex' : 'none'; document.getElementById('lf-tg').textContent = o ? '▾' : '✎ 線ツール'; try { localStorage.setItem('pdl_lfopen', o ? '1' : '0'); } catch (e) {} };
@@ -5278,7 +5288,11 @@ const GridironApp = (() => {
       document.getElementById('lf-tg').onclick = () => setO(!fo);
       fl.querySelectorAll('button[data-m]').forEach(b => b.onclick = () => setMode(b.dataset.m));
       let lastM = null;
-      setInterval(() => { if (mode === lastM) return; lastM = mode; fl.querySelectorAll('button[data-m]').forEach(b => { const on = b.dataset.m === mode; b.style.background = on ? '#2563eb' : ''; b.style.borderColor = on ? '#60a5fa' : ''; b.style.color = on ? '#fff' : ''; }); }, 150);
+      setInterval(() => {
+        const sel = document.getElementById('line-arc-dir'), curveSel = selectedObj && selectedObj.type === 'line' && selectedObj.item && selectedObj.item.type === 'curve';
+        const showA = mode === 'curve' || curveSel; ag.style.display = showA ? 'flex' : 'none';
+        if (showA) ag.querySelectorAll('button').forEach(b => { const on = b.dataset.a === sel.value; b.style.background = on ? '#2563eb' : ''; b.style.borderColor = on ? '#60a5fa' : ''; b.style.color = on ? '#fff' : ''; });
+        if (mode === lastM) return; lastM = mode; fl.querySelectorAll('button[data-m]').forEach(b => { const on = b.dataset.m === mode; b.style.background = on ? '#2563eb' : ''; b.style.borderColor = on ? '#60a5fa' : ''; b.style.color = on ? '#fff' : ''; }); }, 150);
       const st = document.createElement('style'); st.textContent = 'body.hide-left #line-float{left:56px !important}@media (max-width:900px){#line-float .lf-t{display:none}}'; document.head.appendChild(st);
     }
     document.getElementById('z-out').onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, zoom / 1.2);
